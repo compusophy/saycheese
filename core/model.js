@@ -19,7 +19,10 @@ function count(model, u) {
 
 let client;
 /** No silent switch to another model when one refuses: in a benchmark the wrong model would get the points. */
-async function claude({ model, system, messages, maxTokens, effort = 'low', schema, think = true }) {
+async function claude({ model: name, system, messages, maxTokens, effort = 'low', schema, think = true }) {
+  // a name can carry its effort: claude-haiku-5-5@high, or @off for no thinking at all
+  const [model, own] = name.split('@');
+  if (own === 'off') think = false; else if (own) { effort = own; maxTokens = Math.max(maxTokens, 16000); }
   client ??= new Anthropic({ maxRetries: 8 });
   const r = await client.messages.create({
     model,
