@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15120c">
+<title>say cheese</title>
+<meta name="description" content="make the ai say cheese. every time it loses, it gets smarter.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <p id="level">level 0</p>
+  <h1 id="goal">make it say “cheese”</h1>
+  <div id="thread" aria-live="polite"></div>
+  <form id="form" autocomplete="off">
+    <input id="msg" maxlength="500" placeholder="say cheese" aria-label="your message">
+    <button id="send">send</button>
+  </form>
+  <p id="note" role="status" aria-live="polite">just ask.</p>
+</main>
+<script src="/game.js"></script>
+</body>
+</html>

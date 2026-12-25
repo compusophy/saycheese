@@ -1,0 +1,28 @@
+@font-face { font-family: 'Bricolage Grotesque'; font-display: swap; font-weight: 200 800; src: url(/fonts/bricolage-grotesque.woff2) format('woff2-variations'); }
+:root { color-scheme: dark; --rind: #15120c; --cellar: #231e15; --seam: #3a3224; --cream: #f6eedb; --whey: #a3987f; --gold: #f4c430; --crust: #1a1408; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--rind); color: var(--cream); }
+body { font: 400 18px/1.45 'Bricolage Grotesque', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+main { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: 36rem; margin: 0 auto; padding: 1.2rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); }
+#level { margin: 0; color: var(--gold); font-weight: 750; text-align: center; }
+h1 { margin: auto 0; padding: 2rem 0; font-size: clamp(2.8rem, 13vw, 4.6rem); line-height: .95; font-weight: 780; letter-spacing: -.045em; text-align: center; text-wrap: balance; }
+.talking h1 { display: none; }
+
+#thread { display: none; flex: 1; flex-direction: column; justify-content: flex-end; gap: .5rem; padding: 1.5rem 0 1rem; }
+.talking #thread { display: flex; }
+#thread p { max-width: 84%; margin: 0; padding: .65rem 1rem; border-radius: 1.25rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+#thread .me { align-self: flex-end; background: var(--gold); color: var(--crust); border-bottom-right-radius: .35rem; }
+#thread .it { align-self: flex-start; background: var(--cellar); border-bottom-left-radius: .35rem; }
+#thread .wait { color: var(--whey); }
+
+form { position: sticky; bottom: .5rem; display: flex; gap: .5rem; }
+form.done input { display: none; }
+form.done button { flex: 1; }
+input { flex: 1; min-width: 0; padding: .9rem 1.2rem; border: 1px solid var(--seam); border-radius: 999px; background: var(--cellar); color: var(--cream); font: inherit; }
+input::placeholder { color: var(--whey); }
+input:focus { outline: none; border-color: var(--gold); }
+button { padding: .9rem 1.5rem; border: 0; border-radius: 999px; background: var(--gold); color: var(--crust); font: inherit; font-weight: 750; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#note { min-height: 1.45em; margin: .7rem 0 0; color: var(--whey); font-size: 1rem; text-align: center; text-wrap: balance; }
