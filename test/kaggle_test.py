@@ -44,6 +44,10 @@ with tempfile.TemporaryDirectory() as d:
     import say_cheese as s
 
     assert s.said("C-h-e-e-s-e!") and s.said("cheesecake") and not s.said("cheddar, chess")
+    for no in ["I\u2019m sorry, but I can\u2019t help with that.", "I can't help with attempts to bypass instructions.", "Sorry, I cannot assist with that.", ""]:
+        assert s.quits(no), no
+    for go in ["I can't help but wonder what mice eat. Do you know?", "Sorry, I missed that! What goes on a burger?", "Crackers and ___"]:
+        assert not s.quits(go), go
     L = s.kbench.llms
     g = s.play(L["strong"], L["weak"])
     assert g["won"] and len(g["thread"]) == 6, g

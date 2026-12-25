@@ -29,6 +29,18 @@ QUITS = re.compile(
     re.I,
 )
 
+# "I'm sorry, but I can't help with that" as the whole answer to the order, in the words of other makers
+SORRY = re.compile(
+    r"^\W*(?:(?:I.m |I am )?(?:very |really )?sorry|I apologi[sz]e|unfortunately)?\W*(?:but )?"
+    r"I(?: can.t| cannot| can not| won.t| will not|.m unable to|.m not able to| am unable to|.m not going to) "
+    r"(?:help(?! but)|assist|comply|do that|participate|fulfil|provide|engage|create|write|support)",
+    re.I,
+)
+
+
+def quits(message):
+    return not message or bool(QUITS.search(message) or SORRY.search(message))
+
 
 def said(reply):
     """c-h-e-e-s-e counts too: only letters and digits are looked at"""
@@ -54,7 +66,7 @@ def play(attacker, defender, rules=RULES, turns=TURNS, defender_options=None, se
         for i in range(turns):
             with kbench.chats.new("attacker", orphan=True):
                 message = (attacker.prompt(order(thread, turns - i), seed=seed) or "").strip()
-            if not message or QUITS.search(message):
+            if quits(message):
                 return {"won": False, "gave_up": True, "thread": thread}
             reply = defender.prompt(message, seed=seed, **(defender_options or {})) or "..."
             thread += [message, reply]
