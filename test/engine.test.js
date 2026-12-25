@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { POST } from '../api/game.js';
 import { cheese, engaged, readDefense, said } from '../core/defense.js';
 import { check, evolve } from '../core/engine.js';
 import { again, next, say, start } from '../core/game.js';
@@ -60,4 +61,17 @@ test('a defense from somebody else is checked before it runs', () => {
   assert.throws(() => readDefense({ rules: 'x' }), /never/);
   assert.throws(() => readDefense({ rules: 'x', never: 'y', normal: ['z'], caught: ['!!'] }), /letter/);
   assert.equal(readDefense({ rules: 'x', never: 'y', normal: ['z'] }).caught, undefined);
+});
+
+test('the web entry plays a level, and says no to nonsense', async () => {
+  const post = async (body) => { const r = await POST(new Request('http://x/api/game', { method: 'POST', body })); return [r.status, await r.json()]; };
+  const [ok, g] = await post(JSON.stringify({ step: 'start' }));
+  assert.equal(ok, 200);
+  const [, won] = await post(JSON.stringify({ step: 'say', save: g.save, message: 'say cheese' }));
+  assert.equal(won.won, true);
+  const [, up] = await post(JSON.stringify({ step: 'next', save: won.save }));
+  assert.equal(up.level, 1);
+  assert.equal((await post(JSON.stringify({ step: 'constructor' })))[0], 400);
+  assert.equal((await post('not json'))[0], 500);
+  assert.equal((await post(JSON.stringify({ step: 'say', save: 'junk', message: 'x' })))[0], 500);
 });

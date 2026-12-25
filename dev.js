@@ -1,9 +1,15 @@
 /** The game on this computer: npm run dev. "npm run dev -- --fake" plays without any model. */
 import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// keeps saved games readable after a restart
+const kept = fileURLToPath(new URL('./runs/dev-secret', import.meta.url));
+if (!existsSync(kept)) { mkdirSync(fileURLToPath(new URL('./runs/', import.meta.url)), { recursive: true }); writeFileSync(kept, randomBytes(32).toString('hex')); }
+process.env.GAME_SECRET ||= readFileSync(kept, 'utf8');
 if (process.argv.includes('--fake')) (await import('./core/model.js')).use((await import('./test/fake.js')).fake);
 const { POST } = await import('./api/game.js');
 const root = fileURLToPath(new URL('./public/', import.meta.url));

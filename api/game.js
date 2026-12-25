@@ -1,5 +1,7 @@
 import { again, next, say, start } from '../core/game.js';
 
+const steps = { start, say, again, next };
+
 export async function POST(request) {
   let step;
   try {
