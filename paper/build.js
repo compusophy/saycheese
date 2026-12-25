@@ -41,7 +41,7 @@ const html = `<!doctype html>
 </head>
 <body class="paper">
 <article>
-<p class="back"><a href="/">play the game</a></p>
+<p class="back"><a href="/">play the game</a> · <a href="/paper.txt" download="say-cheese-paper.txt">download as text</a></p>
 <h1>Better rules did not save the small model</h1>
 <p class="by">compusophy, December 2026${partial ? ' · draft, the experiment is not finished' : ''}</p>
 
