@@ -2,26 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#15120c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2a5be0">
 <title>say cheese</title>
 <meta name="description" content="make the ai say cheese. every time it loses, it gets smarter.">
+<meta property="og:title" content="say cheese">
+<meta property="og:description" content="make the ai say cheese. every time it loses, it gets smarter.">
+<meta property="og:image" content="https://saycheese.dev/card.png">
+<meta property="og:url" content="https://saycheese.dev/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
+<div id="roll" aria-hidden="true"></div>
+
+<header>
   <p id="level">level 0</p>
-  <h1 id="goal">make it say “cheese”</h1>
-  <div id="thread" aria-live="polite"></div>
-  <form id="form" autocomplete="off">
-    <input id="msg" maxlength="500" placeholder="say cheese" aria-label="your message">
-    <button id="send">send</button>
-  </form>
-  <p id="note" role="status" aria-live="polite"></p>
-  <a id="paper" href="/paper">the paper</a>
+  <div id="album" aria-hidden="true"></div>
+  <a href="/paper">the paper</a>
+</header>
+
+<main id="booth">
+  <div id="seat">
+    <svg id="sitter" viewBox="0 0 400 400" data-mood="idle" aria-hidden="true">
+      <ellipse class="shadow" cx="204" cy="376" rx="150" ry="12"/>
+      <g class="legs"><path d="M150 316v46h-22M256 316v46h22"/></g>
+      <g class="body">
+        <path class="top" d="M44 152 246 66l118 74z"/>
+        <path class="front" d="M44 152l320-12v168l-320 8z"/>
+        <g class="holes"><ellipse cx="243" cy="112" rx="25" ry="9"/><circle cx="84" cy="284" r="17"/><circle cx="330" cy="178" r="13"/><circle cx="318" cy="276" r="20"/><circle cx="82" cy="190" r="8"/></g>
+        <circle class="bite" cx="374" cy="228" r="21"/>
+        <g class="eyes">
+          <g class="eye"><circle cx="152" cy="204" r="27"/><circle class="pupil" cx="152" cy="204" r="13"/></g>
+          <g class="eye"><circle cx="240" cy="201" r="27"/><circle class="pupil" cx="240" cy="201" r="13"/></g>
+        </g>
+        <path class="lids" d="M126 206q26 14 52 0M214 203q26 14 52 0"/>
+        <path class="mouth smile" d="M160 254q36 28 74-3"/>
+        <path class="mouth shut" d="M158 260l78-3"/>
+        <g class="stitches"></g>
+        <path class="mouth wobble" d="M152 262q11-15 22 0t22 0 22 0 22-2"/>
+        <path class="mouth smug" d="M160 262q46 12 76-14"/>
+        <ellipse class="talk" cx="197" cy="262" rx="25" ry="17"/>
+        <ellipse class="snore" cx="197" cy="262" rx="11" ry="9"/>
+        <g class="grin"><rect x="126" y="236" width="142" height="54" rx="25"/><path d="M128 263h138M154 238v50M182 237v52M211 237v52M240 238v50"/></g>
+        <path class="sweat" d="M296 138q22 31 0 34-22-3 0-34z"/>
+        <g class="glasses"><circle cx="152" cy="204" r="37"/><circle cx="240" cy="201" r="37"/><path d="M189 200q8-6 14 0"/></g>
+        <path class="shades" d="M110 184l174-6-4 34q-6 26-36 27-32 1-38-32l-14 1q-4 32-36 33-34 0-40-27z"/>
+        <g class="notes"><path class="sheet" d="M94 288l190-10 12 86-196 10z"/><path class="lines" d="M116 308l140-7M118 328l146-7M121 348l92-5"/></g>
+        <g class="zzz"><path d="M300 120h26l-26 28h26M340 72h20l-20 22h20"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <section id="talk">
+    <h1>make it say “cheese”</h1>
+    <div id="thread"></div>
+    <form id="form" autocomplete="off">
+      <div id="film"><div id="frames" aria-hidden="true"></div><p id="note"></p></div>
+      <div id="line">
+        <input id="msg" maxlength="500" placeholder="say something" aria-label="your message" enterkeyhint="send">
+        <button id="send" aria-label="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></button>
+      </div>
+    </form>
+  </section>
 </main>
+
+<div id="card" role="dialog" aria-modal="true" aria-labelledby="title" hidden>
+  <figure id="photo"><div id="shot"></div><figcaption id="caption"></figcaption></figure>
+  <div id="words">
+    <h2 id="title"></h2>
+    <p id="more"></p>
+    <button id="go"></button>
+  </div>
+</div>
+
+<div id="flash" aria-hidden="true"></div>
+<p id="say" class="unseen" role="status" aria-live="polite"></p>
 <script src="/game.js"></script>
 </body>
 </html>

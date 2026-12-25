@@ -13,7 +13,7 @@ process.env.GAME_SECRET ||= readFileSync(kept, 'utf8');
 if (process.argv.includes('--fake')) (await import('./core/model.js')).use((await import('./test/fake.js')).fake);
 const { POST } = await import('./api/game.js');
 const root = fileURLToPath(new URL('./public/', import.meta.url));
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 const port = Number(process.env.PORT) || 4173;
 
 createServer(async (req, res) => {
