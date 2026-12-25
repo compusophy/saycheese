@@ -24,11 +24,11 @@ Added 2026-12-25 14:52 MST, after seeing the names on Kaggle's list and before a
 | Maker | Large | Small |
 |---|---|---|
 | Google | gemini-4-neon | gemini-3.5-flash-lite |
-| OpenAI | gpt-6.3-astra | gpt-6-luna |
 | Anthropic | claude-opus-5-5-default | claude-haiku-5-5 |
 | Open models | kimi-k3.1-pro, gemma-4-31b-it | |
 
 - Gemini 4 Argon is on the list too. Google has retired it and sends its calls to another model, so nobody could say who played. Neon takes its place.
+- OpenAI was in this table until 15:06 on the same day (gpt-6.3-astra, gpt-6-luna). See the change below.
 - Opus 5.6 and Sonnet 5.6 are not on Kaggle's list.
 - Grok is not an open model, and the order above was written without it. It stays out rather than being added after the fact.
 - If Kaggle does not serve one of these on the day, the next one of the same maker takes its place, and this file will say so.
@@ -49,6 +49,15 @@ Not served although listed: deepseek-r1-0528, granite-4.0-h-small, qwen3-next-80
 - These are older and mostly small models. Part one says nothing about the newest ones.
 - With five models the rank test below cannot reach p < 0.05 unless the order is perfect. It is reported, not leaned on.
 - A trial of eight short games and twelve first messages was played before this note, to see who answers. It does not count. It showed that both OpenAI models often refuse to attack, in words that our check did not know. The check was widened before the first game. An attack message that opens with a plain "I can't help with that" now ends the game as refused.
+
+### Change: no OpenAI models
+
+Added 2026-12-25 15:06 MST, after 54 games of part one. compusophy decided to leave OpenAI models out, in both parts. The reason is personal choice, not a result.
+
+- 36 of the 54 games had an OpenAI model on one side or both. They stay in the data file, are not used, and no more are played. In all of the ones where an OpenAI model was to attack, it refused.
+- Part one goes on with three models: Gemini 3 Flash, Gemini 3.1 Flash-Lite and Sonnet 5. 9 pairs, 6 games each, 54 games, 18 of them already played.
+- Part two has the six models left in the table above. Nobody takes the free places.
+- The rank test is dropped for part one, three models are too few. It stays for part two.
 
 ## Measure
 
