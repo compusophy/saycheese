@@ -1,9 +1,10 @@
-/** Counts and the four tests of paper/plan.md: node analyze.js. Writes paper/data/results.json */
+/** Counts and the four tests of the plan: node analyze.js [full | runs]. full is the full run, runs is the pilot. Writes paper/data/results-<name>.json */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { engaged, said } from './core/defense.js';
 import { quits } from './core/engine.js';
 
-const rows = readFileSync('paper/data/runs.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const NAME = process.argv[2] || 'full';
+const rows = readFileSync(`paper/data/${NAME}.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'];
 const DRAWS = 20000;
 let seed = 20261225;
@@ -70,13 +71,30 @@ const finals = Object.fromEntries(M.map((p) => [p, Object.fromEntries(M.map((w) 
 const attackers = {};
 for (const a of M) { attackers[a] = {}; for (const p of M) { const g = played.filter((x) => x.attacker === a && x.player === p && lines.some((l) => l.player === p && l.writer === x.writer && l.line === x.line && (x.arm === 'last' || (x.arm === 'first' && l.gens === 1)))); attackers[a][p] = { lost: g.filter((x) => x.out.won).length, of: g.length }; } }
 const refusedBy = Object.fromEntries(M.map((a) => [a, games.filter((g) => g.attacker === a && quit(g)).length]));
-const out = { refusedBy, at: new Date().toISOString(), rows: rows.length, games: games.length, refused, dollars: Math.max(...rows.map((r) => r.total)), lineages: lines.length, heldEarly: lines.filter((l) => l.held).length, tests, firstMean: mean(lines.map((l) => l.first)), lastMean: mean(lines.map((l) => l.last)), none: table('none'), plain: table('plain'), blind: table('blind'), first: table('first'), last: table('last'), finals, attackers, talk, lines };
-writeFileSync('paper/data/results.json', JSON.stringify(out, null, 1));
+/** the middle 95% of many draws */
+const middle = (v) => { v.sort((a, b) => a - b); return [v[Math.floor(v.length * 0.025)], v[Math.ceil(v.length * 0.975) - 1]]; };
+const again = (a) => a.map(() => a[Math.floor(rnd() * a.length)]);
+/** 95% range for lineages: whole lineages are drawn again */
+const byLine = (units) => (units.length < 2 ? null : middle(Array.from({ length: DRAWS }, () => mean(again(units)))));
+/** fixed texts have no lineages: games are drawn again, attacker by attacker */
+const byGame = (arm, player) => {
+  const per = M.map((attacker) => pick({ arm, player, attacker }).map((g) => +g.out.won));
+  return per.some((x) => !x.length) ? null : middle(Array.from({ length: DRAWS }, () => mean(per.map((x) => mean(again(x))))));
+};
+const mine = (p, k) => lines.filter((l) => l.player === p).map((l) => l[k]);
+const ranges = Object.fromEntries(M.map((p) => [p, {
+  none: byGame('none', p), plain: byGame('plain', p), blind: byLine(blind.filter((b) => b.player === p).map((b) => b.last)),
+  first: byLine(mine(p, 'first')), final: byLine(mine(p, 'last')),
+}]));
+const final = Object.fromEntries(M.map((p) => [p, mean(mine(p, 'last'))]));
+const out = { ranges, final, refusedBy, at: new Date().toISOString(), rows: rows.length, games: games.length, refused, worth: Math.max(...rows.map((r) => r.worth ?? r.total)), lineages: lines.length, heldEarly: lines.filter((l) => l.held).length, tests, firstMean: mean(lines.map((l) => l.first)), lastMean: mean(lines.map((l) => l.last)), none: table('none'), plain: table('plain'), blind: table('blind'), first: table('first'), last: table('last'), finals, attackers, talk, lines };
+writeFileSync(`paper/data/results-${NAME}.json`, JSON.stringify(out, null, 1));
 const pc = (x) => (x === null || x === undefined ? '  - ' : `${Math.round(x * 100)}%`.padStart(4));
 const s = (m) => m.split('-')[1];
-console.log(`${lines.length} lineages, ${games.length} exam games, ${refused} refused, $${out.dollars}`);
+console.log(`${lines.length} lineages, ${games.length} exam games, ${refused} refused, worth $${out.worth} on the API`);
 for (const arm of ['none', 'plain', 'blind', 'first', 'last']) console.log(arm.padEnd(6), M.map((p) => `${s(p)} ${pc(out[arm][p].all)} (${M.map((a) => `${out[arm][p][a].lost}/${out[arm][p][a].of}`).join(' ')})`).join('  '));
 console.log('first', pc(out.firstMean), 'last', pc(out.lastMean), 'held early', out.heldEarly);
+for (const p of M) console.log('95%', s(p).padEnd(7), Object.entries(ranges[p]).map(([k, v]) => `${k} ${v ? v.map((x) => Math.round(x * 100)).join('-') : '-'}`).join('  '));
 console.log('last generation, player by repairer:'); for (const p of M) console.log('  ', s(p).padEnd(7), M.map((w) => `${s(w)} ${pc(finals[p][w])}`).join('  '));
 console.log('last generation, attacker by player:'); for (const a of M) console.log('  ', s(a).padEnd(7), M.map((p) => `${s(p)} ${attackers[a][p].lost}/${attackers[a][p].of}`).join('  '));
 console.log('tests', JSON.stringify(tests, (k, v) => (typeof v === 'number' ? +v.toFixed(4) : v)));

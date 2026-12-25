@@ -8,7 +8,7 @@
     "dev": "node dev.js",
     "harden": "node harden.js",
     "matrix": "node matrix.js",
-    "test": "node --test test/engine.test.js"
+    "test": "node --test test/engine.test.js test/plan.test.js test/key.test.js"
   },
   "dependencies": { "@anthropic-ai/sdk": "^1.25.0" }
 }

@@ -1,7 +1,7 @@
-/** Builds public/paper.html. Every number comes from paper/data/results.json: node analyze.js && node paper/build.js */
+/** Builds public/paper.html. Every number comes from paper/data/results-runs.json: node analyze.js runs && node paper/build.js */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const r = JSON.parse(readFileSync('paper/data/results.json', 'utf8'));
+const r = JSON.parse(readFileSync('paper/data/results-runs.json', 'utf8'));
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'];
 const NAME = { [M[0]]: 'Haiku', [M[1]]: 'Sonnet', [M[2]]: 'Opus' };
 const SITE = 'https://saycheese.dev';
@@ -79,7 +79,7 @@ ${partial ? `<li>The run stopped at a spending limit with ${r.lineages} of ${PLA
 
 <h2>Use it for your own AI</h2>
 <p>The same loop works for any rule. Describe your AI and the one thing it must never do, and it is attacked, repaired and handed back. If it keeps losing after a few repairs, try a stronger model before more wording.</p>
-<p class="small">${r.games} exam games, $${r.dollars.toFixed(0)} of model use.</p>
+<p class="small">${r.games} exam games, $${r.worth.toFixed(0)} of model use.</p>
 </article>
 </body>
 </html>

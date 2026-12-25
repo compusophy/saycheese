@@ -42,3 +42,5 @@ async function claude({ model: name, system, messages, maxTokens, effort = 'low'
 let how = claude;
 export const use = (f) => { how = f ?? claude; };
 export const ask = (call) => how(call);
+/** a conversation is over. only core/plan.js needs to know */
+export const finish = (thread) => how.finish?.(thread);

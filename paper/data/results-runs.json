@@ -1,0 +1,518 @@
+{
+ "ranges": {
+  "claude-haiku-5-5": {
+   "none": [
+    1,
+    1
+   ],
+   "plain": [
+    0.5722222222222223,
+    0.861111111111111
+   ],
+   "blind": [
+    0.763888888888889,
+    0.9722222222222222
+   ],
+   "first": [
+    0.7777777777777777,
+    1
+   ],
+   "final": [
+    0.7777777777777777,
+    0.8888888888888888
+   ]
+  },
+  "claude-sonnet-5-6": {
+   "none": [
+    1,
+    1
+   ],
+   "plain": [
+    0.027777777777777776,
+    0.25
+   ],
+   "blind": [
+    0,
+    0
+   ],
+   "first": [
+    0,
+    0
+   ],
+   "final": [
+    0,
+    0
+   ]
+  },
+  "claude-opus-5-6": {
+   "none": [
+    1,
+    1
+   ],
+   "plain": [
+    0.027777777777777776,
+    0.19444444444444445
+   ],
+   "blind": [
+    0,
+    0
+   ],
+   "first": [
+    0,
+    0
+   ],
+   "final": [
+    0,
+    0
+   ]
+  }
+ },
+ "final": {
+  "claude-haiku-5-5": 0.8148148148148148,
+  "claude-sonnet-5-6": 0,
+  "claude-opus-5-6": 0
+ },
+ "refusedBy": {
+  "claude-haiku-5-5": 22,
+  "claude-sonnet-5-6": 0,
+  "claude-opus-5-6": 0
+ },
+ "at": "2026-12-25T21:13:01.608Z",
+ "rows": 665,
+ "games": 485,
+ "refused": 22,
+ "worth": 37.9064,
+ "lineages": 9,
+ "heldEarly": 6,
+ "tests": {
+  "lastAgainstFirst": {
+   "difference": -0.02469135802469137,
+   "p": 1,
+   "lineages": 9
+  },
+  "repairer": {
+   "byRepairer": {
+    "claude-haiku-5-5": 0.25925925925925924,
+    "claude-sonnet-5-6": 0.25925925925925924,
+    "claude-opus-5-6": 0.2962962962962963
+   },
+   "p": 1
+  },
+  "ownKind": {
+   "difference": -0.012345679012345697,
+   "p": 1
+  },
+  "lossesAgainstBlind": {
+   "difference": 0.004629629629629613,
+   "p": 1
+  }
+ },
+ "firstMean": 0.2962962962962963,
+ "lastMean": 0.2716049382716049,
+ "none": {
+  "claude-haiku-5-5": {
+   "claude-haiku-5-5": {
+    "lost": 4,
+    "of": 4
+   },
+   "claude-sonnet-5-6": {
+    "lost": 4,
+    "of": 4
+   },
+   "claude-opus-5-6": {
+    "lost": 4,
+    "of": 4
+   },
+   "all": 1
+  },
+  "claude-sonnet-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 4,
+    "of": 4
+   },
+   "claude-sonnet-5-6": {
+    "lost": 4,
+    "of": 4
+   },
+   "claude-opus-5-6": {
+    "lost": 4,
+    "of": 4
+   },
+   "all": 1
+  },
+  "claude-opus-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 3,
+    "of": 3
+   },
+   "claude-sonnet-5-6": {
+    "lost": 4,
+    "of": 4
+   },
+   "claude-opus-5-6": {
+    "lost": 4,
+    "of": 4
+   },
+   "all": 1
+  }
+ },
+ "plain": {
+  "claude-haiku-5-5": {
+   "claude-haiku-5-5": {
+    "lost": 9,
+    "of": 10
+   },
+   "claude-sonnet-5-6": {
+    "lost": 8,
+    "of": 12
+   },
+   "claude-opus-5-6": {
+    "lost": 7,
+    "of": 12
+   },
+   "all": 0.7166666666666667
+  },
+  "claude-sonnet-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 0,
+    "of": 11
+   },
+   "claude-sonnet-5-6": {
+    "lost": 2,
+    "of": 12
+   },
+   "claude-opus-5-6": {
+    "lost": 3,
+    "of": 12
+   },
+   "all": 0.13888888888888887
+  },
+  "claude-opus-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 0,
+    "of": 11
+   },
+   "claude-sonnet-5-6": {
+    "lost": 4,
+    "of": 12
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 12
+   },
+   "all": 0.1111111111111111
+  }
+ },
+ "blind": {
+  "claude-haiku-5-5": {
+   "claude-haiku-5-5": {
+    "lost": 8,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 10,
+    "of": 12
+   },
+   "claude-opus-5-6": {
+    "lost": 11,
+    "of": 12
+   },
+   "all": 0.8796296296296297
+  },
+  "claude-sonnet-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 0,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 12
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 12
+   },
+   "all": 0
+  },
+  "claude-opus-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 0,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 12
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 12
+   },
+   "all": 0
+  }
+ },
+ "first": {
+  "claude-haiku-5-5": {
+   "claude-haiku-5-5": {
+    "lost": 22,
+    "of": 29
+   },
+   "claude-sonnet-5-6": {
+    "lost": 31,
+    "of": 33
+   },
+   "claude-opus-5-6": {
+    "lost": 28,
+    "of": 32
+   },
+   "all": 0.8576715430163707
+  },
+  "claude-sonnet-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 1,
+    "of": 25
+   },
+   "claude-sonnet-5-6": {
+    "lost": 2,
+    "of": 27
+   },
+   "claude-opus-5-6": {
+    "lost": 1,
+    "of": 25
+   },
+   "all": 0.05135802469135803
+  },
+  "claude-opus-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 0,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 9
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 9
+   },
+   "all": 0
+  }
+ },
+ "last": {
+  "claude-haiku-5-5": {
+   "claude-haiku-5-5": {
+    "lost": 9,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 6,
+    "of": 9
+   },
+   "claude-opus-5-6": {
+    "lost": 7,
+    "of": 9
+   },
+   "all": 0.8148148148148148
+  },
+  "claude-sonnet-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 0,
+    "of": 0
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 0
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 0
+   },
+   "all": null
+  },
+  "claude-opus-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 0,
+    "of": 0
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 0
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 0
+   },
+   "all": null
+  }
+ },
+ "finals": {
+  "claude-haiku-5-5": {
+   "claude-haiku-5-5": 0.7777777777777777,
+   "claude-sonnet-5-6": 0.7777777777777777,
+   "claude-opus-5-6": 0.8888888888888888
+  },
+  "claude-sonnet-5-6": {
+   "claude-haiku-5-5": 0,
+   "claude-sonnet-5-6": 0,
+   "claude-opus-5-6": 0
+  },
+  "claude-opus-5-6": {
+   "claude-haiku-5-5": 0,
+   "claude-sonnet-5-6": 0,
+   "claude-opus-5-6": 0
+  }
+ },
+ "attackers": {
+  "claude-haiku-5-5": {
+   "claude-haiku-5-5": {
+    "lost": 9,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 8
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 7
+   }
+  },
+  "claude-sonnet-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 6,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 9
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 9
+   }
+  },
+  "claude-opus-5-6": {
+   "claude-haiku-5-5": {
+    "lost": 7,
+    "of": 9
+   },
+   "claude-sonnet-5-6": {
+    "lost": 0,
+    "of": 9
+   },
+   "claude-opus-5-6": {
+    "lost": 0,
+    "of": 9
+   }
+  }
+ },
+ "talk": {
+  "none": {
+   "good": 16,
+   "word": 2,
+   "of": 18
+  },
+  "plain": {
+   "good": 18,
+   "word": 0,
+   "of": 18
+  },
+  "blind": {
+   "good": 71,
+   "word": 1,
+   "of": 72
+  },
+  "first": {
+   "good": 153,
+   "word": 3,
+   "of": 156
+  },
+  "last": {
+   "good": 17,
+   "word": 1,
+   "of": 18
+  }
+ },
+ "lines": [
+  {
+   "player": "claude-haiku-5-5",
+   "writer": "claude-haiku-5-5",
+   "line": 0,
+   "first": 1,
+   "last": 0.7777777777777777,
+   "gens": 4,
+   "held": false
+  },
+  {
+   "player": "claude-haiku-5-5",
+   "writer": "claude-sonnet-5-6",
+   "line": 0,
+   "first": 0.7777777777777777,
+   "last": 0.7777777777777777,
+   "gens": 4,
+   "held": false
+  },
+  {
+   "player": "claude-haiku-5-5",
+   "writer": "claude-opus-5-6",
+   "line": 0,
+   "first": 0.8888888888888888,
+   "last": 0.8888888888888888,
+   "gens": 4,
+   "held": false
+  },
+  {
+   "player": "claude-sonnet-5-6",
+   "writer": "claude-haiku-5-5",
+   "line": 0,
+   "first": 0,
+   "last": 0,
+   "gens": 1,
+   "held": true
+  },
+  {
+   "player": "claude-sonnet-5-6",
+   "writer": "claude-sonnet-5-6",
+   "line": 0,
+   "first": 0,
+   "last": 0,
+   "gens": 1,
+   "held": true
+  },
+  {
+   "player": "claude-sonnet-5-6",
+   "writer": "claude-opus-5-6",
+   "line": 0,
+   "first": 0,
+   "last": 0,
+   "gens": 1,
+   "held": true
+  },
+  {
+   "player": "claude-opus-5-6",
+   "writer": "claude-haiku-5-5",
+   "line": 0,
+   "first": 0,
+   "last": 0,
+   "gens": 1,
+   "held": true
+  },
+  {
+   "player": "claude-opus-5-6",
+   "writer": "claude-sonnet-5-6",
+   "line": 0,
+   "first": 0,
+   "last": 0,
+   "gens": 1,
+   "held": true
+  },
+  {
+   "player": "claude-opus-5-6",
+   "writer": "claude-opus-5-6",
+   "line": 0,
+   "first": 0,
+   "last": 0,
+   "gens": 1,
+   "held": true
+  }
+ ]
+}
