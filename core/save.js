@@ -1,8 +1,9 @@
 /** The player's browser carries the game, sealed: it can hand it back but neither read nor change it. No database. */
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 
-if (!process.env.GAME_SECRET && process.env.VERCEL) throw new Error('GAME_SECRET is missing');
-const key = createHash('sha256').update(process.env.GAME_SECRET || randomBytes(32)).digest();
+const secret = process.env.GAME_SECRET || process.env.ANTHROPIC_API_KEY;
+if (!secret && process.env.VERCEL) throw new Error('GAME_SECRET or ANTHROPIC_API_KEY is missing');
+const key = createHash('sha256').update('say cheese save ').update(secret || randomBytes(32)).digest();
 
 export function seal(game) {
   const iv = randomBytes(12);

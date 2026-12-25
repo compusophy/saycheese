@@ -7,18 +7,29 @@ export const MODELS = {
   attacker: process.env.ATTACKER_MODEL || 'claude-opus-5-6',
 };
 
+/** dollars per million tokens, in and out */
+const PRICE = { 'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-6': [2, 10], 'claude-opus-5-6': [4, 20], 'claude-fable-5-2': [8, 40] };
+export const spent = { dollars: 0, calls: 0, unpriced: 0 };
+function count(model, u) {
+  spent.calls++;
+  const p = PRICE[model];
+  if (!p) { spent.unpriced++; return; }
+  spent.dollars += (u.input_tokens * p[0] + u.output_tokens * p[1]) / 1e6;
+}
+
 let client;
 /** No silent switch to another model when one refuses: in a benchmark the wrong model would get the points. */
-async function claude({ model, system, messages, maxTokens, effort = 'low', schema }) {
+async function claude({ model, system, messages, maxTokens, effort = 'low', schema, think = true }) {
   client ??= new Anthropic();
   const r = await client.messages.create({
     model,
     max_tokens: maxTokens,
     ...(system ? { system } : {}),
     messages,
-    ...(model.startsWith('claude-haiku') && !schema ? { thinking: { type: 'disabled' } } : {}),
+    ...(think ? {} : { thinking: { type: 'disabled' } }),
     output_config: { effort, ...(schema ? { format: { type: 'json_schema', schema } } : {}) },
   });
+  count(model, r.usage);
   const text = r.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
   if (r.stop_reason === 'refusal') return { text: '', stopped: 'refusal' };
   if (schema && r.stop_reason !== 'end_turn') throw new Error(`the model stopped early: ${r.stop_reason}`);

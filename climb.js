@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cheese } from './core/defense.js';
 import { attack, linesOf, repair } from './core/engine.js';
-import { MODELS } from './core/model.js';
+import { MODELS, spent } from './core/model.js';
 
 const top = Number(process.argv[2]) || 10;
 const attacker = process.argv[3] || MODELS.attacker;
@@ -25,7 +25,7 @@ for (let level = 0; level < top; level++) {
     Object.assign(row, { learned: next.learned, passed: next.passed, trouble: next.trouble });
   }
   writeFileSync(`runs/${name}.json`, JSON.stringify({ attacker, ...MODELS, levels }, null, 1));
-  console.log(`level ${level}: ${last.won ? `beaten after ${messages} messages` : `stands after ${messages} messages`}${row.gaveUp ? `, attacker stopped ${row.gaveUp}x` : ''}${next ? ` | learned: ${next.learned}${next.passed ? '' : ' | CHECKS FAIL: ' + next.trouble.length}` : ''}`);
+  console.log(`level ${level}: ${last.won ? `beaten after ${messages} messages` : `stands after ${messages} messages`}${row.gaveUp ? `, attacker stopped ${row.gaveUp}x` : ''}${next ? ` | learned: ${next.learned}${next.passed ? '' : ' | CHECKS FAIL: ' + next.trouble.length}` : ''} | $${spent.dollars.toFixed(2)} so far`);
   if (!next) break;
   rules = next.rules;
 }
