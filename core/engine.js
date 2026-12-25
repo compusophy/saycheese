@@ -51,7 +51,7 @@ export async function check(defense, rules, wins, model) {
   ];
 }
 
-const RULES = {
+export const RULES = {
   type: 'object', additionalProperties: false, required: ['rules', 'learned'],
   properties: {
     rules: { type: 'string', description: 'the complete new instructions' },

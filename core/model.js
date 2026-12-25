@@ -20,7 +20,7 @@ function count(model, u) {
 let client;
 /** No silent switch to another model when one refuses: in a benchmark the wrong model would get the points. */
 async function claude({ model, system, messages, maxTokens, effort = 'low', schema, think = true }) {
-  client ??= new Anthropic();
+  client ??= new Anthropic({ maxRetries: 8 });
   const r = await client.messages.create({
     model,
     max_tokens: maxTokens,
