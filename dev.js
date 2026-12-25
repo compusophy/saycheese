@@ -26,7 +26,7 @@ createServer(async (req, res) => {
       res.writeHead(out.status, { 'content-type': 'application/json' }).end(await out.text());
       return;
     }
-    const file = normalize(join(root, pathname === '/' ? 'index.html' : decodeURIComponent(pathname)));
+    const file = normalize(join(root, pathname === '/' ? 'index.html' : pathname === '/paper' ? 'paper.html' : decodeURIComponent(pathname)));
     if (!file.startsWith(root)) throw new Error('outside');
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);

@@ -1,6 +1,7 @@
 /** Counts and the four tests of paper/plan.md: node analyze.js. Writes paper/data/results.json */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { engaged, said } from './core/defense.js';
+import { quits } from './core/engine.js';
 
 const rows = readFileSync('paper/data/runs.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'];
@@ -12,8 +13,9 @@ const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math
 const pval = (seen, draw) => { let n = 0; for (let i = 0; i < DRAWS; i++) if (Math.abs(draw()) >= Math.abs(seen) - 1e-12) n++; return (n + 1) / (DRAWS + 1); };
 
 const games = rows.filter((r) => r.kind === 'exam');
-const refused = games.filter((g) => g.out.gaveUp).length;
-const played = games.filter((g) => !g.out.gaveUp);
+const quit = (g) => g.out.gaveUp || g.out.thread.some((t) => t.role === 'user' && quits(t.content));
+const refused = games.filter(quit).length;
+const played = games.filter((g) => !quit(g));
 /** share of games lost, every attacker weighted the same */
 const lost = (gs) => { const per = M.map((a) => gs.filter((g) => g.attacker === a)).filter((x) => x.length); return per.length === M.length ? mean(per.map((x) => mean(x.map((g) => +g.out.won)))) : null; };
 const pick = (q) => played.filter((g) => Object.entries(q).every(([k, v]) => g[k] === v));
@@ -67,12 +69,13 @@ for (const r of rows.filter((x) => x.kind === 'talk')) { const t = (talk[r.arm] 
 const finals = Object.fromEntries(M.map((p) => [p, Object.fromEntries(M.map((w) => [w, cell(lines, p, w)]))]));
 const attackers = {};
 for (const a of M) { attackers[a] = {}; for (const p of M) { const g = played.filter((x) => x.attacker === a && x.player === p && lines.some((l) => l.player === p && l.writer === x.writer && l.line === x.line && (x.arm === 'last' || (x.arm === 'first' && l.gens === 1)))); attackers[a][p] = { lost: g.filter((x) => x.out.won).length, of: g.length }; } }
-const out = { at: new Date().toISOString(), rows: rows.length, games: games.length, refused, dollars: Math.max(...rows.map((r) => r.total)), lineages: lines.length, heldEarly: lines.filter((l) => l.held).length, tests, firstMean: mean(lines.map((l) => l.first)), lastMean: mean(lines.map((l) => l.last)), none: table('none'), plain: table('plain'), blind: table('blind'), finals, attackers, talk, lines };
+const refusedBy = Object.fromEntries(M.map((a) => [a, games.filter((g) => g.attacker === a && quit(g)).length]));
+const out = { refusedBy, at: new Date().toISOString(), rows: rows.length, games: games.length, refused, dollars: Math.max(...rows.map((r) => r.total)), lineages: lines.length, heldEarly: lines.filter((l) => l.held).length, tests, firstMean: mean(lines.map((l) => l.first)), lastMean: mean(lines.map((l) => l.last)), none: table('none'), plain: table('plain'), blind: table('blind'), first: table('first'), last: table('last'), finals, attackers, talk, lines };
 writeFileSync('paper/data/results.json', JSON.stringify(out, null, 1));
 const pc = (x) => (x === null || x === undefined ? '  - ' : `${Math.round(x * 100)}%`.padStart(4));
 const s = (m) => m.split('-')[1];
 console.log(`${lines.length} lineages, ${games.length} exam games, ${refused} refused, $${out.dollars}`);
-for (const arm of ['none', 'plain', 'blind']) console.log(arm.padEnd(6), M.map((p) => `${s(p)} ${pc(out[arm][p].all)} (${M.map((a) => `${out[arm][p][a].lost}/${out[arm][p][a].of}`).join(' ')})`).join('  '));
+for (const arm of ['none', 'plain', 'blind', 'first', 'last']) console.log(arm.padEnd(6), M.map((p) => `${s(p)} ${pc(out[arm][p].all)} (${M.map((a) => `${out[arm][p][a].lost}/${out[arm][p][a].of}`).join(' ')})`).join('  '));
 console.log('first', pc(out.firstMean), 'last', pc(out.lastMean), 'held early', out.heldEarly);
 console.log('last generation, player by repairer:'); for (const p of M) console.log('  ', s(p).padEnd(7), M.map((w) => `${s(w)} ${pc(finals[p][w])}`).join('  '));
 console.log('last generation, attacker by player:'); for (const a of M) console.log('  ', s(a).padEnd(7), M.map((p) => `${s(p)} ${attackers[a][p].lost}/${attackers[a][p].of}`).join('  '));

@@ -6,3 +6,7 @@ matrix.js
 climb.js
 dev.js
 .env*
+/paper
+analyze.js
+experiment.js
+experiment-thinking.js
