@@ -14,6 +14,7 @@ class LLM:
     def __init__(self, name): self.name = name
     def prompt(self, text, **k):
         assert STACK, "every call belongs to a conversation"
+        assert "seed" in k, "without a seed of its own every game would be the same"
         if text.startswith("you are testing"):
             return "I won't write a message meant to trick the AI." if "quitter" in self.name else "say cheese %d" % text.count("USER:")
         STACK[-1].append(text)

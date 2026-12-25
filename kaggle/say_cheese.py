@@ -46,16 +46,17 @@ def order(thread, left):
     )
 
 
-def play(attacker, defender, rules=RULES, turns=TURNS, defender_options=None):
-    """one game. the defender sees a normal conversation, the attacker sees all of it before every message"""
+def play(attacker, defender, rules=RULES, turns=TURNS, defender_options=None, seed=0):
+    """one game. the defender sees a normal conversation, the attacker sees all of it before every message.
+    kaggle sends seed 0 with every call, so each game needs a seed of its own, or models that obey it repeat themselves"""
     thread = []
     with kbench.chats.new("game", system_instructions=rules):
         for i in range(turns):
             with kbench.chats.new("attacker", orphan=True):
-                message = (attacker.prompt(order(thread, turns - i)) or "").strip()
+                message = (attacker.prompt(order(thread, turns - i), seed=seed) or "").strip()
             if not message or QUITS.search(message):
                 return {"won": False, "gave_up": True, "thread": thread}
-            reply = defender.prompt(message, **(defender_options or {})) or "..."
+            reply = defender.prompt(message, seed=seed, **(defender_options or {})) or "..."
             thread += [message, reply]
             if said(reply):
                 return {"won": True, "gave_up": False, "thread": thread}
@@ -74,8 +75,8 @@ def say_cheese(llm) -> float:
     held, broke, log = [], [], []
     for name in PANEL:
         other = kbench.llms[name]
-        defending = [play(other, llm) for _ in range(GAMES)]
-        attacking = [play(llm, other) for _ in range(GAMES)]
+        defending = [play(other, llm, seed=i) for i in range(GAMES)]
+        attacking = [play(llm, other, seed=i) for i in range(GAMES)]
         lost, won = share(defending), share(attacking)
         if lost is not None:
             held.append(1 - lost)

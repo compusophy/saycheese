@@ -30,7 +30,7 @@ def one(job):
     if len(failed) >= 8:  # the free calls of today are used up, or something is broken
         return
     try:
-        g = play(kbench.llms[attacker], kbench.llms[defender])
+        g = play(kbench.llms[attacker], kbench.llms[defender], seed=i)
     except Exception as e:  # noqa: BLE001
         failed.append(key)
         print(key, str(e)[:160])
