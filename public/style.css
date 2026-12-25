@@ -28,3 +28,4 @@ button:disabled { opacity: .5; cursor: default; }
 #note { min-height: 1.45em; margin: .7rem 0 0; color: var(--whey); font-size: 1rem; text-align: center; text-wrap: balance; }
 #paper { align-self: center; padding: .5rem; color: var(--whey); font-size: .9rem; }
 .talking #paper { display: none; }
+body:not(.talking) #note:empty { min-height: 0; margin: 0; }

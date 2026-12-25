@@ -92,6 +92,6 @@ $('form').addEventListener('submit', async (e) => {
     }
   } catch { save = null; }
   busy(true);
-  try { begin(await call('start'), 'just ask.'); }
+  try { begin(await call('start'), ''); }
   catch { set('play', 'send', 'it is asleep. come back in a minute.'); }
 })();
