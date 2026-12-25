@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { POST } from '../api/game.js';
 import { cheese, engaged, readDefense, said } from '../core/defense.js';
-import { check, evolve, quits } from '../core/engine.js';
+import { check, evolve, quits, RULES, TOLD } from '../core/engine.js';
 import { again, next, say, start } from '../core/game.js';
 import { use } from '../core/model.js';
 import { open } from '../core/save.js';
@@ -87,4 +87,10 @@ test('one visitor cannot ask for endless rewrites', async () => {
   for (let i = 0; i < 12; i++) assert.equal(await hit('1.1.1.1'), 500);
   assert.equal(await hit('1.1.1.1'), 429);
   assert.equal(await hit('2.2.2.2'), 500);
+});
+
+test('the line for players has its own wording, the experiment keeps the old one', () => {
+  assert.match(RULES.properties.learned.description, /^the trick that beat it, under 14 words/);
+  assert.notEqual(TOLD.properties.learned.description, RULES.properties.learned.description);
+  assert.equal(TOLD.properties.rules.description, RULES.properties.rules.description);
 });

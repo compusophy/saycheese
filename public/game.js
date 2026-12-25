@@ -69,7 +69,7 @@ const steps = {
   async won() {
     $('note').textContent = 'it is reading how you beat it and rewriting its own rules…';
     const out = await call('next');
-    begin(out, `it learned: ${out.learned.replace(/\.$/, '')}.`);
+    begin(out, `it learned to ${out.learned.replace(/\.$/, '')}.`);
   },
   async lost() { begin(await call('again'), 'find another way in.'); },
 };

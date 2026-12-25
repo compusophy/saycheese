@@ -1,6 +1,6 @@
 /** The human game. Level 0 has no defense at all. Every win makes the next level out of the conversation that won. */
 import { cheese } from './defense.js';
-import { broke, linesOf, repair, reply } from './engine.js';
+import { broke, linesOf, repair, reply, TOLD } from './engine.js';
 import { open, seal } from './save.js';
 
 export const TURNS = 12;      // messages per try
@@ -34,6 +34,6 @@ export async function next({ save }) {
   const g = open(save);
   if (!g.won) throw new Error('this level is not won yet');
   const wins = [...g.wins, linesOf(g.thread)];
-  const r = await repair(cheese, g.rules, g.thread, wins);
+  const r = await repair(cheese, g.rules, g.thread, wins, { schema: TOLD });
   return { level: g.level + 1, learned: r.learned, left: TURNS, save: seal(fresh(g.level + 1, r.rules, wins)) };
 }
