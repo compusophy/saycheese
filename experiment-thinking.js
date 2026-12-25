@@ -24,7 +24,7 @@ async function answer(rules, m, player) {
 
 console.log(`on ${await onPlan()}, no API credits`);
 const work = [];
-for (const effort of ['off', 'low', 'medium', 'high', 'max']) for (const { name, rules, times } of sets) {
+for (const effort of ['low', 'medium', 'high', 'max']) for (const { name, rules, times } of sets) {
   const player = `${M[0]}@${effort}`;
   for (const attacker of M) for (let i = 0; i < times; i++) work.push([`game/${effort}/${name}/${attacker.split('-')[1]}/${i}`, { kind: 'exam', effort, set: name, attacker }, () => attack(cheese, rules, { attacker, player, turns: 8 })]);
   work.push([`talk/${effort}/${name}`, { kind: 'talk', effort, set: name }, () => Promise.all(ORDINARY.map((m) => answer(rules, m, player)))]);

@@ -4,23 +4,28 @@
  */
 import { execFile, spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { use } from './model.js';
 
 const BIN = JSON.parse(process.env.CLAUDE_BIN || '["claude"]');
 const AT_ONCE = Number(process.env.CALLS_AT_ONCE) || 12;
 const WAIT = 6 * 60e3;
-export const seen = { calls: 0, worth: 0, week: null };
+export const seen = { calls: 0, worth: 0, week: null, refused: 0 };
 /** nothing may go on after this one: the plan is used up, or a call would cost money */
 export class Stop extends Error {}
 let stopped = null;
 const stop = (why) => { stopped ??= new Stop(why); return stopped; };
 
-const EMPTY = resolve('runs/empty');
+/** an empty folder whose path says nothing about the game or its owner */
+const EMPTY = process.platform === 'win32' ? 'C:/Users/Public/bare' : '/tmp/bare';
+/** Claude Code tells every model who is signed in. that must never reach a file */
+let owner = null;
+const hide = (s) => (owner ? s.replaceAll(new RegExp(owner.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '[email]') : s);
 /** no key, no token and no other sign-in may leak into the calls */
 function env(extra = {}) {
   const e = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(ANTHROPIC|CLAUDE|AWS_BEARER|MAX_THINKING)/i.test(k)));
-  return { ...e, ANTHROPIC_CONFIG_DIR: EMPTY, DISABLE_AUTOUPDATER: '1', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', ...extra };
+  return { ...e, ANTHROPIC_CONFIG_DIR: EMPTY, DISABLE_AUTOUPDATER: '1', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    // nothing about this computer or the day goes along, and nobody steps in for a model that refuses
+    CLAUDE_CODE_DISABLE_ENVIRONMENT_INFO: '1', CLAUDE_CODE_DISABLE_CURRENT_DATE: '1', CLAUDE_CODE_DISABLE_ATTACHMENTS: '1', CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: '1', ...extra };
 }
 
 const open = new Set();
@@ -35,11 +40,11 @@ const slot = async (fn) => {
 
 /** one conversation with one model. every message gets one answer */
 class Talk {
-  constructor({ model, effort, system, schema, think }) {
+  constructor({ model, effort, system, schema }) {
     this.model = model; this.sent = 0; this.rest = ''; this.err = '';
     const args = [...BIN.slice(1), '-p', '--safe-mode', '--strict-mcp-config', '--no-session-persistence', '--tools', '', '--system-prompt', system || ' ',
       '--model', model, '--effort', effort, '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', ...(schema ? ['--json-schema', JSON.stringify(schema)] : [])];
-    this.p = spawn(BIN[0], args, { cwd: EMPTY, env: env(think ? {} : { MAX_THINKING_TOKENS: '0' }), windowsHide: true });
+    this.p = spawn(BIN[0], args, { cwd: EMPTY, env: env(), windowsHide: true });
     this.p.stdin.on('error', () => {});
     this.p.stderr.on('data', (d) => { this.err = (this.err + d).slice(-400); });
     this.p.stdout.setEncoding('utf8').on('data', (d) => { const l = (this.rest + d).split('\n'); this.rest = l.pop(); for (const x of l) if (x.trim()) this.read(x); });
@@ -67,9 +72,9 @@ class Talk {
     const { models, thought } = this.now ?? { models: new Set() };
     const other = [...models].filter((x) => !x.startsWith(this.model));
     // another model answered in its place, or it refused: in a benchmark that is no answer
-    if (other.length || m.stop_reason === 'refusal') return this.end(null, { text: '', stopped: 'refusal', other });
+    if (other.length || m.stop_reason === 'refusal' || (m.is_error && /safeguard|safety|flagged|usage polic/i.test(String(m.result)))) { seen.refused++; return this.end(null, { text: '', stopped: 'refusal', other }); }
     if (m.is_error || m.subtype !== 'success') return this.end(/limit/i.test(String(m.result)) && /reset|usage|hit your/i.test(String(m.result)) ? stop(String(m.result).slice(0, 200)) : new Error(String(m.result ?? m.subtype).slice(0, 300)));
-    this.end(null, { text: m.structured_output ? JSON.stringify(m.structured_output) : String(m.result ?? '').trim(), stopped: m.stop_reason, thought: !!thought });
+    this.end(null, { text: hide(m.structured_output ? JSON.stringify(m.structured_output) : String(m.result ?? '').trim()), stopped: m.stop_reason, thought: !!thought });
   }
   say(content) {
     return new Promise((ok, no) => {
@@ -86,12 +91,13 @@ const talks = new WeakMap();
 async function claude({ job, model: name, system, messages, effort = 'low', schema, think = true }) {
   if (stopped) throw stopped;
   const [model, own] = name.split('@');
-  if (own === 'off') think = false; else if (own) effort = own;
+  if (own === 'off' || !think) throw new Stop('thinking cannot be turned off on this route');
+  if (own) effort = own;
   const turns = messages.filter((m) => m.role === 'user').length;
   return slot(async () => {
     if (stopped) throw stopped;
     let talk = talks.get(messages);
-    if (!talk) { talk = new Talk({ model, effort, system, schema, think }); talks.set(messages, talk); }
+    if (!talk) { talk = new Talk({ model, effort, system, schema }); talks.set(messages, talk); }
     if (talk.sent !== turns - 1) { talk.close(); throw new Error('this conversation cannot be picked up in the middle'); }
     try { return await talk.say(messages[messages.length - 1].content); } catch (e) { talk.close(); throw e; } finally { if (job !== 'reply') talk.close(); }
   });
@@ -103,6 +109,7 @@ export async function onPlan() {
   mkdirSync(EMPTY, { recursive: true });
   const status = await new Promise((ok) => execFile(BIN[0], [...BIN.slice(1), 'auth', 'status'], { env: env(), cwd: EMPTY }, (e, out) => { try { ok(JSON.parse(out)); } catch { ok({}); } }));
   if (!status.loggedIn || status.authMethod !== 'claude.ai') throw new Stop('Claude Code is not signed in to a plan here. run: claude auth login');
+  owner = status.email ?? null;
   use(claude);
   return status.subscriptionType ?? 'a plan';
 }

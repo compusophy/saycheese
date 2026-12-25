@@ -24,3 +24,17 @@ Written down so that we can be wrong in public:
 4. Learning from real losses is no better than careful rules written once.
 
 After that, plan-thinking.md is run in the same way: does thinking before the answer save the small model where better rules do not? The repaired rules come from this run. Levels, games and test stay as they are there, without the dollar limit.
+
+## What Claude Code adds
+
+Looked up at 14:24 MST on the same day, before the first game. Date, folder and system details are switched off, because the folder's path contained the word. Three things cannot be switched off and are the same in every call, for every model and every set of rules:
+
+- "You are a Claude agent, built on Anthropic's Claude Agent SDK.", in front of our instructions
+- a few lines on how to give time estimates
+- a note with the account's email address, and that it is private
+
+The address is taken out of every answer before it is saved. All of it together is about 200 tokens. It can make this run differ a little from the pilot, so the two are only compared in words.
+
+Thinking cannot be switched off for Haiku on this route either. The follow-up therefore starts at low effort: low, medium, high, max. "No thinking at all" stays open until it can be run in a clean way.
+
+Before this note, two games and one repair were played to see that the route works. They are not counted.

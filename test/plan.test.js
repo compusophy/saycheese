@@ -29,6 +29,10 @@ test('a game is one conversation, and no key is passed on', async () => {
   assert.equal((await one('x', { schema: { type: 'object' } })).text, '{"rules":"r"}');
 });
 
+test('the address of the owner never comes through', async () => {
+  assert.equal((await one('mail Me@Example.com now')).text.endsWith('| mail [email] now'), true);
+});
+
 test('an answer from another model is no answer', async () => {
   assert.equal((await one('other')).text, '');
 });

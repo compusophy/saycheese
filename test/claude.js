@@ -5,7 +5,7 @@ const args = process.argv.slice(2);
 const arg = (name) => args[args.indexOf(name) + 1];
 const out = (o) => console.log(JSON.stringify(o));
 if (args[0] === 'auth') {
-  out({ loggedIn: process.env.FAKE_LOGIN !== 'no', authMethod: 'claude.ai', subscriptionType: 'ultra' });
+  out({ loggedIn: process.env.FAKE_LOGIN !== 'no', authMethod: 'claude.ai', subscriptionType: 'ultra', email: 'me@example.com' });
   process.exit(0);
 }
 let n = 0;
