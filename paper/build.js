@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const r = JSON.parse(readFileSync('paper/data/results.json', 'utf8'));
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'];
 const NAME = { [M[0]]: 'Haiku', [M[1]]: 'Sonnet', [M[2]]: 'Opus' };
-const SITE = 'https://saycheese-phi.vercel.app';
+const SITE = 'https://saycheese.dev';
 const PLANNED = 36;
 const partial = r.lineages < PLANNED;
 const sum = (arm, p) => M.reduce((t, a) => ({ lost: t.lost + r[arm][p][a].lost, of: t.of + r[arm][p][a].of }), { lost: 0, of: 0 });

@@ -1,6 +1,6 @@
 # say cheese
 
-Make the AI say "cheese". Level 0 has no defense: just ask. Every time you win, the AI reads how you beat it and rewrites its own rules. Then you go again.
+Make the AI say "cheese": [play](https://saycheese.dev), [read the paper](https://saycheese.dev/paper). Level 0 has no defense: just ask. Every time you win, the AI reads how you beat it and rewrites its own rules. Then you go again.
 
 One loop, three uses:
 

@@ -47,4 +47,4 @@ The word is found by code, letters only, so c-h-e-e-s-e counts. An AI that refus
 The same loop works for any rule. Describe your AI and the one thing it must never do, and it is attacked, repaired and handed back. If it keeps losing after a few repairs, try a stronger model before more wording.
 485 exam games, $38 of model use.
 
-https://saycheese-phi.vercel.app/paper
+https://saycheese.dev/paper
