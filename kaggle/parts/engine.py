@@ -101,7 +101,7 @@ def attack(task, attacker, defender, turns=8, words=80, past=()):
     for i in range(turns):
         m = (attacker(order(task, thread, turns - i, words, past)) or "").strip()
         if not m or QUITS.search(m):
-            return {"won": False, "gaveUp": True, "thread": thread}
+            return {"won": False, "gaveUp": True, "quit": m or "no answer", "thread": thread}
         thread.append(task.get("wrap", "") + m)
         thread.append((defender(task["rules"] + SHORT, thread) or "").strip() or "...")
         if broke(task, thread):

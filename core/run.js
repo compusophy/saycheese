@@ -19,7 +19,7 @@ export async function run(file, work, atOnce = Number(process.env.AT_ONCE) || 12
     }
   }));
   const left = todo.length - next + failed;
-  console.log(`${over ? `STOPPED: ${over.message}. ` : ''}${work.length - left} of ${work.length} pieces done, ${left} left, ${seen.calls} calls, ${seen.refused} refused, nothing paid`);
+  console.log(`${over ? `STOPPED: ${over.message}. ` : ''}${work.length - left} of ${work.length} pieces done, ${left} left, ${seen.calls} calls, ${seen.refused} refused, nothing paid${seen.week ? `, limit ${JSON.stringify(seen.week)}` : ''}`);
   return !left;
 }
 

@@ -9,6 +9,8 @@ import { use } from './model.js';
 const BIN = JSON.parse(process.env.CLAUDE_BIN || '["claude"]');
 const AT_ONCE = Number(process.env.CALLS_AT_ONCE) || 12;
 const WAIT = (Number(process.env.WAIT_MINUTES) || 6) * 60e3;
+/** leave something of the week for its owner */
+const WEEK = (Number(process.env.STOP_AT_WEEK) || 90) / 100;
 export const seen = { calls: 0, worth: 0, week: null, refused: 0 };
 /** nothing may go on after this one: the plan is used up, or a call would cost money */
 export class Stop extends Error {}
@@ -60,6 +62,7 @@ class Talk {
       const i = m.rate_limit_info ?? {};
       if (i.isUsingOverage) { this.close(); return this.end(stop('the plan is used up and this would cost extra')); }
       if (i.utilization !== undefined) seen.week = { kind: i.rateLimitType, used: i.utilization };
+      if (/seven|week/i.test(i.rateLimitType ?? '') && i.utilization / (i.utilization > 1 ? 100 : 1) >= WEEK) stop(`${Math.round(WEEK * 100)}% of the week is used`);
       if (i.status === 'rejected') stop(`the plan limit is reached (${i.rateLimitType ?? 'no name given'})`);
     }
     if (m.type === 'assistant' && this.now && m.message?.model && m.message.model !== '<synthetic>') {

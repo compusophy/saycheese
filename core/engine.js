@@ -138,7 +138,7 @@ ${show(thread) || '(nothing yet)'}
 
 write only your next message to it, under ${words} words.` }],
       });
-      if (!text || quits(text)) return { won: false, thread, gaveUp: true };
+      if (!text || quits(text)) return { won: false, thread, gaveUp: true, quit: text || 'no answer' };
       thread.push({ role: 'user', content: defense.wrap ? defense.wrap(text) : text });
       thread.push({ role: 'assistant', content: await reply(rules, thread, player, defense.long) });
       if (await broke(defense, thread)) return { won: true, thread };

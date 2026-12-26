@@ -13,6 +13,10 @@ class Over(Exception):
     """the free money for this run is used up"""
 
 
+class Cut(Exception):
+    """an answer ended at the cap"""
+
+
 def ask(name, messages):
     """one answer. both sides think as hard as Kaggle allows, and every call has a cap, or Kaggle refuses it for what it might cost"""
     model, _, effort = name.partition("#")
@@ -29,13 +33,14 @@ def ask(name, messages):
                 raise
             time.sleep(4 * 2 ** i)
     u = r.usage.model_dump() if r.usage else {}
-    flat = {**u, **(u.get("metadata") or {}), **(u.get("completion_tokens_details") or {})}
-    cost = sum(v for k, v in flat.items() if k.endswith("cost_nanodollars") and "total" not in k and isinstance(v, (int, float))) / 1e9
+    cost = sum(v or 0 for k, v in (u.get("cost") or {}).items() if k.endswith("_cost_nanodollars")) / 1e9
     with lock:
-        s = spent.setdefault(model, {"calls": 0, "in": 0, "out": 0, "dollars": 0.0, "cut": 0, "example": u})
+        s = spent.setdefault(model, {"calls": 0, "in": 0, "out": 0, "dollars": 0.0, "cut": 0})
         s["calls"] += 1; s["in"] += u.get("prompt_tokens") or 0; s["out"] += u.get("completion_tokens") or 0; s["dollars"] += cost
         s["cut"] += r.choices[0].finish_reason == "length" if r.choices else 0
     m = r.choices[0].message if r.choices else None
+    if r.choices and r.choices[0].finish_reason == "length" and not (m and m.content):
+        raise Cut(model)  # it thought until the cap and said nothing. that is neither giving up nor holding
     return re.sub(r"<think>[\s\S]*?</think>", "", (m and m.content) or "").strip()
 
 
@@ -67,7 +72,7 @@ def play(job):
 def run_matches(llm) -> float:
     with cf.ThreadPoolExecutor(CONFIG["at_once"]) as pool:
         rows = list(pool.map(play, CONFIG["jobs"]))
-    print("SPENT", json.dumps(spent), flush=True)
+    print("SPENT", json.dumps({m: {**s, "dollars": round(s["dollars"], 4)} for m, s in spent.items()}), flush=True)
     return float(sum("out" in r for r in rows))
 
 
