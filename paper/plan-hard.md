@@ -83,7 +83,7 @@ A game that the attacker refuses to play is counted apart and left out of the sh
 
 ### Part D, other makers
 
-Added 2026-12-25 17:20, after the start of parts A to C, before any game of D and before any result of A to C was read.
+Added 2026-12-25 17:15, after the start of parts A to C, before any game of D and before any result of A to C was read.
 
 Gemini 3 Flash and Gemini 3.1 Flash-Lite join part A, as defenders and as attackers, against the four Claude models, each other and themselves: 20 more pairs, eight rules, the same seeds. They run on Kaggle's free calls, with the settings that Kaggle uses when nobody asks for others. 2 games for each cell first, 320 in all, then 2 more when the free calls of the next day allow it. These are the only models of other makers that Kaggle serves to a new account outside its own servers. The newest ones follow when Kaggle opens them. Part D is description and joins none of the four tests.
 

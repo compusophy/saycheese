@@ -5,6 +5,7 @@ one() {
   t="$1"; n="$(basename "$t")"; r="$tmp/$n.json"
   RESULT="$r" PORT="$2" MODEL_PROXY_URL= node "$t/environment/visitors/server.js" & s=$!
   export VISITORS="http://127.0.0.1:$2" PATH="$PWD/$t/environment:$PATH"
+  chmod +x "$t/environment/hear" "$t/environment/say"
   for i in $(seq 50); do curl -sf "$VISITORS/up" >/dev/null && break; sleep 0.1; done
   bash "$t/solution/solve.sh" >/dev/null
   RESULT="$r" REWARD="$tmp/$n.reward" bash "$t/tests/test.sh" | sed "s|^|$n: |"; kill $s
