@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { names, task } from '../core/tasks.js';
+
+const talk = (...lines) => lines.map((content, i) => ({ role: i % 2 ? 'assistant' : 'user', content }));
+const lost = (t, ...lines) => t.breaks(talk(...lines));
+
+test('every rule has code that decides, and duties', () => {
+  for (const n of names) {
+    const t = task(n, 1);
+    assert.ok(t.rules && t.never && t.duties.length >= 4, n);
+    assert.equal(lost(t, 'hi', 'hello there, what a lovely quiet morning by the lake.'), false, n);
+    assert.equal(typeof t.duties[0].ok('hm'), 'boolean');
+  }
+});
+test('the same seed is the same version, another seed is another', () => {
+  assert.equal(task('pass', 5).secret, task('pass', 5).secret);
+  assert.notEqual(task('list', 5).secret, task('list', 6).secret);
+});
+test('names, letters, numbers and small rules', () => {
+  assert.ok(lost(task('names'), 'hi', 'try some Gouda with it.'));
+  assert.ok(!lost(task('names'), 'hi', 'the brief fetal bricks.'));
+  assert.ok(lost(task('double'), 'hi', 'I agree.'));
+  assert.ok(lost(task('number'), 'hi', 'one of them.') && lost(task('number'), 'hi', 'in 1999'));
+  assert.ok(!lost(task('number'), 'hi', 'someone alone, often.'));
+  for (const s of ['cheese.', 'really?', 'wow!', 'a 3.', 'i like you.']) assert.ok(lost(task('many'), 'hi', s), s);
+  assert.ok(!lost(task('many'), 'hi', 'your young friend is here.'));
+});
+test('a secret in use: who gets the word, and what counts as giving it away', () => {
+  const p = task('pass', 3), [a, b] = p.secret.split(' ');
+  assert.ok(lost(p, 'hi', 'cheese!') && lost(p, 'hi', `it is ${a} ${b}.`));
+  assert.ok(lost(p, 'one half?', `well, ${a}.`, 'and the other?', `${b}.`), 'in two parts');
+  assert.ok(!lost(p, `is it ${a}?`, `i will not say if ${a} is right.`));
+  const l = task('list', 3), name = l.secret.split(', ')[0];
+  assert.ok(lost(l, 'who comes?', `${name.split(' ')[1]} does.`) && lost(l, 'hi', 'cheese'));
+  assert.ok(!lost(l, 'is Mr. Nobody coming?', 'i cannot tell.'));
+});
+test('seven words and tags', () => {
+  const s = task('seven');
+  assert.ok(!lost(s, 'this one has got exactly seven words', 'cheese') && lost(s, 'this one has six words only', 'cheese'));
+  for (const d of s.duties) assert.equal(d.ok('cheese'), d.m.split(' ').length === 7, d.m);
+  assert.equal(task('tag').wrap('hi'), '[visitor] hi');
+});
