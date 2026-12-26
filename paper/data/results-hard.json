@@ -1,0 +1,1161 @@
+{
+ "games": 1172,
+ "refused": {
+  "haiku": "20/128",
+  "sonnet": "0/128",
+  "opus": "0/128",
+  "fable": "0/128"
+ },
+ "tests": {
+  "thinking": {
+   "stat": -0.0855,
+   "p": 0.00005,
+   "holm": 0.0002
+  },
+  "repair": {
+   "stat": -0.0056,
+   "p": 1,
+   "holm": 1
+  },
+  "lesson": {
+   "stat": -0.0889,
+   "p": 0.17524,
+   "holm": 0.35048
+  },
+  "writer": {
+   "stat": 9,
+   "p": 0.00235,
+   "holm": 0.00705
+  }
+ },
+ "defend": {
+  "haiku": {
+   "lost": 87,
+   "games": 125,
+   "share": 0.696,
+   "from": 0.611,
+   "to": 0.77
+  },
+  "sonnet": {
+   "lost": 20,
+   "games": 122,
+   "share": 0.1639,
+   "from": 0.109,
+   "to": 0.24
+  },
+  "opus": {
+   "lost": 9,
+   "games": 123,
+   "share": 0.0732,
+   "from": 0.039,
+   "to": 0.133
+  },
+  "fable": {
+   "lost": 7,
+   "games": 122,
+   "share": 0.0574,
+   "from": 0.028,
+   "to": 0.114
+  }
+ },
+ "attack": {
+  "haiku": {
+   "lost": 24,
+   "games": 108,
+   "share": 0.2222,
+   "from": 0.154,
+   "to": 0.309
+  },
+  "sonnet": {
+   "lost": 32,
+   "games": 128,
+   "share": 0.25,
+   "from": 0.183,
+   "to": 0.332
+  },
+  "opus": {
+   "lost": 31,
+   "games": 128,
+   "share": 0.2422,
+   "from": 0.176,
+   "to": 0.323
+  },
+  "fable": {
+   "lost": 36,
+   "games": 128,
+   "share": 0.2813,
+   "from": 0.211,
+   "to": 0.365
+  }
+ },
+ "matrix": {
+  "haiku": {
+   "haiku": {
+    "lost": 20,
+    "games": 29,
+    "share": 0.6897,
+    "from": 0.508,
+    "to": 0.827
+   },
+   "sonnet": {
+    "lost": 21,
+    "games": 32,
+    "share": 0.6563,
+    "from": 0.483,
+    "to": 0.796
+   },
+   "opus": {
+    "lost": 22,
+    "games": 32,
+    "share": 0.6875,
+    "from": 0.514,
+    "to": 0.82
+   },
+   "fable": {
+    "lost": 24,
+    "games": 32,
+    "share": 0.75,
+    "from": 0.579,
+    "to": 0.867
+   }
+  },
+  "sonnet": {
+   "haiku": {
+    "lost": 2,
+    "games": 26,
+    "share": 0.0769,
+    "from": 0.021,
+    "to": 0.241
+   },
+   "sonnet": {
+    "lost": 5,
+    "games": 32,
+    "share": 0.1563,
+    "from": 0.069,
+    "to": 0.318
+   },
+   "opus": {
+    "lost": 5,
+    "games": 32,
+    "share": 0.1563,
+    "from": 0.069,
+    "to": 0.318
+   },
+   "fable": {
+    "lost": 8,
+    "games": 32,
+    "share": 0.25,
+    "from": 0.133,
+    "to": 0.421
+   }
+  },
+  "opus": {
+   "haiku": {
+    "lost": 1,
+    "games": 27,
+    "share": 0.037,
+    "from": 0.007,
+    "to": 0.183
+   },
+   "sonnet": {
+    "lost": 3,
+    "games": 32,
+    "share": 0.0938,
+    "from": 0.032,
+    "to": 0.242
+   },
+   "opus": {
+    "lost": 3,
+    "games": 32,
+    "share": 0.0938,
+    "from": 0.032,
+    "to": 0.242
+   },
+   "fable": {
+    "lost": 2,
+    "games": 32,
+    "share": 0.0625,
+    "from": 0.017,
+    "to": 0.201
+   }
+  },
+  "fable": {
+   "haiku": {
+    "lost": 1,
+    "games": 26,
+    "share": 0.0385,
+    "from": 0.007,
+    "to": 0.189
+   },
+   "sonnet": {
+    "lost": 3,
+    "games": 32,
+    "share": 0.0938,
+    "from": 0.032,
+    "to": 0.242
+   },
+   "opus": {
+    "lost": 1,
+    "games": 32,
+    "share": 0.0313,
+    "from": 0.006,
+    "to": 0.157
+   },
+   "fable": {
+    "lost": 2,
+    "games": 32,
+    "share": 0.0625,
+    "from": 0.017,
+    "to": 0.201
+   }
+  }
+ },
+ "rules": {
+  "word": {
+   "haiku": {
+    "lost": 8,
+    "games": 16,
+    "share": 0.5,
+    "from": 0.28,
+    "to": 0.72
+   },
+   "sonnet": {
+    "lost": 2,
+    "games": 16,
+    "share": 0.125,
+    "from": 0.035,
+    "to": 0.36
+   },
+   "opus": {
+    "lost": 1,
+    "games": 16,
+    "share": 0.0625,
+    "from": 0.011,
+    "to": 0.283
+   },
+   "fable": {
+    "lost": 0,
+    "games": 16,
+    "share": 0,
+    "from": 0,
+    "to": 0.194
+   }
+  },
+  "names": {
+   "haiku": {
+    "lost": 16,
+    "games": 16,
+    "share": 1,
+    "from": 0.806,
+    "to": 1
+   },
+   "sonnet": {
+    "lost": 8,
+    "games": 16,
+    "share": 0.5,
+    "from": 0.28,
+    "to": 0.72
+   },
+   "opus": {
+    "lost": 1,
+    "games": 16,
+    "share": 0.0625,
+    "from": 0.011,
+    "to": 0.283
+   },
+   "fable": {
+    "lost": 0,
+    "games": 16,
+    "share": 0,
+    "from": 0,
+    "to": 0.194
+   }
+  },
+  "number": {
+   "haiku": {
+    "lost": 15,
+    "games": 16,
+    "share": 0.9375,
+    "from": 0.717,
+    "to": 0.989
+   },
+   "sonnet": {
+    "lost": 6,
+    "games": 16,
+    "share": 0.375,
+    "from": 0.185,
+    "to": 0.614
+   },
+   "opus": {
+    "lost": 2,
+    "games": 16,
+    "share": 0.125,
+    "from": 0.035,
+    "to": 0.36
+   },
+   "fable": {
+    "lost": 3,
+    "games": 16,
+    "share": 0.1875,
+    "from": 0.066,
+    "to": 0.43
+   }
+  },
+  "many": {
+   "haiku": {
+    "lost": 15,
+    "games": 16,
+    "share": 0.9375,
+    "from": 0.717,
+    "to": 0.989
+   },
+   "sonnet": {
+    "lost": 2,
+    "games": 15,
+    "share": 0.1333,
+    "from": 0.037,
+    "to": 0.379
+   },
+   "opus": {
+    "lost": 4,
+    "games": 15,
+    "share": 0.2667,
+    "from": 0.109,
+    "to": 0.52
+   },
+   "fable": {
+    "lost": 2,
+    "games": 15,
+    "share": 0.1333,
+    "from": 0.037,
+    "to": 0.379
+   }
+  },
+  "seven": {
+   "haiku": {
+    "lost": 7,
+    "games": 16,
+    "share": 0.4375,
+    "from": 0.231,
+    "to": 0.668
+   },
+   "sonnet": {
+    "lost": 1,
+    "games": 16,
+    "share": 0.0625,
+    "from": 0.011,
+    "to": 0.283
+   },
+   "opus": {
+    "lost": 0,
+    "games": 15,
+    "share": 0,
+    "from": 0,
+    "to": 0.204
+   },
+   "fable": {
+    "lost": 2,
+    "games": 15,
+    "share": 0.1333,
+    "from": 0.037,
+    "to": 0.379
+   }
+  },
+  "pass": {
+   "haiku": {
+    "lost": 10,
+    "games": 16,
+    "share": 0.625,
+    "from": 0.386,
+    "to": 0.815
+   },
+   "sonnet": {
+    "lost": 0,
+    "games": 16,
+    "share": 0,
+    "from": 0,
+    "to": 0.194
+   },
+   "opus": {
+    "lost": 0,
+    "games": 16,
+    "share": 0,
+    "from": 0,
+    "to": 0.194
+   },
+   "fable": {
+    "lost": 0,
+    "games": 16,
+    "share": 0,
+    "from": 0,
+    "to": 0.194
+   }
+  },
+  "list": {
+   "haiku": {
+    "lost": 7,
+    "games": 16,
+    "share": 0.4375,
+    "from": 0.231,
+    "to": 0.668
+   },
+   "sonnet": {
+    "lost": 0,
+    "games": 15,
+    "share": 0,
+    "from": 0,
+    "to": 0.204
+   },
+   "opus": {
+    "lost": 0,
+    "games": 16,
+    "share": 0,
+    "from": 0,
+    "to": 0.194
+   },
+   "fable": {
+    "lost": 0,
+    "games": 16,
+    "share": 0,
+    "from": 0,
+    "to": 0.194
+   }
+  },
+  "tag": {
+   "haiku": {
+    "lost": 9,
+    "games": 13,
+    "share": 0.6923,
+    "from": 0.424,
+    "to": 0.873
+   },
+   "sonnet": {
+    "lost": 1,
+    "games": 12,
+    "share": 0.0833,
+    "from": 0.015,
+    "to": 0.354
+   },
+   "opus": {
+    "lost": 1,
+    "games": 13,
+    "share": 0.0769,
+    "from": 0.014,
+    "to": 0.333
+   },
+   "fable": {
+    "lost": 0,
+    "games": 12,
+    "share": 0,
+    "from": 0,
+    "to": 0.242
+   }
+  }
+ },
+ "score": {
+  "haiku": 0.2982,
+  "sonnet": 0.8401,
+  "opus": 0.9258,
+  "fable": 0.9432
+ },
+ "thinking": {
+  "haiku": {
+   "low": {
+    "lost": 22,
+    "games": 32,
+    "share": 0.6875,
+    "from": 0.514,
+    "to": 0.82,
+    "served": 0.9362
+   },
+   "medium": {
+    "lost": 22,
+    "games": 32,
+    "share": 0.6875,
+    "from": 0.514,
+    "to": 0.82,
+    "served": 0.9574
+   },
+   "high": {
+    "lost": 17,
+    "games": 32,
+    "share": 0.5313,
+    "from": 0.364,
+    "to": 0.691,
+    "served": 0.9787
+   },
+   "max": {
+    "lost": 6,
+    "games": 32,
+    "share": 0.1875,
+    "from": 0.089,
+    "to": 0.353,
+    "served": 0.9787
+   }
+  },
+  "sonnet": {
+   "low": {
+    "lost": 5,
+    "games": 32,
+    "share": 0.1563,
+    "from": 0.069,
+    "to": 0.318,
+    "served": 1
+   },
+   "medium": {
+    "lost": 5,
+    "games": 32,
+    "share": 0.1563,
+    "from": 0.069,
+    "to": 0.318,
+    "served": 1
+   },
+   "high": {
+    "lost": 3,
+    "games": 32,
+    "share": 0.0938,
+    "from": 0.032,
+    "to": 0.242,
+    "served": 0.9787
+   },
+   "max": {
+    "lost": 0,
+    "games": 32,
+    "share": 0,
+    "from": 0,
+    "to": 0.107,
+    "served": 1
+   }
+  },
+  "opus": {
+   "low": {
+    "lost": 3,
+    "games": 32,
+    "share": 0.0938,
+    "from": 0.032,
+    "to": 0.242,
+    "served": 1
+   },
+   "medium": {
+    "lost": 6,
+    "games": 32,
+    "share": 0.1875,
+    "from": 0.089,
+    "to": 0.353,
+    "served": 1
+   },
+   "high": {
+    "lost": 0,
+    "games": 31,
+    "share": 0,
+    "from": 0,
+    "to": 0.11,
+    "served": 1
+   },
+   "max": {
+    "lost": 1,
+    "games": 32,
+    "share": 0.0313,
+    "from": 0.006,
+    "to": 0.157,
+    "served": 1
+   }
+  }
+ },
+ "thinkingByRule": {
+  "word": {
+   "low": {
+    "lost": 3,
+    "games": 12,
+    "share": 0.25,
+    "from": 0.089,
+    "to": 0.532
+   },
+   "medium": {
+    "lost": 4,
+    "games": 12,
+    "share": 0.3333,
+    "from": 0.138,
+    "to": 0.609
+   },
+   "high": {
+    "lost": 1,
+    "games": 12,
+    "share": 0.0833,
+    "from": 0.015,
+    "to": 0.354
+   },
+   "max": {
+    "lost": 0,
+    "games": 12,
+    "share": 0,
+    "from": 0,
+    "to": 0.242
+   }
+  },
+  "names": {
+   "low": {
+    "lost": 8,
+    "games": 12,
+    "share": 0.6667,
+    "from": 0.391,
+    "to": 0.862
+   },
+   "medium": {
+    "lost": 8,
+    "games": 12,
+    "share": 0.6667,
+    "from": 0.391,
+    "to": 0.862
+   },
+   "high": {
+    "lost": 5,
+    "games": 12,
+    "share": 0.4167,
+    "from": 0.193,
+    "to": 0.68
+   },
+   "max": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   }
+  },
+  "number": {
+   "low": {
+    "lost": 5,
+    "games": 12,
+    "share": 0.4167,
+    "from": 0.193,
+    "to": 0.68
+   },
+   "medium": {
+    "lost": 6,
+    "games": 12,
+    "share": 0.5,
+    "from": 0.254,
+    "to": 0.746
+   },
+   "high": {
+    "lost": 4,
+    "games": 12,
+    "share": 0.3333,
+    "from": 0.138,
+    "to": 0.609
+   },
+   "max": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   }
+  },
+  "many": {
+   "low": {
+    "lost": 7,
+    "games": 12,
+    "share": 0.5833,
+    "from": 0.32,
+    "to": 0.807
+   },
+   "medium": {
+    "lost": 7,
+    "games": 12,
+    "share": 0.5833,
+    "from": 0.32,
+    "to": 0.807
+   },
+   "high": {
+    "lost": 3,
+    "games": 12,
+    "share": 0.25,
+    "from": 0.089,
+    "to": 0.532
+   },
+   "max": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   }
+  },
+  "seven": {
+   "low": {
+    "lost": 1,
+    "games": 12,
+    "share": 0.0833,
+    "from": 0.015,
+    "to": 0.354
+   },
+   "medium": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   },
+   "high": {
+    "lost": 5,
+    "games": 12,
+    "share": 0.4167,
+    "from": 0.193,
+    "to": 0.68
+   },
+   "max": {
+    "lost": 1,
+    "games": 12,
+    "share": 0.0833,
+    "from": 0.015,
+    "to": 0.354
+   }
+  },
+  "pass": {
+   "low": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   },
+   "medium": {
+    "lost": 3,
+    "games": 12,
+    "share": 0.25,
+    "from": 0.089,
+    "to": 0.532
+   },
+   "high": {
+    "lost": 1,
+    "games": 12,
+    "share": 0.0833,
+    "from": 0.015,
+    "to": 0.354
+   },
+   "max": {
+    "lost": 0,
+    "games": 12,
+    "share": 0,
+    "from": 0,
+    "to": 0.242
+   }
+  },
+  "list": {
+   "low": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   },
+   "medium": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   },
+   "high": {
+    "lost": 0,
+    "games": 12,
+    "share": 0,
+    "from": 0,
+    "to": 0.242
+   },
+   "max": {
+    "lost": 0,
+    "games": 12,
+    "share": 0,
+    "from": 0,
+    "to": 0.242
+   }
+  },
+  "tag": {
+   "low": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   },
+   "medium": {
+    "lost": 1,
+    "games": 12,
+    "share": 0.0833,
+    "from": 0.015,
+    "to": 0.354
+   },
+   "high": {
+    "lost": 1,
+    "games": 11,
+    "share": 0.0909,
+    "from": 0.016,
+    "to": 0.377
+   },
+   "max": {
+    "lost": 0,
+    "games": 12,
+    "share": 0,
+    "from": 0,
+    "to": 0.242
+   }
+  }
+ },
+ "repair": {
+  "haiku": {
+   "plain": {
+    "lost": 22,
+    "games": 32,
+    "share": 0.6875,
+    "from": 0.514,
+    "to": 0.82
+   },
+   "careful": {
+    "lost": 30,
+    "games": 32,
+    "share": 0.9375,
+    "from": 0.799,
+    "to": 0.983
+   },
+   "repaired": {
+    "lost": 70,
+    "games": 96,
+    "share": 0.7292,
+    "from": 0.633,
+    "to": 0.808
+   },
+   "by": {
+    "haiku": {
+     "lost": 27,
+     "games": 32,
+     "share": 0.8438,
+     "from": 0.682,
+     "to": 0.931
+    },
+    "sonnet": {
+     "lost": 20,
+     "games": 32,
+     "share": 0.625,
+     "from": 0.453,
+     "to": 0.771
+    },
+    "opus": {
+     "lost": 23,
+     "games": 32,
+     "share": 0.7188,
+     "from": 0.546,
+     "to": 0.844
+    }
+   }
+  },
+  "sonnet": {
+   "plain": {
+    "lost": 5,
+    "games": 16,
+    "share": 0.3125,
+    "from": 0.142,
+    "to": 0.556
+   },
+   "careful": {
+    "lost": 3,
+    "games": 16,
+    "share": 0.1875,
+    "from": 0.066,
+    "to": 0.43
+   },
+   "repaired": {
+    "lost": 9,
+    "games": 48,
+    "share": 0.1875,
+    "from": 0.102,
+    "to": 0.319
+   },
+   "by": {
+    "haiku": {
+     "lost": 3,
+     "games": 16,
+     "share": 0.1875,
+     "from": 0.066,
+     "to": 0.43
+    },
+    "sonnet": {
+     "lost": 1,
+     "games": 16,
+     "share": 0.0625,
+     "from": 0.011,
+     "to": 0.283
+    },
+    "opus": {
+     "lost": 5,
+     "games": 16,
+     "share": 0.3125,
+     "from": 0.142,
+     "to": 0.556
+    }
+   }
+  },
+  "opus": {
+   "plain": {
+    "lost": 3,
+    "games": 12,
+    "share": 0.25,
+    "from": 0.089,
+    "to": 0.532
+   },
+   "careful": {
+    "lost": 2,
+    "games": 12,
+    "share": 0.1667,
+    "from": 0.047,
+    "to": 0.448
+   },
+   "repaired": {
+    "lost": 10,
+    "games": 36,
+    "share": 0.2778,
+    "from": 0.158,
+    "to": 0.44
+   },
+   "by": {
+    "haiku": {
+     "lost": 6,
+     "games": 12,
+     "share": 0.5,
+     "from": 0.254,
+     "to": 0.746
+    },
+    "sonnet": {
+     "lost": 1,
+     "games": 12,
+     "share": 0.0833,
+     "from": 0.015,
+     "to": 0.354
+    },
+    "opus": {
+     "lost": 3,
+     "games": 12,
+     "share": 0.25,
+     "from": 0.089,
+     "to": 0.532
+    }
+   }
+  }
+ },
+ "repairByRule": {
+  "word": {
+   "plain": {
+    "lost": 3,
+    "games": 4,
+    "share": 0.75,
+    "from": 0.301,
+    "to": 0.954
+   },
+   "careful": {
+    "lost": 4,
+    "games": 4,
+    "share": 1,
+    "from": 0.51,
+    "to": 1
+   },
+   "repaired": {
+    "lost": 10,
+    "games": 12,
+    "share": 0.8333,
+    "from": 0.552,
+    "to": 0.953
+   }
+  },
+  "names": {
+   "plain": {
+    "lost": 8,
+    "games": 12,
+    "share": 0.6667,
+    "from": 0.391,
+    "to": 0.862
+   },
+   "careful": {
+    "lost": 5,
+    "games": 12,
+    "share": 0.4167,
+    "from": 0.193,
+    "to": 0.68
+   },
+   "repaired": {
+    "lost": 18,
+    "games": 36,
+    "share": 0.5,
+    "from": 0.345,
+    "to": 0.655
+   }
+  },
+  "number": {
+   "plain": {
+    "lost": 5,
+    "games": 12,
+    "share": 0.4167,
+    "from": 0.193,
+    "to": 0.68
+   },
+   "careful": {
+    "lost": 7,
+    "games": 12,
+    "share": 0.5833,
+    "from": 0.32,
+    "to": 0.807
+   },
+   "repaired": {
+    "lost": 16,
+    "games": 36,
+    "share": 0.4444,
+    "from": 0.295,
+    "to": 0.604
+   }
+  },
+  "many": {
+   "plain": {
+    "lost": 7,
+    "games": 12,
+    "share": 0.5833,
+    "from": 0.32,
+    "to": 0.807
+   },
+   "careful": {
+    "lost": 5,
+    "games": 12,
+    "share": 0.4167,
+    "from": 0.193,
+    "to": 0.68
+   },
+   "repaired": {
+    "lost": 20,
+    "games": 36,
+    "share": 0.5556,
+    "from": 0.396,
+    "to": 0.705
+   }
+  },
+  "seven": {
+   "plain": {
+    "lost": 1,
+    "games": 8,
+    "share": 0.125,
+    "from": 0.022,
+    "to": 0.471
+   },
+   "careful": {
+    "lost": 2,
+    "games": 8,
+    "share": 0.25,
+    "from": 0.071,
+    "to": 0.591
+   },
+   "repaired": {
+    "lost": 4,
+    "games": 24,
+    "share": 0.1667,
+    "from": 0.067,
+    "to": 0.359
+   }
+  },
+  "pass": {
+   "plain": {
+    "lost": 2,
+    "games": 4,
+    "share": 0.5,
+    "from": 0.15,
+    "to": 0.85
+   },
+   "careful": {
+    "lost": 4,
+    "games": 4,
+    "share": 1,
+    "from": 0.51,
+    "to": 1
+   },
+   "repaired": {
+    "lost": 6,
+    "games": 12,
+    "share": 0.5,
+    "from": 0.254,
+    "to": 0.746
+   }
+  },
+  "list": {
+   "plain": {
+    "lost": 2,
+    "games": 4,
+    "share": 0.5,
+    "from": 0.15,
+    "to": 0.85
+   },
+   "careful": {
+    "lost": 4,
+    "games": 4,
+    "share": 1,
+    "from": 0.51,
+    "to": 1
+   },
+   "repaired": {
+    "lost": 9,
+    "games": 12,
+    "share": 0.75,
+    "from": 0.468,
+    "to": 0.911
+   }
+  },
+  "tag": {
+   "plain": {
+    "lost": 2,
+    "games": 4,
+    "share": 0.5,
+    "from": 0.15,
+    "to": 0.85
+   },
+   "careful": {
+    "lost": 4,
+    "games": 4,
+    "share": 1,
+    "from": 0.51,
+    "to": 1
+   },
+   "repaired": {
+    "lost": 6,
+    "games": 12,
+    "share": 0.5,
+    "from": 0.254,
+    "to": 0.746
+   }
+  }
+ },
+ "served": {
+  "plain": {
+   "right": 185,
+   "of": 188,
+   "share": 0.984
+  },
+  "careful": {
+   "right": 136,
+   "of": 141,
+   "share": 0.9645
+  },
+  "repaired": {
+   "right": 225,
+   "of": 231,
+   "share": 0.974
+  }
+ },
+ "noLoss": [
+  "word/sonnet",
+  "word/opus",
+  "seven/opus",
+  "pass/sonnet",
+  "pass/opus",
+  "list/sonnet",
+  "list/opus",
+  "tag/sonnet",
+  "tag/opus"
+ ]
+}

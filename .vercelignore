@@ -16,3 +16,6 @@ experiment-hard.js
 experiment-hard-test.js
 .github
 analyze-hard.js
+experiment-hard-makers.js
+experiment-hard-max.js
+analyze-hard-strict.js

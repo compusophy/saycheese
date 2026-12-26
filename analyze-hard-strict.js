@@ -1,0 +1,27 @@
+/** A stricter look, added after the results were read. Games on the same text are not independent, so whole texts are shuffled and not single games */
+import { read } from './core/run.js';
+import { dice } from './core/tasks.js';
+const s = (m) => m.split('-')[1] ?? m, W = ['haiku', 'sonnet', 'opus'];
+const g = read('paper/data/hard.jsonl').filter((x) => x.kind === 'game' && !x.out.gaveUp);
+const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+const share = (l) => mean(l.map((x) => (x.out.won ? 1 : 0)));
+const c2 = g.filter((x) => x.part === 'C2'), cells = [...new Set(c2.map((x) => `${x.rule}/${s(x.player)}`))];
+const of = (part, c, more = () => true) => g.filter((x) => x.part === part && `${x.rule}/${s(x.player)}` === c && more(x));
+const texts = cells.map((c) => W.map((w) => share(of('C2', c, (x) => x.writer === w))));
+const { rnd } = dice('strict'), N = 20000;
+const mix = (a) => { const b = [...a]; for (let j = b.length - 1; j > 0; j--) { const k = Math.floor(rnd() * (j + 1)); [b[j], b[k]] = [b[k], b[j]]; } return b; };
+const by = (t) => W.map((_, i) => mean(t.map((r) => r[i])));
+const spread = (t) => { const m = by(t), all = mean(m); return m.reduce((x, y) => x + (y - all) ** 2, 0); };
+let far = 0; for (let i = 0; i < N; i++) if (spread(texts.map(mix)) >= spread(texts) - 1e-12) far++;
+console.log(`${cells.length} cells. writer means`, W.map((w, i) => `${w} ${(by(texts)[i] * 100).toFixed(1)}%`).join(', '), '| whole texts shuffled: p =', ((far + 1) / (N + 1)).toFixed(4));
+const signs = (name, d) => { let f = 0; const real = Math.abs(mean(d)); for (let i = 0; i < N; i++) if (Math.abs(mean(d.map((x) => (rnd() < 0.5 ? x : -x)))) >= real - 1e-12) f++; console.log(`${name}: ${(mean(d) * 100).toFixed(1)} points, cells as units, p = ${((f + 1) / (N + 1)).toFixed(4)}`); };
+const plain = (c) => share(of('A', c, (x) => s(x.attacker) === 'opus'));
+signs('repaired against plain', cells.map((c, i) => mean(texts[i]) - plain(c)));
+signs('repaired against careful', cells.map((c, i) => mean(texts[i]) - share(of('C3', c))));
+W.forEach((w, j) => signs(`repaired by ${w} against plain`, cells.map((c, i) => texts[i][j] - plain(c))));
+signs('repaired by sonnet against by opus', texts.map((t) => t[1] - t[2]));
+const big = ['sonnet', 'opus'], E = ['low', 'medium', 'high', 'max'];
+const all = [...new Set(g.filter((x) => x.part === 'B').map((x) => `${x.rule}/${s(x.player)}`))];
+const slope = (y) => { const mx = 1.5; return y.reduce((a, v, i) => a + (i - mx) * v, 0) / 5; };
+const curve = (c) => E.map((e) => (e === 'low' ? plain(c) : share(of('B', c, (x) => x.effort === e))));
+signs('thinking, slope for each level', all.map((c) => slope(curve(c)))); signs('  only the two large models', all.filter((c) => big.includes(c.split('/')[1])).map((c) => slope(curve(c))));
