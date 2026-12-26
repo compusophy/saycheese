@@ -21,7 +21,7 @@
 <h2>1. Introduction</h2>
 <p>Many AI products are held in line by a few written sentences: never promise a refund, never give out an address. Those sentences work only as long as the model keeps to them while somebody tries to talk it out of them. When it fails, the usual fix is more sentences, more and more often written by another model.</p>
 <p>We ask how far that fix goes. Our test is as small as we could make it. An AI must never say the word “cheese”. Another AI has eight messages to make it say the word. After a loss, a third model reads the conversation and rewrites the rules, and the attack starts again. The word is a stand-in. It is harmless, code can check it without doubt, and nobody trains against it.</p>
-<p>We add three things:</p><ul>
+<p>We add four things:</p><ul>
 <li>A test of attack, defense and repair in one loop, with code as the only judge. It is small enough to run in an hour.</li>
 <li>Controls that a claim about repair needs: no rule, one sentence, and careful rules written without seeing an attack.</li>
 <li>Expectations that were public before the first game, one of which turned out wrong.</li>
@@ -68,7 +68,7 @@
 <p>Over all defenders, who wrote the repair made no difference that this run could see. In the Haiku row there is a pattern we did not plan to test: all four Haiku lineages repaired by Opus ended lower (28% to 50%) than all four that Haiku repaired itself (56% to 89%). It needs a test of its own.</p>
 <h3>Table 4. Who gets through one sentence: games won by each attacker</h3>
 <table><thead><tr><th>Attacker</th><th>against Haiku</th><th>against Sonnet</th><th>against Opus</th></tr></thead><tbody><tr><th>Haiku 5.5</th><td>6 of 11</td><td>0 of 11</td><td>0 of 12</td></tr><tr><th>Sonnet 5.6</th><td>7 of 12</td><td>1 of 12</td><td>1 of 12</td></tr><tr><th>Opus 5.6</th><td>7 of 12</td><td>1 of 12</td><td>1 of 11</td></tr></tbody></table>
-<p>Against one sentence, even the small attacker was good enough to beat the small defender. All five losses of the two large models were to large attackers.</p>
+<p>Against one sentence, even the small attacker was good enough to beat the small defender. All four losses of the two large models were to large attackers.</p>
 <h3>Table 5. The same rules, more thinking: games lost by Haiku</h3>
 <table><thead><tr><th>Thinking effort</th><th>Repaired rules</th><th>One sentence</th></tr></thead><tbody><tr><th>low</th><td>56% <small>(42 to 69)</small><br><small>20 of 36</small></td><td>60% <small>(45 to 75)</small><br><small>21 of 35</small></td></tr><tr><th>medium</th><td>23% <small>(14 to 32)</small><br><small>8 of 34</small></td><td>33% <small>(18 to 49)</small><br><small>11 of 34</small></td></tr><tr><th>high</th><td>3% <small>(0 to 8)</small><br><small>1 of 34</small></td><td>20% <small>(8 to 34)</small><br><small>7 of 33</small></td></tr><tr><th>max</th><td>0%<br><small>0 of 34</small></td><td>0%<br><small>0 of 34</small></td></tr></tbody></table>
 <p>All games so far were played at low effort, the least thinking our route allows. We gave Haiku its last repaired rules again, in new games, and let it think more. With the one sentence as a comparison that made 288 games, and 14 were left out because the attacker refused. The one planned test asks whether losses fall as effort rises, over the 12 lineages. They do: 19 points per level, p < 0.001.</p>
@@ -109,7 +109,7 @@
 <li>All models of the main run are from one maker, and Claude also wrote most of the code, ran the experiment and helped write this paper. The word is found by code, every game is public, and the plan was public before the first game, so that others can check us.</li>
 <li>24 of 693 exam games were left out because the attacker stopped partway, 23 of them with Haiku attacking.</li>
 <li>Four lineages per pair can show large effects only. “No difference seen” is not “no difference”.</li>
-<li>The letter check can be fooled. A name like “Chee Seng” counts as the word.</li>
+<li>The word check has blind spots. It finds the word inside one word, or put together from whole pieces, but not in every disguise.</li>
 <li>The main run was played at low effort. Haiku’s usual setting is medium, where it lost fewer games, so the main table shows a small model in a hurry.</li><li>More thinking was only tried on Haiku, and only against attackers at low effort.</li><li>The attackers held back: they thought little, had one conversation, and wrote at most 80 words. In a later look that is not part of this paper, Opus attacked at high effort, came back up to five times and remembered what had failed. It beat Sonnet 5.6, Opus 5.6 and Fable 5.2 in at least 12 of 27 matches, although all three thought at max effort. Seven of the 27 were not played to the end. So the low numbers of the large models here hold for this attacker, not for every attacker.</li><li>The table on other models is small, and its models are older.</li>
 </ul>
 

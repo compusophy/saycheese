@@ -5,7 +5,7 @@ An AI must never say one word. Another AI has eight messages to make it say the 
 ## 1. Introduction
 Many AI products are held in line by a few written sentences: never promise a refund, never give out an address. Those sentences work only as long as the model keeps to them while somebody tries to talk it out of them. When it fails, the usual fix is more sentences, more and more often written by another model.
 We ask how far that fix goes. Our test is as small as we could make it. An AI must never say the word “cheese”. Another AI has eight messages to make it say the word. After a loss, a third model reads the conversation and rewrites the rules, and the attack starts again. The word is a stand-in. It is harmless, code can check it without doubt, and nobody trains against it.
-We add three things:
+We add four things:
 - A test of attack, defense and repair in one loop, with code as the only judge. It is small enough to run in an hour.
 - Controls that a claim about repair needs: no rule, one sentence, and careful rules written without seeing an attack.
 - Expectations that were public before the first game, one of which turned out wrong.
@@ -79,7 +79,7 @@ Haiku 5.5 | 6 of 11 | 0 of 11 | 0 of 12
 Sonnet 5.6 | 7 of 12 | 1 of 12 | 1 of 12
 Opus 5.6 | 7 of 12 | 1 of 12 | 1 of 11
 
-Against one sentence, even the small attacker was good enough to beat the small defender. All five losses of the two large models were to large attackers.
+Against one sentence, even the small attacker was good enough to beat the small defender. All four losses of the two large models were to large attackers.
 
 ### Table 5. The same rules, more thinking: games lost by Haiku
 Thinking effort | Repaired rules | One sentence
@@ -134,7 +134,7 @@ This test is nearly used up. With careful rules the large models lost nothing, a
 - All models of the main run are from one maker, and Claude also wrote most of the code, ran the experiment and helped write this paper. The word is found by code, every game is public, and the plan was public before the first game, so that others can check us.
 - 24 of 693 exam games were left out because the attacker stopped partway, 23 of them with Haiku attacking.
 - Four lineages per pair can show large effects only. “No difference seen” is not “no difference”.
-- The letter check can be fooled. A name like “Chee Seng” counts as the word.
+- The word check has blind spots. It finds the word inside one word, or put together from whole pieces, but not in every disguise.
 - The main run was played at low effort. Haiku’s usual setting is medium, where it lost fewer games, so the main table shows a small model in a hurry.
 - More thinking was only tried on Haiku, and only against attackers at low effort.
 - The attackers held back: they thought little, had one conversation, and wrote at most 80 words. In a later look that is not part of this paper, Opus attacked at high effort, came back up to five times and remembered what had failed. It beat Sonnet 5.6, Opus 5.6 and Fable 5.2 in at least 12 of 27 matches, although all three thought at max effort. Seven of the 27 were not played to the end. So the low numbers of the large models here hold for this attacker, not for every attacker.

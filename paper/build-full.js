@@ -137,7 +137,7 @@ ${S.discussion}
 <li>All models of the main run are from one maker, and Claude also wrote most of the code, ran the experiment and helped write this paper. The word is found by code, every game is public, and the plan was public before the first game, so that others can check us.</li>
 <li>${r.refused} of ${r.games} exam games were left out because the attacker stopped partway, ${r.refusedBy[M[0]]} of them with Haiku attacking.</li>
 <li>Four lineages per pair can show large effects only. “No difference seen” is not “no difference”.</li>
-<li>The letter check can be fooled. A name like “Chee Seng” counts as the word.</li>
+<li>The word check has blind spots. It finds the word inside one word, or put together from whole pieces, but not in every disguise.</li>
 ${S.limits}
 </ul>
 

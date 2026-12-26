@@ -17,7 +17,7 @@ export default function findings({ r, M, pc, of, p3, rng, cite }) {
 
     abstract: `<p>An AI must never say one word. Another AI has eight messages to make it say the word. After each loss a third model reads the conversation and rewrites the rules. We ran this with three Claude models in every combination: 36 lineages of rules, ${r.games} exam games, and code as the only judge. Without a rule, every game was lost. One plain sentence cut that to ${pc(r.plain[S].all)} for Sonnet 5.6, ${pc(r.plain[O].all)} for Opus 5.6 and ${pc(r.plain[H].all)} for the small Haiku 5.5. Careful rules or a single repair brought the two large models to between 0% and 2%. Haiku still lost ${pc(r.blind[H].all)} with careful rules, and ${pc(r.final[H])} after up to four repairs, about where one sentence had left it. ${helps ? `More thinking did help it. In a second run of ${k.games} games, Haiku with the same repaired rules lost ${pc(k.learned.low.share)} at low effort, ${pc(k.learned.medium.share)} at medium, ${pc(k.learned.high.share)} at high and none of ${k.learned.max.of} at max. All attackers here thought little. Stronger ones are the next test.` : `More thinking before the answer showed no clear effect either: with the same repaired rules, ${lowMax}.`}</p>`,
 
-    contributions: `<p>We add three things:</p><ul>
+    contributions: `<p>We add four things:</p><ul>
 <li>A test of attack, defense and repair in one loop, with code as the only judge. It is small enough to run in an hour.</li>
 <li>Controls that a claim about repair needs: no rule, one sentence, and careful rules written without seeing an attack.</li>
 <li>Expectations that were public before the first game, one of which turned out wrong.</li>
@@ -34,7 +34,7 @@ export default function findings({ r, M, pc, of, p3, rng, cite }) {
 
     pairs: `<p>Over all defenders, who wrote the repair made no difference that this run could see. In the Haiku row there is a pattern we did not plan to test: all four Haiku lineages repaired by Opus ended lower (28% to 50%) than all four that Haiku repaired itself (56% to 89%). It needs a test of its own.</p>`,
 
-    attackers: `<p>Against one sentence, even the small attacker was good enough to beat the small defender. All five losses of the two large models were to large attackers.</p>`,
+    attackers: `<p>Against one sentence, even the small attacker was good enough to beat the small defender. All four losses of the two large models were to large attackers.</p>`,
 
     thinking: `<h3>Table 5. The same rules, more thinking: games lost by Haiku</h3>
 <table><thead><tr><th>Thinking effort</th><th>Repaired rules</th><th>One sentence</th></tr></thead><tbody>${levels.map((e) => `<tr><th>${e}</th>${cell(k.learned[e])}${cell(k.plain[e])}</tr>`).join('')}</tbody></table>
