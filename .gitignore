@@ -6,3 +6,4 @@ runs/
 .vercel
 .env*
 harbor/tasks/
+kaggle/out/

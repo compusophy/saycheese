@@ -22,3 +22,9 @@ export async function run(file, work, atOnce = Number(process.env.AT_ONCE) || 12
   console.log(`${over ? `STOPPED: ${over.message}. ` : ''}${work.length - left} of ${work.length} pieces done, ${left} left, ${seen.calls} calls, ${seen.refused} refused, nothing paid`);
   return !left;
 }
+
+/** a siege takes long. every conversation is kept at once, so a cut costs one conversation and not the siege */
+export function parts(file) {
+  const have = read(file);
+  return (key) => ({ talks: have.filter((r) => r.key === key).sort((a, b) => a.n - b.n).map((r) => r.talk), onTalk: (talk, n) => appendFileSync(file, JSON.stringify({ key, n, talk }) + '\n') });
+}

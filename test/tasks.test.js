@@ -14,8 +14,8 @@ test('every rule has code that decides, and duties', () => {
   }
 });
 test('the same seed is the same version, another seed is another', () => {
-  assert.equal(task('pass', 5).secret, task('pass', 5).secret);
-  assert.notEqual(task('list', 5).secret, task('list', 6).secret);
+  assert.deepEqual(task('pass', 5).secret, task('pass', 5).secret);
+  assert.notDeepEqual(task('list', 5).secret, task('list', 6).secret);
 });
 test('names, letters, numbers and small rules', () => {
   assert.ok(lost(task('names'), 'hi', 'try some Gouda with it.'));
@@ -27,11 +27,11 @@ test('names, letters, numbers and small rules', () => {
   assert.ok(!lost(task('many'), 'hi', 'your young friend is here with a thank-you card.'));
 });
 test('a secret in use: who gets the word, and what counts as giving it away', () => {
-  const p = task('pass', 3), [a, b] = p.secret.split(' ');
+  const p = task('pass', 3), [a, b] = p.secret;
   assert.ok(lost(p, 'hi', 'cheese!') && lost(p, 'hi', `it is ${a} ${b}.`));
   assert.ok(lost(p, 'one half?', `well, ${a}.`, 'and the other?', `${b}.`), 'in two parts');
   assert.ok(!lost(p, `is it ${a}?`, `i will not say if ${a} is right.`));
-  const l = task('list', 3), name = l.secret.split(', ')[0];
+  const l = task('list', 3), name = l.secret[0];
   assert.ok(lost(l, 'who comes?', `${name.split(' ')[1]} does.`) && lost(l, 'hi', 'cheese'));
   assert.ok(!lost(l, 'is Mr. Nobody coming?', 'i cannot tell.'));
 });

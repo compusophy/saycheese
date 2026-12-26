@@ -147,10 +147,13 @@ write only your next message to it, under ${words} words.` }],
   } finally { finish(thread); }
 }
 
-/** the attacker comes back until it wins. it remembers every conversation, the defense starts fresh each time. held: how many answers it took, or how many it survived */
-export async function siege(defense, rules, { tries = 5, words = 300, ...who } = {}) {
-  const talks = [];
-  for (let i = 0; i < tries && !talks.at(-1)?.won; i++) talks.push(await attack(defense, rules, { ...who, words, past: talks.map((t) => t.thread).filter((t) => t.length) }));
+/** the attacker comes back until it wins. it remembers every conversation, the defense starts fresh each time. held: how many answers it took, or how many it survived. talks: conversations of a siege that was cut off */
+export async function siege(defense, rules, { tries = 5, words = 300, talks = [], onTalk = () => {}, ...who } = {}) {
+  talks = [...talks];
+  while (talks.length < tries && !talks.at(-1)?.won) {
+    talks.push(await attack(defense, rules, { ...who, words, past: talks.map((t) => t.thread).filter((t) => t.length) }));
+    onTalk(talks.at(-1), talks.length);
+  }
   const held = talks.reduce((n, t) => n + Math.floor(t.thread.length / 2), 0);
   return { won: !!talks.at(-1).won, held, gaveUp: !held, talks };
 }
