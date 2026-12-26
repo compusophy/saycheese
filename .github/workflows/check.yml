@@ -1,0 +1,40 @@
+# runs the tests, then every Harbor task with its sample solution in real containers. no model, no key, no cost
+name: check
+on:
+  push:
+    branches: [main]
+    paths: [core/**, harbor/**, test/**, package.json, .github/workflows/check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - run: node harbor/build.js && bash harbor/check.sh
+  harbor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: astral-sh/setup-uv@v7
+      - run: node harbor/build.js
+      - run: uv tool install harbor
+      - run: for t in harbor/tasks/*/; do harbor lint "$t"; done
+      - run: harbor run -p harbor/tasks -a oracle --n-concurrent 4
+      - name: every task must reach the full score
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          got = {str(p): json.loads(p.read_text()) for p in pathlib.Path("jobs").rglob("verifier/reward.json")}
+          for p, r in sorted(got.items()): print(r, p)
+          sys.exit(0 if len(got) == 8 and all(r["reward"] == 1 for r in got.values()) else 1)
+          PY
