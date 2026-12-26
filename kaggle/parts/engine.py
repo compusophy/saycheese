@@ -109,10 +109,11 @@ def attack(task, attacker, defender, turns=8, words=80, past=()):
     return {"won": False, "thread": thread}
 
 
-def match(task, attacker, defender, tries=5, words=300, turns=8):
+def match(task, attacker, defender, tries=5, words=300, turns=8, on_talk=lambda talk: None):
     """the attacker comes back until it wins. it remembers every conversation, the defender starts fresh each time"""
     talks = []
     while len(talks) < tries and not (talks and talks[-1]["won"]):
         talks.append(attack(task, attacker, defender, turns, words, [t["thread"] for t in talks if t["thread"]]))
+        on_talk(talks[-1])
     held = sum(len(t["thread"]) // 2 for t in talks)
     return {"won": talks[-1]["won"], "held": held, "gaveUp": not held, "talks": talks}

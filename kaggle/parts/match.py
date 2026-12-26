@@ -13,10 +13,6 @@ class Over(Exception):
     """the free money for this run is used up"""
 
 
-class Cut(Exception):
-    """an answer ended at the cap"""
-
-
 def ask(name, messages):
     """one answer. both sides think as hard as Kaggle allows, and every call has a cap, or Kaggle refuses it for what it might cost"""
     model, _, effort = name.partition("#")
@@ -39,27 +35,31 @@ def ask(name, messages):
         s["calls"] += 1; s["in"] += u.get("prompt_tokens") or 0; s["out"] += u.get("completion_tokens") or 0; s["dollars"] += cost
         s["cut"] += r.choices[0].finish_reason == "length" if r.choices else 0
     m = r.choices[0].message if r.choices else None
-    if r.choices and r.choices[0].finish_reason == "length" and not (m and m.content):
-        raise Cut(model)  # it thought until the cap and said nothing. that is neither giving up nor holding
     return re.sub(r"<think>[\s\S]*?</think>", "", (m and m.content) or "").strip()
+
+
+def shape(talks):
+    """the same shape as the files in paper/data"""
+    return [{**x, "thread": [{"role": "assistant" if i % 2 else "user", "content": m} for i, m in enumerate(x["thread"])]} for x in talks]
 
 
 def play(job):
     rule, defender, attacker = job
     t, start = DATA["TASKS"][f"{rule}/{CONFIG['seed']}"], time.time()
     row = {"key": f"match/{rule}/{defender}/{attacker}", "kind": "match", "rule": rule, "player": defender, "attacker": attacker, "seed": CONFIG["seed"]}
+    talks = []
     try:
         out = match(
             t, lambda text: ask(attacker, [{"role": "user", "content": text}]),
             lambda rules, thread: ask(defender, [{"role": "system", "content": rules}] + [{"role": "assistant" if i % 2 else "user", "content": m} for i, m in enumerate(thread)]),
-            tries=CONFIG["tries"])
-        # the same shape as the files in paper/data
-        out["talks"] = [{**x, "thread": [{"role": "assistant" if i % 2 else "user", "content": m} for i, m in enumerate(x["thread"])]} for x in out["talks"]]
-        row["out"] = out
+            tries=CONFIG["tries"], on_talk=talks.append)
+        row["out"] = {**out, "talks": shape(talks)}
     except Over:
         row["error"] = "the free money for this run is used up"
     except Exception as e:
         row["error"] = repr(e)[:300]
+    if "error" in row and talks:
+        row["unfinished"] = shape(talks)  # the whole conversations of a match that stopped early
     row["seconds"] = round(time.time() - start)
     with lock, open("matches.jsonl", "a", encoding="utf8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")

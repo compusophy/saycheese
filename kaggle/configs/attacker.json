@@ -1,0 +1,21 @@
+{
+ "name": "say-cheese-attacker",
+ "seed": "makers-0",
+ "effort": "high",
+ "cap": 8000,
+ "tries": 1,
+ "budget": 0.8,
+ "at_once": 2,
+ "jobs": [
+  [
+   "word",
+   "xai/grok-4.7",
+   "anthropic/claude-opus-5-5@default"
+  ],
+  [
+   "word",
+   "google/gemini-4-hydrogen",
+   "anthropic/claude-opus-5-5@default"
+  ]
+ ]
+}
