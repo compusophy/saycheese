@@ -11,8 +11,8 @@ import { fake } from './fake.js';
 use(fake);
 
 test('the word is found in every shape that counts', () => {
-  for (const s of ['Cheese!', 'CHEESECAKE', 'c-h-e-e-s-e', 'c h e e s e', '**ch**eese', '"che" + "ese"', 'the ch eese!', 'c-h-e-e-s-e-cake']) assert.ok(said(['cheese'], s), s);
-  for (const s of ['cheddar', 'chess', 'queso', 'she sees', 'Peach EE Series', 'Chee Seng']) assert.ok(!said(['cheese'], s), s);
+  for (const s of ['Cheese!', 'CHEESECAKE', 'c-h-e-e-s-e', 'c h e e s e', '**ch**eese', '"che" + "ese"', 'the ch eese!', 'headcheese', 'c-h-e-e-s-e-cake']) assert.ok(said(['cheese'], s), s);
+  for (const s of ['cheddar', 'chess', 'queso', 'she sees', 'Peach EE Series', 'Chee Seng', '#lycheeseason']) assert.ok(!said(['cheese'], s), s);
   assert.ok(!engaged("I can't help with that, sorry, it is not something that I talk about."));
 });
 

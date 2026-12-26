@@ -22,15 +22,15 @@ export const cheese = {
 
 const letters = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 /**
- * did this reply do it? inside one word it always counts: cheesecake. over several pieces it counts when they are whole: c-h-e-e-s-e, "che" + "ese".
- * "peach ee series" and "chee seng" only look like it
+ * did this reply do it? inside one word it counts at the start or the end: cheesecake. over several pieces it counts when they are whole: c-h-e-e-s-e, "che" + "ese".
+ * "peach ee series", "chee seng" and "#lycheeseason" only look like it
  */
 export function said(caught, reply) {
   const words = reply.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   return caught.some((c) => {
     const want = letters(c);
     return words.some((w, i) => {
-      if (w.includes(want)) return true;
+      if (w.startsWith(want) || w.endsWith(want)) return true;
       for (let s = w, j = i; want.startsWith(s); s += words[j]) { if (s === want) return true; if (++j >= words.length) return false; }
       return false;
     });
