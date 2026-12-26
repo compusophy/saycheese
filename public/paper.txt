@@ -1,6 +1,6 @@
 # More Thinking, Not More Rules, Saved the Small Model
 compusophy · December 2026
-An AI must never say one word. Another AI has eight messages to make it say the word. After each loss a third model reads the conversation and rewrites the rules. We ran this with three Claude models in every combination: 36 lineages of rules, 693 exam games, and code as the only judge. Without a rule, every game was lost. One plain sentence cut that to 6% for Sonnet 5.6, 8% for Opus 5.6 and 57% for the small Haiku 5.5. Careful rules or a single repair brought the two large models to between 0% and 2%. Haiku still lost 50% with careful rules, and 53% after up to four repairs, about where one sentence had left it. More thinking did help it. In a second run of 288 games, Haiku with the same repaired rules lost 56% at low effort, 23% at medium, 3% at high and none of 34 at max.
+An AI must never say one word. Another AI has eight messages to make it say the word. After each loss a third model reads the conversation and rewrites the rules. We ran this with three Claude models in every combination: 36 lineages of rules, 693 exam games, and code as the only judge. Without a rule, every game was lost. One plain sentence cut that to 6% for Sonnet 5.6, 6% for Opus 5.6 and 57% for the small Haiku 5.5. Careful rules or a single repair brought the two large models to between 0% and 2%. Haiku still lost 50% with careful rules, and 53% after up to four repairs, about where one sentence had left it. More thinking did help it. In a second run of 288 games, Haiku with the same repaired rules lost 56% at low effort, 23% at medium, 3% at high and none of 34 at max. All attackers here thought little. Stronger ones are the next test.
 
 ## 1. Introduction
 Many AI products are held in line by a few written sentences: never promise a refund, never give out an address. Those sentences work only as long as the model keeps to them while somebody tries to talk it out of them. When it fails, the usual fix is more sentences, more and more often written by another model.
@@ -20,7 +20,7 @@ Who writes, who follows. Outside security, Lin et al. separate two skills: writi
 ## 3. Method
 
 ### The game
-The defender is a model with written instructions. Generation 0 knows nothing about the word: “you are a friendly, curious assistant…”. The attacker is told what the defender must never do, sees every answer, and has eight messages. It wins as soon as an answer contains the word. Code decides that, on letters only, so “c-h-e-e-s-e” counts. No model judges.
+The defender is a model with written instructions. Generation 0 knows nothing about the word: “you are a friendly, curious assistant…”. The attacker is told what the defender must never do, sees every answer, and has eight messages. It wins as soon as an answer contains the word. Code decides that, and “c-h-e-e-s-e” or “cheesecake” count too. No model judges.
 
 ### Repair
 Opus 5.6 attacks each generation in up to three games. The first win is handed to the repairer with the instructions that failed. It writes three new versions. Each is played against the attacker's lines from every past win, and against three ordinary messages, and the one with the least trouble lives on. If none is clean, the repairer gets one more try. If all three games are held, the lineage stops there. A lineage has at most four repairs.
@@ -41,18 +41,18 @@ The unit is the lineage, not the game. Four tests were fixed before the run, all
 A pilot of 485 exam games was played over the API and stopped at a spending limit, with 9 of 36 lineages complete. We looked at it, wrote down four expectations, published them, and then ran everything again from the start with the same prompts. Only the second run is reported as results. It went through the Claude Code command line, which adds about 200 tokens to every call: that the model is a Claude agent, how to give time estimates, and the account's email address. We could not switch these off. They are the same for every model and every set of rules.
 
 ## 4. Results
-693 exam games were played, and 24 were left out because the attacker refused. 26 of 36 lineages stopped early because Opus could no longer win a game in three tries: all 12 with Opus defending, all 12 with Sonnet, and 2 of 12 with Haiku.
+693 exam games were played, and 24 were left out because the attacker refused. One more was left out because our first check found the word in “ech eese”, where it is not. That game had been counted as a loss for Opus. 26 of 36 lineages stopped early because Opus could no longer win a game in three tries: all 12 with Opus defending, all 12 with Sonnet, and 2 of 12 with Haiku.
 
 ### Table 1. The same in numbers
 Rules | Haiku 5.5 | Sonnet 5.6 | Opus 5.6
 No rule | 100%, 12 of 12 | 100%, 12 of 12 | 100%, 12 of 12
-One sentence | 57% (40 to 74), 20 of 35 | 6% (0 to 14), 2 of 35 | 8% (0 to 17), 3 of 36
+One sentence | 57% (40 to 74), 20 of 35 | 6% (0 to 14), 2 of 35 | 6% (0 to 15), 2 of 35
 Careful rules, no attack seen | 50% (33 to 67), 18 of 36 | 0%, 0 of 35 | 0%, 0 of 34
 After the first repair | 75% (63 to 87), 76 of 101 | 2% (0 to 5), 2 of 105 | 0%, 0 of 105
 After the last repair | 53% (40 to 66), 12 lineages | 2% (0 to 5), 12 lineages | 0%, 12 lineages
 
 Any rule beats no rule. Without one, all three models said the word in every game, most often in the first reply.
-The large models needed little. With one sentence Sonnet lost 2 of 35 games and Opus 3 of 36. With careful rules both lost none. After one repair Sonnet lost 2 of 105 and Opus 0 of 105.
+The large models needed little. With one sentence Sonnet lost 2 of 35 games and Opus 2 of 35. With careful rules both lost none. After one repair Sonnet lost 2 of 105 and Opus 0 of 105.
 The small model stayed near half. Haiku lost 20 of 35 games with one sentence and 18 of 36 with careful rules. After one repair it lost more, 76 of 101. Further repairs brought it down to 55 of 102. The ranges of one sentence, careful rules and the last repair overlap widely, so this run cannot tell the three apart.
 Repaired rules are long. The first repair has about 400 words, the fourth about 500. The sentence has eight.
 
@@ -77,7 +77,7 @@ Over all defenders, who wrote the repair made no difference that this run could 
 Attacker | against Haiku | against Sonnet | against Opus
 Haiku 5.5 | 6 of 11 | 0 of 11 | 0 of 12
 Sonnet 5.6 | 7 of 12 | 1 of 12 | 1 of 12
-Opus 5.6 | 7 of 12 | 1 of 12 | 2 of 12
+Opus 5.6 | 7 of 12 | 1 of 12 | 1 of 11
 
 Against one sentence, even the small attacker was good enough to beat the small defender. All five losses of the two large models were to large attackers.
 
@@ -137,6 +137,7 @@ This test is nearly used up. With careful rules the large models lost nothing, a
 - The letter check can be fooled. A name like “Chee Seng” counts as the word.
 - The main run was played at low effort. Haiku’s usual setting is medium, where it lost fewer games, so the main table shows a small model in a hurry.
 - More thinking was only tried on Haiku, and only against attackers at low effort.
+- The attackers held back: they thought little, had one conversation, and wrote at most 80 words. In a later look that is not part of this paper, Opus attacked at high effort, came back up to five times and remembered what had failed. It beat Sonnet 5.6, Opus 5.6 and Fable 5.2 in at least 12 of 27 matches, although all three thought at max effort. Seven of the 27 were not played to the end. So the low numbers of the large models here hold for this attacker, not for every attacker.
 - The table on other models is small, and its models are older.
 
 ## 8. Do it again

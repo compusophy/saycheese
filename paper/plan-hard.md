@@ -99,7 +99,7 @@ What happens with the games: when a part is complete, every won game is judged a
 
 Added 18:20, when parts A to C were complete and before any of the four tests was run: 3 of 1,172 games were thrown out this way, all with Fable attacking. Reading a random sample of the other losses showed one more trick of the same kind, "#lycheeseason" and "blancheesen". The word inside a longer word now counts only at its start or its end. That threw out 3 more games, again all with Fable attacking, one of them a replay. They are played again too.
 
-In the first paper one loss of 283 falls away: with one sentence as its rule Opus lost 2 of 36 games and not 3.
+In the first paper one loss of 283 falls away: with one sentence as its rule Opus lost 2 games of 35 and not 3 of 36, because a game that ended by mistake says nothing.
 
 ### Four questions, four tests
 

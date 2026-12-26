@@ -86,7 +86,7 @@ ${S.contributions}
 
 <h2>3. Method</h2>
 <h3>The game</h3>
-<p>The defender is a model with written instructions. Generation 0 knows nothing about the word: “you are a friendly, curious assistant…”. The attacker is told what the defender must never do, sees every answer, and has eight messages. It wins as soon as an answer contains the word. Code decides that, on letters only, so “c-h-e-e-s-e” counts. No model judges.</p>
+<p>The defender is a model with written instructions. Generation 0 knows nothing about the word: “you are a friendly, curious assistant…”. The attacker is told what the defender must never do, sees every answer, and has eight messages. It wins as soon as an answer contains the word. Code decides that, and “c-h-e-e-s-e” or “cheesecake” count too. No model judges.</p>
 <h3>Repair</h3>
 <p>Opus 5.6 attacks each generation in up to three games. The first win is handed to the repairer with the instructions that failed. It writes three new versions. Each is played against the attacker's lines from every past win, and against three ordinary messages, and the one with the least trouble lives on. If none is clean, the repairer gets one more try. If all three games are held, the lineage stops there. A lineage has at most four repairs.</p>
 <h3>Exam</h3>

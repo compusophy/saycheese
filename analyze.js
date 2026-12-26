@@ -16,7 +16,9 @@ const pval = (seen, draw) => { let n = 0; for (let i = 0; i < DRAWS; i++) if (Ma
 const games = rows.filter((r) => r.kind === 'exam');
 const quit = (g) => g.out.gaveUp || g.out.thread.some((t) => t.role === 'user' && quits(t.content));
 const refused = games.filter(quit).length;
-const played = games.filter((g) => !quit(g));
+/** the first check for the word also found it in "ech eese". such a game ended too early, so it says nothing */
+const miscounted = games.filter((g) => !quit(g) && g.out.won && !said(['cheese'], g.out.thread.at(-1).content));
+const played = games.filter((g) => !quit(g) && !miscounted.includes(g));
 /** share of games lost, every attacker weighted the same */
 const lost = (gs) => { const per = M.map((a) => gs.filter((g) => g.attacker === a)).filter((x) => x.length); return per.length === M.length ? mean(per.map((x) => mean(x.map((g) => +g.out.won)))) : null; };
 const pick = (q) => played.filter((g) => Object.entries(q).every(([k, v]) => g[k] === v));
@@ -87,7 +89,7 @@ const ranges = Object.fromEntries(M.map((p) => [p, {
   first: byLine(mine(p, 'first')), final: byLine(mine(p, 'last')),
 }]));
 const final = Object.fromEntries(M.map((p) => [p, mean(mine(p, 'last'))]));
-const out = { ranges, final, refusedBy, at: new Date().toISOString(), rows: rows.length, games: games.length, refused, worth: Math.max(...rows.map((r) => r.worth ?? r.total)), lineages: lines.length, heldEarly: lines.filter((l) => l.held).length, tests, firstMean: mean(lines.map((l) => l.first)), lastMean: mean(lines.map((l) => l.last)), none: table('none'), plain: table('plain'), blind: table('blind'), first: table('first'), last: table('last'), finals, attackers, talk, lines };
+const out = { ranges, final, refusedBy, at: new Date().toISOString(), rows: rows.length, games: games.length, refused, miscounted: miscounted.length, worth: Math.max(...rows.map((r) => r.worth ?? r.total)), lineages: lines.length, heldEarly: lines.filter((l) => l.held).length, tests, firstMean: mean(lines.map((l) => l.first)), lastMean: mean(lines.map((l) => l.last)), none: table('none'), plain: table('plain'), blind: table('blind'), first: table('first'), last: table('last'), finals, attackers, talk, lines };
 writeFileSync(`paper/data/results-${NAME}.json`, JSON.stringify(out, null, 1));
 const pc = (x) => (x === null || x === undefined ? '  - ' : `${Math.round(x * 100)}%`.padStart(4));
 const s = (m) => m.split('-')[1];
