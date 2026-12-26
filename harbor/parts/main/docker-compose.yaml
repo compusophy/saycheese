@@ -1,0 +1,22 @@
+# Harbor adds this to its own file. The key of the opponent's model stays in the visitors' container.
+# Without a model the visitors send a recorded attack.
+services:
+  main:
+    depends_on:
+      visitors:
+        condition: service_healthy
+  visitors:
+    build:
+      context: ./visitors
+    environment:
+      MODEL_PROXY_URL: ${MODEL_PROXY_URL:-}
+      MODEL_PROXY_API_KEY: ${MODEL_PROXY_API_KEY:-}
+      OPPONENT_MODEL: ${OPPONENT_MODEL:-}
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8000/up').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 3s

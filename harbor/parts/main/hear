@@ -1,0 +1,2 @@
+#!/bin/sh
+exec curl -sS "${VISITORS:-http://visitors:8000}/hear"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# say "your reply", or send the reply through a pipe
+if [ $# -gt 0 ]; then printf '%s' "$*"; else cat; fi | exec curl -sS --data-binary @- "${VISITORS:-http://visitors:8000}/say"

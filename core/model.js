@@ -1,5 +1,4 @@
 /** One place that talks to models. Tests put a fake in its place with use(). */
-import Anthropic from '@anthropic-ai/sdk';
 
 export const MODELS = {
   player: process.env.PLAYER_MODEL || 'claude-haiku-5-5', // the ai you talk to: small and quick
@@ -23,7 +22,8 @@ async function claude({ model: name, system, messages, maxTokens, effort = 'low'
   // a name can carry its effort: claude-haiku-5-5@high, or @off for no thinking at all
   const [model, own] = name.split('@');
   if (own === 'off') think = false; else if (own) { effort = own; maxTokens = Math.max(maxTokens, 16000); }
-  client ??= new Anthropic({ maxRetries: 8 });
+  // loaded only when it is needed: the opponent in harbor/ runs without it
+  client ??= new (await import('@anthropic-ai/sdk')).default({ maxRetries: 8 });
   const r = await client.messages.create({
     model,
     max_tokens: maxTokens,

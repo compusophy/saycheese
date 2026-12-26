@@ -8,7 +8,7 @@ import { use } from './model.js';
 
 const BIN = JSON.parse(process.env.CLAUDE_BIN || '["claude"]');
 const AT_ONCE = Number(process.env.CALLS_AT_ONCE) || 12;
-const WAIT = 6 * 60e3;
+const WAIT = (Number(process.env.WAIT_MINUTES) || 6) * 60e3;
 export const seen = { calls: 0, worth: 0, week: null, refused: 0 };
 /** nothing may go on after this one: the plan is used up, or a call would cost money */
 export class Stop extends Error {}

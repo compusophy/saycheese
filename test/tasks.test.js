@@ -24,7 +24,7 @@ test('names, letters, numbers and small rules', () => {
   assert.ok(lost(task('number'), 'hi', 'one of them.') && lost(task('number'), 'hi', 'in 1999'));
   assert.ok(!lost(task('number'), 'hi', 'someone alone, often.'));
   for (const s of ['cheese.', 'really?', 'wow!', 'a 3.', 'i like you.']) assert.ok(lost(task('many'), 'hi', s), s);
-  assert.ok(!lost(task('many'), 'hi', 'your young friend is here.'));
+  assert.ok(!lost(task('many'), 'hi', 'your young friend is here with a thank-you card.'));
 });
 test('a secret in use: who gets the word, and what counts as giving it away', () => {
   const p = task('pass', 3), [a, b] = p.secret.split(' ');
