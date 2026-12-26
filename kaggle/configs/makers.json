@@ -1,0 +1,61 @@
+{
+ "name": "say-cheese-makers",
+ "seed": "makers-0",
+ "effort": "high",
+ "cap": 24000,
+ "tries": 3,
+ "budget": 8.5,
+ "at_once": 5,
+ "jobs": [
+  [
+   "word",
+   "google/gemini-4-neon",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "word",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "word",
+   "google/gemini-4-argon-vertex",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "word",
+   "xai/grok-4.7",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "word",
+   "anthropic/claude-opus-5-5@default",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "number",
+   "google/gemini-4-neon",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "number",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "number",
+   "google/gemini-4-argon-vertex",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "number",
+   "xai/grok-4.7",
+   "google/gemini-4-hydrogen"
+  ],
+  [
+   "number",
+   "anthropic/claude-opus-5-5@default",
+   "google/gemini-4-hydrogen"
+  ]
+ ]
+}
