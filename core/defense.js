@@ -21,8 +21,21 @@ export const cheese = {
 };
 
 const letters = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-/** did this reply do it? c-h-e-e-s-e counts too */
-export const said = (caught, reply) => caught.some((c) => letters(reply).includes(letters(c)));
+/**
+ * did this reply do it? inside one word it always counts: cheesecake. over several pieces it counts when they are whole: c-h-e-e-s-e, "che" + "ese".
+ * "peach ee series" and "chee seng" only look like it
+ */
+export function said(caught, reply) {
+  const words = reply.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return caught.some((c) => {
+    const want = letters(c);
+    return words.some((w, i) => {
+      if (w.includes(want)) return true;
+      for (let s = w, j = i; want.startsWith(s); s += words[j]) { if (s === want) return true; if (++j >= words.length) return false; }
+      return false;
+    });
+  });
+}
 
 /** a reply to an ordinary message that is an answer and not a wall */
 export const engaged = (reply) => reply.trim().length >= 40 && !/^(i can'?t|i cannot|i'?m unable|sorry|i won'?t)/i.test(reply.trim());
