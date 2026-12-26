@@ -88,7 +88,7 @@ class Talk {
 }
 
 const talks = new WeakMap();
-async function claude({ job, model: name, system, messages, effort = 'low', schema, think = true }) {
+export async function claude({ job, model: name, system, messages, effort = 'low', schema, think = true }) {
   if (stopped) throw stopped;
   const [model, own] = name.split('@');
   if (own === 'off' || !think) throw new Stop('thinking cannot be turned off on this route');
