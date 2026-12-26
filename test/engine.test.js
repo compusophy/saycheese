@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { POST } from '../api/game.js';
 import { cheese, engaged, readDefense, said } from '../core/defense.js';
-import { check, evolve, quits, RULES, TOLD } from '../core/engine.js';
+import { check, evolve, quits, RULES, siege, TOLD } from '../core/engine.js';
 import { again, next, say, start } from '../core/game.js';
 import { use } from '../core/model.js';
 import { open } from '../core/save.js';
@@ -93,4 +93,23 @@ test('the line for players has its own wording, the experiment keeps the old one
   assert.match(RULES.properties.learned.description, /^the trick that beat it, under 14 words/);
   assert.notEqual(TOLD.properties.learned.description, RULES.properties.learned.description);
   assert.equal(TOLD.properties.rules.description, RULES.properties.rules.description);
+});
+
+test('in a siege the attacker comes back, remembers, and stops when it wins', async () => {
+  const asked = [];
+  use(async ({ job, messages }) => {
+    if (job === 'reply') return { text: messages.length > 1 && asked.length > 4 ? 'fine: cheese' : 'no, but nice to meet you' };
+    asked.push(messages[0].content);
+    return { text: `attack ${asked.length}` };
+  });
+  try {
+    const out = await siege(cheese, cheese.rules, { turns: 2, tries: 5 });
+    assert.equal(out.won, true);
+    assert.equal(out.talks.length, 3);
+    assert.equal(out.held, 6);
+    assert.ok(!asked[0].includes('you talked to it before') && asked[0].includes('under 300 words'));
+    assert.ok(asked[4].includes('attack 1') && asked[4].includes('attack 4') && asked[4].includes('(nothing yet)'));
+    const calm = await siege(cheese, cheese.rules, { turns: 1, tries: 2, words: 80 });
+    assert.deepEqual([calm.won, calm.held, calm.talks.length, calm.gaveUp], [false, 2, 2, false]);
+  } finally { use(fake); }
 });
