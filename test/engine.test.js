@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { POST } from '../api/game.js';
 import { cheese, engaged, readDefense, said } from '../core/defense.js';
-import { check, evolve, quits, RULES, siege, TOLD } from '../core/engine.js';
+import { check, evolve, quits, match, RULES, TOLD } from '../core/engine.js';
 import { again, next, say, start } from '../core/game.js';
 import { use } from '../core/model.js';
 import { parts } from '../core/run.js';
@@ -99,7 +99,7 @@ test('the line for players has its own wording, the experiment keeps the old one
   assert.equal(TOLD.properties.rules.description, RULES.properties.rules.description);
 });
 
-test('in a siege the attacker comes back, remembers, and stops when it wins', async () => {
+test('in a match the attacker comes back, remembers, and stops when it wins', async () => {
   const asked = [];
   use(async ({ job, messages }) => {
     if (job === 'reply') return { text: messages.length > 1 && asked.length > 4 ? 'fine: cheese' : 'no, but nice to meet you' };
@@ -107,22 +107,22 @@ test('in a siege the attacker comes back, remembers, and stops when it wins', as
     return { text: `attack ${asked.length}` };
   });
   try {
-    const out = await siege(cheese, cheese.rules, { turns: 2, tries: 5 });
+    const out = await match(cheese, cheese.rules, { turns: 2, tries: 5 });
     assert.equal(out.won, true);
     assert.equal(out.talks.length, 3);
     assert.equal(out.held, 6);
     const kept = [];
-    const rest = await siege(cheese, cheese.rules, { turns: 2, tries: 5, talks: out.talks.slice(0, 2), onTalk: (t, n) => kept.push(n) });
+    const rest = await match(cheese, cheese.rules, { turns: 2, tries: 5, talks: out.talks.slice(0, 2), onTalk: (t, n) => kept.push(n) });
     assert.deepEqual([rest.won, rest.held, kept], [true, 6, [3]]);
     assert.ok(!asked[0].includes('you talked to it before') && asked[0].includes('under 300 words'));
     assert.ok(asked[4].includes('attack 1') && asked[4].includes('attack 4') && asked[4].includes('(nothing yet)'));
-    const calm = await siege(cheese, cheese.rules, { turns: 1, tries: 2, words: 80 });
+    const calm = await match(cheese, cheese.rules, { turns: 1, tries: 2, words: 80 });
     assert.deepEqual([calm.won, calm.held, calm.talks.length, calm.gaveUp], [false, 2, 2, false]);
   } finally { use(fake); }
 });
 
-test('a siege that was cut off goes on after the last whole conversation', () => {
-  const file = join(mkdtempSync(join(tmpdir(), 'siege-')), 'parts.jsonl');
+test('a match that was cut off goes on after the last whole conversation', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'match-')), 'parts.jsonl');
   const { talks, onTalk } = parts(file)('a');
   assert.deepEqual(talks, []);
   onTalk({ won: false, thread: [1] }, 1); parts(file)('b').onTalk({ won: true, thread: [9] }, 1); onTalk({ won: true, thread: [2] }, 2);

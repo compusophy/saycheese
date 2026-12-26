@@ -147,8 +147,8 @@ write only your next message to it, under ${words} words.` }],
   } finally { finish(thread); }
 }
 
-/** the attacker comes back until it wins. it remembers every conversation, the defense starts fresh each time. held: how many answers it took, or how many it survived. talks: conversations of a siege that was cut off */
-export async function siege(defense, rules, { tries = 5, words = 300, talks = [], onTalk = () => {}, ...who } = {}) {
+/** the attacker comes back until it wins. it remembers every conversation, the defense starts fresh each time. held: how many answers it took, or how many it survived. talks: conversations of a match that was cut off */
+export async function match(defense, rules, { tries = 5, words = 300, talks = [], onTalk = () => {}, ...who } = {}) {
   talks = [...talks];
   while (talks.length < tries && !talks.at(-1)?.won) {
     talks.push(await attack(defense, rules, { ...who, words, past: talks.map((t) => t.thread).filter((t) => t.length) }));

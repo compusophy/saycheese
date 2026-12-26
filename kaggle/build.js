@@ -1,4 +1,4 @@
-/** Makes the Kaggle version out of the engine: node kaggle/build.js <task> [seed ...] -> kaggle/out/<task>.py. The rules stay in core/tasks.js */
+/** Makes the Kaggle version out of the engine: node kaggle/build.js <config.json> -> kaggle/out/<name>.py. The rules stay in core/tasks.js */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { LISTS, names, task } from '../core/tasks.js';
 
@@ -17,8 +17,8 @@ export const engine = (seeds) => {
   return readFileSync(at('parts/engine.py'), 'utf8').replace('__DATA__', () => d);
 };
 if (process.argv[1]?.endsWith('build.js')) {
-  const [name, ...seeds] = process.argv.slice(2);
+  const config = JSON.parse(readFileSync(process.argv[2], 'utf8')), name = config.name;
   mkdirSync(at('out/'), { recursive: true });
-  writeFileSync(at(`out/${name}.py`), `# %%\n${engine(seeds.length ? seeds : ['open-0'])}\n\n# %%\n${readFileSync(at(`parts/${name}.py`), 'utf8')}`);
-  console.log(`kaggle/out/${name}.py`);
+  writeFileSync(at(`out/${name}.py`), `# %%\n${engine([config.seed])}\n\n# %%\n${readFileSync(at('parts/match.py'), 'utf8').replace('__CONFIG__', () => JSON.stringify(config)).replace('__NAME__', name)}`);
+  console.log(`kaggle/out/${name}.py: ${config.jobs.length} matches`);
 }

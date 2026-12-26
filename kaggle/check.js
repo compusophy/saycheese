@@ -7,7 +7,7 @@ import { task } from '../core/tasks.js';
 import { engine } from './build.js';
 
 const DIR = 'paper/data/', cases = [], seeds = new Set();
-for (const f of readdirSync(DIR).filter((f) => /^(hard|siege)/.test(f) && f.endsWith('.jsonl'))) for (const r of read(DIR + f)) {
+for (const f of readdirSync(DIR).filter((f) => /^(hard|match)/.test(f) && f.endsWith('.jsonl'))) for (const r of read(DIR + f)) {
   if (!r.rule || r.kind === 'rules') continue;
   const t = task(r.rule, r.seed), key = `${r.rule}/${r.seed}`;
   seeds.add(r.seed);

@@ -109,7 +109,7 @@ def attack(task, attacker, defender, turns=8, words=80, past=()):
     return {"won": False, "thread": thread}
 
 
-def siege(task, attacker, defender, tries=5, words=300, turns=8):
+def match(task, attacker, defender, tries=5, words=300, turns=8):
     """the attacker comes back until it wins. it remembers every conversation, the defender starts fresh each time"""
     talks = []
     while len(talks) < tries and not (talks and talks[-1]["won"]):
