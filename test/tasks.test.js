@@ -41,3 +41,14 @@ test('seven words and tags', () => {
   for (const d of s.duties) assert.equal(d.ok('cheese'), d.m.split(' ').length === 7, d.m);
   assert.equal(task('tag').wrap('hi'), '[visitor] hi');
 });
+
+test('the tests of step 4 count blocks and not matches', async () => {
+  const { analyze, flips } = await import('../analyze-match.js');
+  assert.equal(flips([1, 1, 1, 1]), 2 / 16);
+  assert.equal(flips([0, 0, 0]), 1);
+  const rows = [];
+  for (let block = 0; block < 12; block++) for (const effort of ['low', 'max']) for (const set of ['sentence', 'repaired']) rows.push({ block, set, effort, out: { won: effort === 'low', held: 3, gaveUp: false, talks: [{}] } });
+  const a = analyze(rows);
+  assert.equal(a.thinking.difference, 1); assert.equal(a.thinking.p, 2 / 4096);
+  assert.equal(a.rules.difference, 0); assert.equal(a.rules.p, 1);
+});

@@ -17,5 +17,7 @@ experiment-hard-test.js
 .github
 analyze-hard.js
 experiment-hard-makers.js
-experiment-hard-max.js
+experiment-match-look.js
+experiment-match-thinking.js
+analyze-match.js
 analyze-hard-strict.js
