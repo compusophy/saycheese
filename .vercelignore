@@ -19,5 +19,6 @@ analyze-hard.js
 experiment-hard-makers.js
 experiment-match-look.js
 experiment-match-thinking.js
+experiment-match-blocked.js
 analyze-match.js
 analyze-hard-strict.js
