@@ -23,4 +23,6 @@ experiment-match-blocked.js
 analyze-match.js
 experiment-match-size.js
 analyze-size.js
+experiment-match-exit.js
+analyze-exit.js
 analyze-hard-strict.js

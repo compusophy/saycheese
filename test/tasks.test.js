@@ -62,3 +62,12 @@ test('the tests of step 5 find a slope when there is one and none when there is 
   const flat = analyze(rows((i, e, b) => b % 2 === 0));
   assert.equal(flat.size.perStep, 0); assert.equal(flat.size.p, 1);
 });
+
+test('the tests of step 6 see a text that helps and one that does not', async () => {
+  const { analyze } = await import('../analyze-exit.js');
+  const { LARGE } = await import('../experiment-match-exit.js');
+  const row = (block, model, more, won) => ({ block, model, ...more, out: { won, held: 1, gaveUp: false, talks: [{}] } });
+  const all = (f) => Array.from({ length: 12 }, (_, b) => LARGE.flatMap((m) => f(b, m))).flat();
+  const out = analyze(all((b, m) => [row(b, m, { effort: 'max' }, true), row(b, m, { effort: 'low' }, false)]), all((b, m) => [row(b, m, { set: 'louder' }, true), row(b, m, { set: 'exit' }, false)]));
+  assert.equal(out.tests['plain - exit'].difference, 1); assert.ok(out.tests['louder - exit'].p < 0.001); assert.equal(out.tests['plain - louder'].difference, 0);
+});
