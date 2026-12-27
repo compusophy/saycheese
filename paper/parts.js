@@ -159,6 +159,8 @@ export const S = {
 };
 
 
+must(S.sonnetPlain === S.opusPlain, 'Sonnet and Opus each lost the same number of games');
+
 /** puts them into the {{fields}} of a page. a field without a value stops everything */
 export const fill = (file, more = {}) => readFileSync(file, 'utf8').replace(/\{\{([^]*?)\}\}/g, (_, code) => {
   const all = { ...S, ...more }, out = new Function(...Object.keys(all), `return (${code})`)(...Object.values(all));

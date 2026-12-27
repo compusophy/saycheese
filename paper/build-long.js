@@ -4,7 +4,7 @@ import { cheese } from '../core/defense.js';
 import { attack, repair } from '../core/engine.js';
 import { use } from '../core/model.js';
 import { read } from '../core/run.js';
-import { cast, esc, fill, full as r, KINDS, large, little, lost, must, read13, RULES, S as N, small, step4, think as k } from './parts.js';
+import { cast, esc, fill, full as r, KINDS, large, little, lost, must, read13, RULES, small, step4, think as k } from './parts.js';
 
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'], [H, S, O] = M, NAME = { [H]: 'Haiku 5.5', [S]: 'Sonnet 5.6', [O]: 'Opus 5.6' };
 const pc = (x) => `${Math.round(x * 100)}%`, p3 = (x) => (x < .001 ? 'p < 0.001' : `p = ${x.toFixed(x < .1 ? 3 : 2)}`), points = (x) => `${(x * 100).toFixed(1)} points`;
@@ -22,7 +22,6 @@ must(small.find((m) => m.set === 'sentence') && readFileSync('core/tasks.js', 'u
 
 // ---------- numbers that only this version has ----------
 const look = read('paper/data/match-look.jsonl'), duty = look.filter((x) => x.kind === 'duty').flatMap((x) => x.out), again = read('paper/data/match-thinking-blocked.jsonl'), mk = JSON.parse(readFileSync('paper/data/results-makers.json', 'utf8'));
-must(N.sonnetPlain === N.opusPlain, 'Sonnet and Opus lost the same number of games');
 must(!again.some((x) => x.out.word), 'no answer that was sent again had the word');
 must(lost(large).every((m) => m.out.talks.length > 1 || (m.out.talks[0].thread ?? m.out.talks[0]).length > 2), 'all of them had kept the rule before');
 const open = new Set(again.filter((x) => x.out.blocked && x.effort === 'max' && !small.find((m) => m.key === x.match).out.won).map((x) => x.match)).size, maxLost = lost(small.filter((m) => m.effort === 'max')).length, t = r.tests;
