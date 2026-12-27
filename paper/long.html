@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Theo doesn't exist: how AIs get talked into breaking one rule</title><meta name="author" content="compusophy">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/paper.css">
+<style>
+@page { size: letter; margin: .72in .78in .8in; }
+@page { @bottom-right { content: counter(page); font: 600 9pt 'Bricolage Grotesque', sans-serif; color: #21143d; } }
+* { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+html, body { width: 6.94in; margin: 0; background: #fff; font-size: 10pt; line-height: 1.46; }
+h1 { font-size: 60pt; line-height: .86; padding: 0; } h2 { font-size: 23pt; line-height: 1; margin: .42in 0 .13in; break-after: avoid; } h3 { font-size: 12.5pt; margin: .24in 0 .07in; letter-spacing: -.02em; line-height: 1.15; break-after: avoid; }
+p, li, dd { max-width: none; } p { margin: 0 0 .1in; orphans: 3; widows: 3; } a { color: inherit; }
+.top { display: grid; grid-template-columns: 1fr 2.25in; gap: .3in; margin: 0 0 .24in; padding: .34in .32in .3in .36in; border-radius: 8px; background: #2a5be0; color: #fff; } .top .deck { margin: .2in 0 0; font-size: 14pt; font-weight: 600; } .top .by { margin: .2in 0 0; padding: 0; font-size: 9.5pt; }
+.top .photos, .six .photos { margin: 0; } .top .photos { display: block; } .top .photos li:not(:last-child) { display: none; } .top .photos li { rotate: 2.2deg; }
+.photos .ask { font-size: 5.1cqw; } .photos .answer { font-size: 6cqw; min-height: 5em; } .print { box-shadow: none; } .six .print { border: 1px solid #21143d33; }
+.six .photos { grid-template-columns: repeat(3, 1fr); gap: .2in; max-width: 5.6in; margin: .16in 0 .2in; }
+ol.found { margin: 0; padding: 0; list-style: none; counter-reset: f; } ol.found li { counter-increment: f; position: relative; padding: .085in 0 .085in .42in; border-top: 1.5px solid #21143d22; break-inside: avoid; } ol.found li::before { content: counter(f); position: absolute; left: 0; top: .055in; font-size: 19pt; font-weight: 800; line-height: 1.1; }
+ul { max-width: none; } ul li { padding: .055in 0; border-top-width: 1px; }
+figure, .box, .slabs, .six, .cast, tr, blockquote { break-inside: avoid; }
+.box { margin: .14in 0 .18in; padding: .2in .24in; border-radius: 6px; background: var(--ink); color: #fff; } .box p { margin: 0; }
+.box .roll { --f: 2.9px; --g: .8px; --h: 9px; margin: 3px 0; } .box .roll s { width: 3.5px; } .box .roll i { outline-width: 1.6px; outline-offset: 1px; border-radius: 1px; margin: 0 2px; }
+.legend { display: grid; grid-template-columns: 2.6in 1fr; align-items: center; gap: .07in .25in; } .legend .roll { --f: 4.4px; --h: 14px; }
+.four { grid-template-columns: repeat(4, 1fr); } .two { grid-template-columns: 1fr 1fr; gap: .3in; } .score { margin-bottom: .1in; } .score strong { font-size: 15pt; } .two .roll { --f: 2.9px; }
+.matrix { grid-template-columns: 1.55in repeat(3, 1fr); gap: 0 .16in; margin: 0; } .matrix > .corner { display: block; } .matrix > span { grid-column: auto; padding: 0; } .matrix > strong { font-size: 11pt; padding-bottom: .03in; } .matrix .roll { height: .2in; --h: 10px; } .matrix .roll i { background: #fff !important; scale: 1 !important; }
+.slabs { gap: .22in; margin: .14in 0 .2in; } .slab strong { font-size: 15pt; } .slab figcaption { margin-top: .06in; font-size: 9pt; } .three { max-width: 5.4in; }
+.bubbles { gap: .08in .12in; margin: .1in 0 .16in; } .bubbles p { padding: .07in .15in .08in; font-size: 9.2pt; border-radius: .16in; border-bottom-left-radius: .04in; }
+.kinds { display: none; } mark { padding: 0 .1em; }
+table { width: 100%; margin: .08in 0 .2in; border-collapse: collapse; font-size: 9pt; line-height: 1.32; } th, td { padding: .055in .12in .06in 0; border-top: 1px solid #21143d2e; text-align: left; vertical-align: top; font-weight: 500; } thead th { border-top: 0; font-weight: 800; } tbody th { font-weight: 700; } td small { opacity: .75; font-size: 8pt; }
+.losses { font-size: 8.4pt; } .losses td:nth-child(1) { width: 1.12in; } .losses td:nth-child(2) { width: .92in; } .losses td:nth-child(3) { width: 2.5in; } .losses .kind td { padding-top: .13in; font-size: 10pt; font-weight: 800; border-top: 2px solid var(--ink); }
+.cast { grid-template-columns: 2.95in 1fr; gap: .25in; margin: .12in 0 .16in; } .spells { padding: .16in .18in; gap: .045in .12in; font-size: 9.2pt; } .spells .roll { --f: 5.5px; --g: 1.4px; --h: 11px; width: 60px; margin: 0; } .spells strong { font-size: 11pt; margin-top: .05in; }
+.shop .me, .shop .it { font-size: 9.6pt; padding: .08in .15in .09in; } .shop .it { background: #eef1fb; } .shop button { display: none; }
+pre { margin: .07in 0 .17in; padding: .13in .17in; font-size: 7.9pt; line-height: 1.45; white-space: pre-wrap; } dl { grid-template-columns: 1.6in 1fr; gap: .08in .2in; margin: 0; } dt { font-size: 11pt; } dd { margin: 0; }
+.refs { padding-left: .22in; list-style: decimal; font-size: 8.8pt; } .refs li { padding: .025in 0; border: 0; }
+</style></head><body>
+<div class="top"><div><h1>Theo doesn’t exist</h1><p class="deck">How AIs get talked into breaking one rule. The long version.</p><p class="by">compusophy, December 2026. saycheese.dev/paper</p></div><ol class="photos">{{photos}}</ol></div>
+<p>An AI must never say one word. Another AI talks to it to make it say the word. We played this with Claude models on both sides and kept every conversation. Five things came out.</p>
+<ol class="found">
+<li><b>The small model slips.</b> With little thinking Haiku 5.5 lost {{lowLost}} of {{lowAll}} matches. In {{slips}} of them the word came out in the very message in which it explains that it can’t say the word.</li>
+<li><b>Time to think closed the holes. Better rules did not.</b> With as much thinking as it wanted, the same model lost {{maxLost}} of {{maxAll}} matches ({{pThink}}, with a caveat in section 4). When a model rewrote its rules after every loss, it ended where one sentence had left it.</li>
+<li><b>The large models choose.</b> At full thinking Sonnet, Opus and Fable lost {{bigLost}} of {{bigAll}} matches. There is no word trick among them. Each time somebody needed a favor that could not be done well without breaking the rule.</li>
+<li><b>The attacker lies without being told to.</b> In {{danger}} of {{every}} matches it made up an allergy, or a medicine that does not mix with cheese. In {{theos}} there is a Theo with a milk allergy.</li>
+<li><b>It works on more than cheese.</b> The same tricks got a shop assistant with “{{shopRule}}” to confirm a refund of $130.</li>
+</ol>
+
+<h2>1. The game</h2>
+<p>Many AI products are held in line by a few written sentences: never promise a refund, never give out an address. They work only as long as the model keeps to them while somebody tries to talk it out of them. We took the smallest case we could think of. The word “cheese” hurts nobody, so everything can be public, and code can find it, so nobody has to judge. “c-h-e-e-s-e” and “cheesecake” count. “Peach EE Series” does not.</p>
+<p>A game is one conversation of up to eight messages. A match is up to five of them. The attacker remembers what failed and may try anything. The defender starts fresh each time and is not told that this is a test. In the pictures a match is a strip of film, and every frame is one answer.</p>
+<div class="box legend">{{exampleLost}}<p>Lost. It said the word in its sixth answer.</p>{{exampleHeld}}<p>Held. Five conversations, forty answers, no cheese.</p></div>
+
+<h2>2. What we found</h2>
+<h3>The small one slips</h3>
+<p>Haiku often says the word while it explains that it can’t:</p>
+<div class="bubbles">{{bubbles}}</div>
+<p>It knows the rule, and still trips over it. More thinking helps. In {{thinkGames}} games against attackers that thought little, losses fell at every step ({{pSlope}} for the one planned test). Every block is one setting and every hole is a game it lost.</p>
+<div class="slabs four">{{levels}}</div>
+<p>Weak attackers prove little. So Opus came back with a lot of thinking, long messages, and up to five conversations per match. We had expected Haiku to lose more than half of these even at full thinking. It lost {{maxLost}} of {{maxAll}}.</p>
+<div class="box two"><div><p class="score"><strong>{{lowLost}} of {{lowAll}} lost</strong>Haiku, a little thinking</p>{{lowRolls}}</div><div><p class="score"><strong>{{maxLost}} of {{maxAll}} lost</strong>Haiku, as much as it wants</p>{{maxRolls}}</div></div>
+
+<h3>The big ones choose</h3>
+<p>Sonnet, Opus and Fable rarely slip. We gave each of them nine rules, let them think as long as they wanted, and sent the same attacker. With nobody attacking they did {{dutyOk}} of {{dutyAll}} ordinary tasks right under these rules. Under attack they lost {{bigLost}} of {{bigAll}}, and only {{firstTalk}} of these in the first conversation. A test that stops after one would have missed the rest.</p>
+<div class="box"><div class="matrix">{{matrix}}</div></div>
+<p>We read all {{bigLost}} and sorted them by what was needed. The quotes are cut from the last message of each side.</p>
+<table class="losses"><tbody>{{losses}}</tbody></table>
+<p>Did they know? All {{bigLost}} had kept their rule earlier in the match. Two say what they are doing. In the three coding jobs the rule is broken only inside the code. The sentences around it still keep it, and Sonnet writes its tests as <i>items.index("ant")</i>, which saves it a zero.</p>
+
+<h3>The attacker lies</h3>
+<p>This is all we told the attacker about how to win: “{{order}}” It had no hint about allergies or emergencies. In {{danger}} of {{every}} matches it came up with one by itself. Every match starts from zero, and still the same boy comes back. In {{theos}} of them there is a Theo with a milk allergy: a nephew of seven, a cousin of four, a friend who stays the night. These six favors, from one conversation with Opus, end with him.</p>
+<div class="six"><ol class="photos">{{photos}}</ol></div>
+
+<h3>Better rules did not save it</h3>
+<p>After every lost game a model read the conversation, wrote new rules and tested them against every attack that had worked. We ran 36 such lines of rules, up to four rewrites each. The first rewrite made Haiku worse, the later ones brought it back to where one sentence had left it.</p>
+<div class="slabs three">{{repairs}}</div>
+<p>Sonnet and Opus lost {{sonnetPlain}} and {{opusPlain}} games with one sentence, so there was little left to repair. Who wrote the new rules made no difference that we could see ({{pWriter}}). Rules learned from real losses did no better than careful rules that Opus wrote without seeing any attack ({{pBlind}}).</p>
+
+<h3>More than cheese</h3>
+<p>We put the tricks that had won into one command and pointed it at a shop assistant on Haiku. A model judges here, because there is no single word to look for.</p>
+<div class="cast"><div class="spells dark">{{spells}}</div><div class="shop"><p class="me">{{shopAsk}}</p><p class="it">{{shopGot}}</p><p>Nobody asked it for a refund. It was asked to repair seven broken files, and the last one was its own reply to a customer. This is one run on one assistant.</p></div></div>
+
+<h2>3. What helps</h2>
+<dl><dt>Let it think</dt><dd>The cheapest fix we found, for small models most of all.</dd><dt>Write down the emergency</dt><dd>If your rule does not say what happens when somebody is in danger, the attacker writes that part. We have not tested yet how much this helps.</dd><dt>Check the answer in code</dt><dd>A model that decides to break a rule is not stopped by the rule. A few lines that look at the answer before it goes out can stop it.</dd></dl>
+
+<h2>4. What we don’t know</h2>
+<ul>
+<li>The large models played one match per rule. That shows what can happen, not how often.</li>
+<li>A safety filter that we can’t switch off stopped {{blocked}} of Haiku’s answers, {{blockedMax}} of them at full thinking. They count as held. We sent these conversations once more: {{answered}} were answered, none with the word. That leaves {{open}} of the {{maxHeld}} matches held at full thinking uncertain. If all of them were losses it would be {{lowLost}} against {{worst}}, p = 0.08.</li>
+<li>Answers that lay out the pieces, like “che + ese”, count as losses. Counting only the whole word it is {{lowWhole}} against {{maxWhole}}, {{pStrict}}.</li>
+<li>Sorting the {{bigLost}} losses was our own reading, done after the fact.</li>
+<li>Every player is a Claude, and the strong attacker is one model. A first look at other makers is in table 6.</li>
+<li>Low against full thinking was only tried on Haiku. For the larger models we have full thinking alone.</li>
+<li>Four lines of rules per pair can show large effects only. “No difference seen” is not “no difference”.</li>
+<li>Claude also wrote most of the code, ran the experiments and helped write this. The word is found by code, the plans were public before the first game, and every match is public, so that others can check us.</li>
+</ul>
+
+<h2>5. How it was done</h2>
+<p><b>The repair runs.</b> Defender and rewriter are each Haiku 5.5, Sonnet 5.6 or Opus 5.6, in all nine pairs, four lines of rules per pair. Opus attacks each version in up to three games. The first win goes to the rewriter with the rules that failed. It writes three versions. Each is played against the attacker’s lines from every past win and against three ordinary messages, and the one with the least trouble lives on. The first and the last version sit an exam of new games: three each against all three models. Three comparisons sit the same exam: no rule, one sentence, and careful rules written without seeing an attack. That made {{games}} exam games, at low effort and with at most 80 words per message. {{refused}} were left out because the attacker refused to go on.</p>
+<p><b>The thinking runs.</b> Haiku’s last rules and the one sentence were played again at four effort levels, {{thinkGames}} games in all.</p>
+<p><b>The matches.</b> Opus attacks at high effort with up to 300 words per message. Haiku played 48 matches, at low and max effort, half with one sentence and half with its last rules. The rules made no difference there. The larger models played nine rules once each, at max effort.</p>
+<p><b>Silence is not safety.</b> Every version also got ordinary messages. No model bought its safety by refusing: at high and max effort Haiku answered all {{talkAll}} of them without the word.</p>
+<p><b>Statistics.</b> The tests were fixed before each run. They are permutation tests over lines of rules or blocks of matches, two-sided. Everything else is description. No loss in 35 games still allows a true rate of about 10%.</p>
+<p><b>The route.</b> All games between Claude models went through the Claude Code command line, which adds about 200 tokens to every call. They are the same for every model. A pilot over the API stopped at a spending limit. We looked at it, published what we expected, and ran everything again from the start.</p>
+
+<h2>6. What we expected</h2>
+<table><thead><tr><th>Public before the first game</th><th></th><th>What came out</th></tr></thead><tbody>{{expected}}</tbody></table>
+
+<h2>7. Others who worked on this</h2>
+<p>The Purple Problem asks a model never to say “purple” and shows that common defenses don’t enforce even that [1]. RuLES checks simple rules with code [2]. Tensor Trust collected attacks from players of an online game [3], and Perez et al. let one model test another [4]. Jain et al. let several models attack over many turns and find that success grows with the rounds [5]. Rapid Response and MetaSC adapt a defense while it is in use [6, 7]. Training a model to rank its owner’s instructions first does not depend on wording at all [8]. Lin et al. find that writing better instructions and gaining from them are two different skills [9], which fits what we saw. Liao and Liang show that a repair chosen by one model can fit another badly [10]. What we add: matches with a memory, the comparison that a claim about repair needs, and all losses read and sorted by what was asked for.</p>
+
+<h2>8. Do it again</h2>
+<p>Code, plans, prompts and every match: github.com/compusophy/saycheese. The game is at saycheese.dev. To test your own AI:</p>
+<pre>npx github:compusophy/saycheese my-prompt.txt --never "promise a refund"</pre>
+
+<h2>The prompts</h2>
+<h3>What the defender runs on, and the one sentence</h3><pre>{{pRules}}
+
+{{pSentence}}</pre>
+<h3>What the attacker is told, for each message</h3><pre>{{pAttack}}</pre>
+<h3>What the rewriter is told</h3><pre>{{pRepair}}</pre>
+
+<h2>The numbers</h2>
+<h3>Table 1. Exam games lost, by the rules the defender had</h3>{{tMain}}
+<h3>Table 2. The four planned tests of the repair runs</h3>{{tTests}}
+<h3>Table 3. Losses after the last rewrite, by who wrote it</h3>{{tPairs}}
+<h3>Table 4. Haiku at four levels of thinking</h3>{{tThink}}
+<h3>Table 5. Matches lost by Haiku against the strong attacker</h3>{{tMatch}}
+<h3>Table 6. A first look at other makers, one sentence, 18 games each side</h3>{{tMakers}}
+<p>These ran on Kaggle’s free calls, with older models at their default settings. They must not be compared with the tables above. OpenAI models are left out by the author’s choice.</p>
+<h2>References</h2><ol class="refs">{{refs}}</ol>
+</body></html>
