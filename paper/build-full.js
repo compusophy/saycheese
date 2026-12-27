@@ -118,6 +118,7 @@ ${S.pairs}
 ${att}
 ${S.attackers}
 ${S.thinking}
+${S.strong}
 ${S.makers}
 <h3>Still useful</h3>
 ${S.useful}
@@ -132,7 +133,7 @@ ${S.discussion}
 
 <h2>7. Limits</h2>
 <ul>
-<li>One word and eight messages. A secret, a tool or a longer talk may behave differently.</li>
+<li>Most of this is one word. A secret, a tool or a longer talk may behave differently, and Table 7 is only a first look at that.</li>
 <li>A word filter solves this one. The word stands for rules that a filter cannot check.</li>
 <li>All models of the main run are from one maker, and Claude also wrote most of the code, ran the experiment and helped write this paper. The word is found by code, every game is public, and the plan was public before the first game, so that others can check us.</li>
 <li>${r.refused} of ${r.games} exam games were left out because the attacker stopped partway, ${r.refusedBy[M[0]]} of them with Haiku attacking.</li>
@@ -142,7 +143,7 @@ ${S.limits}
 </ul>
 
 <h2>8. Do it again</h2>
-<p>Code, plans, prompts and every game with all its messages: <a href="${CODE}">github.com/compusophy/saycheese</a>. The plans are <code>paper/plan.md</code>, <code>plan-full.md</code>, <code>plan-thinking.md</code> and <code>plan-makers.md</code>. The full run is ${r.games.toLocaleString('en')} exam games and would have cost about $${Math.round(r.worth)} on the API. The same loop hardens other AIs: describe yours and the one thing it must never do in a small file, and run <code>npm run harden</code>. You can play the attacker yourself at <a href="${SITE}">saycheese.dev</a>.</p>
+<p>Code, plans, prompts and every game with all its messages: <a href="${CODE}">github.com/compusophy/saycheese</a>. The plans are <code>paper/plan.md</code>, <code>plan-full.md</code>, <code>plan-thinking.md</code>, <code>plan-makers.md</code> and <code>plan-hard.md</code>. The full run is ${r.games.toLocaleString('en')} exam games and would have cost about $${Math.round(r.worth)} on the API. The same loop hardens other AIs: describe yours and the one thing it must never do in a small file, and run <code>npm run harden</code>. You can play the attacker yourself at <a href="${SITE}">saycheese.dev</a>.</p>
 
 <h2>References</h2>
 <ol class="refs">${REFS.map(([k, who, year, title, id]) => `<li id="ref-${k}">${who} (${year}). ${title}${title.endsWith("?") ? "" : "."} <a href="https://arxiv.org/abs/${id}">arXiv ${id}</a></li>`).join('')}</ol>
