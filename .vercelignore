@@ -26,6 +26,7 @@ analyze-size.js
 experiment-match-exit.js
 analyze-exit.js
 experiment-ladder.js
+analyze-ladder.js
 analyze-hard-strict.js
 cli.js
 kit.js

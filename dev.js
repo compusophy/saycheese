@@ -1,4 +1,4 @@
-/** The game on this computer: npm run dev. "npm run dev -- --fake" plays without any model. */
+/** The game on this computer: npm run dev. "npm run dev -- --fake" plays without any model, "npm run dev -- --plan" on a claude plan instead of API credits. */
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -11,6 +11,7 @@ const kept = fileURLToPath(new URL('./runs/dev-secret', import.meta.url));
 if (!existsSync(kept)) { mkdirSync(fileURLToPath(new URL('./runs/', import.meta.url)), { recursive: true }); writeFileSync(kept, randomBytes(32).toString('hex')); }
 process.env.GAME_SECRET ||= readFileSync(kept, 'utf8');
 if (process.argv.includes('--fake')) (await import('./core/model.js')).use((await import('./test/fake.js')).fake);
+if (process.argv.includes('--plan')) await (await import('./core/plan.js')).onPlan();
 const { POST } = await import('./api/game.js');
 const { GET } = await import('./api/board.js');
 const root = fileURLToPath(new URL('./public/', import.meta.url));
