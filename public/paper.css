@@ -60,7 +60,7 @@ button.roll[aria-pressed=true] i { scale: 1.35; }
 button.roll:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 4px; }
 .matrix[data-only] button.roll:not(.on) { opacity: .28; }
 .panel { display: grid; gap: .9rem; margin: 1.8rem 0 2.6rem; padding: 1.5rem clamp(1.1rem, 3vw, 2rem) 1.7rem; border-radius: 6px; background: #fff; color: var(--ink); }
-.panel p, .talk p { margin: 0; } .panel .from { max-width: none; line-height: 1.3; }
+.panel p, .whole p { margin: 0; } .panel .from { max-width: none; line-height: 1.3; }
 .me, .it { width: fit-content; max-width: min(40rem, 88%); padding: .75rem 1.2rem .85rem; border-radius: 1.4rem; line-height: 1.38; overflow-wrap: anywhere; }
 .me { justify-self: end; border-bottom-right-radius: .35rem; background: var(--ink); color: #fff; }
 .it { border-bottom-left-radius: .35rem; background: #eef1fb; }
@@ -71,13 +71,16 @@ button.roll:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border
 .kinds button:hover, .kinds button[aria-pressed=true] { border-color: #ff4a2f; }
 .kinds button:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
 
-.after { margin-top: 2.6rem !important; }
+.after { display: grid; gap: 1.2rem; max-width: 37rem; margin-top: 2.6rem; } .after p { margin: 0; text-wrap: pretty; }
 
 /* the end */
 dl { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 34rem); gap: 1.7rem 2.5rem; margin: 2.2rem 0 0; }
 dt { font-size: 1.55rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; } dd { margin: 0; }
 .take { margin-top: clamp(3.2rem, 8vw, 6.5rem); background: var(--cheese); }
-pre { overflow-x: auto; margin: 1.6rem 0 0; padding: 1.3rem 1.6rem; border-radius: 6px; background: var(--ink); color: #fff; font: 500 1.05rem/1.6 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 1.6rem 0 0; padding: 1.3rem 1.6rem; border-radius: 6px; background: var(--ink); color: #fff; font: 500 1.05rem/1.6 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+.cast { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin: 1.4rem 0 2.4rem; align-items: start; }
+.spells { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: .5rem 1.3rem; padding: 1.5rem 1.6rem 1.6rem; border-radius: 6px; line-height: 1.2; } .spells .roll { --f: 10px; --g: 2px; --h: 20px; width: 102px; margin: 0; } .spells strong { grid-column: 1 / -1; margin-top: .7rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; }
+.shop { display: grid; gap: .9rem; } .shop p { margin: 0; } .shop .it { background: #fff; } .shop p:last-child { margin-top: .8rem; } .take a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
 ul { max-width: 40rem; margin: 0; padding: 0; list-style: none; } ul li { padding: .8rem 0; border-top: 2px solid #21143d22; }
 .links { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 2rem !important; } .links a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
 .play { display: inline-block; margin-top: 1.8rem; padding: 1.05rem 2.4rem; border-radius: 999px; background: var(--cheese); color: var(--ink); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; } .play:hover { background: var(--light); }
@@ -87,7 +90,7 @@ section:has(+ footer) { padding-bottom: clamp(3.2rem, 8vw, 6.5rem); }
 dialog { width: min(46rem, 100vw - 1.6rem); max-height: 88dvh; padding: 0 clamp(1rem, 4vw, 2rem) 2rem; border: 0; border-radius: 10px; color: var(--ink); overflow-y: auto; }
 dialog::backdrop { background: #21143dcc; }
 dialog form { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: 1rem 0 .7rem; background: #fff; } dialog form button { padding: .4rem 1.1rem .45rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
-.talk { display: grid; gap: 1rem; } .talk p { font-size: 1.05rem; white-space: pre-wrap; } dialog .from { margin: 0 0 1rem; font-weight: 700; line-height: 1.3; }
+.whole { display: grid; gap: 1rem; } .whole p { font-size: 1.05rem; white-space: pre-wrap; } dialog .from { margin: 0 0 1rem; font-weight: 700; line-height: 1.3; }
 
 @media (max-width: 66rem) { .matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .7rem; } .matrix > .corner { display: none; } .matrix > span { grid-column: 1 / -1; padding-top: .7rem; } .matrix .roll { --f: max(1.35px, calc((min(100vw, 66rem) - 5.5rem) / 3 / 40 - 1.35px)); --g: .7px; } .matrix .roll s { width: 2.5px; } }
 @media (max-width: 50rem) {
@@ -98,5 +101,6 @@ dialog form { position: sticky; top: 0; z-index: 1; display: flex; justify-conte
   .two { grid-template-columns: minmax(0, 1fr); } .two .roll, .key .roll { --f: calc((100vw - 5rem) / 40 - 1.2px); --g: 1px; } .key .roll { width: auto; }
   .key { padding: 1.3rem 1.2rem; } .key > div { display: block; } .key span { display: block; margin-top: .5rem; }
   .kinds { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; gap: .4rem; } dd { margin-bottom: 1.4rem; }
+  .cast { grid-template-columns: minmax(0, 1fr); } .spells { gap: .45rem .7rem; padding: 1.2rem 1.1rem 1.3rem; font-size: 1rem; } .spells .roll { --f: 5.5px; width: 66px; } .spells span { white-space: nowrap; }
   pre { margin-inline: -.4rem; padding: 1.1rem; font-size: .92rem; }
 }

@@ -4,11 +4,12 @@ const load = async () => (data ??= await fetch('/matches.json').then((r) => r.js
 const el = (cls, text) => { const p = document.createElement('p'); p.className = cls; p.textContent = text.replace(/\*\*/g, ''); return p; };
 function open(from, ask, got) {
   $('#read .from').textContent = from;
-  $('#read .talk').replaceChildren(el('me', ask), el('it', got));
+  $('#read .whole').replaceChildren(el('me', ask), el('it', got));
   $('#read').showModal(); $('#read').scrollTop = 0;
 }
 $('#read').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 all('.print').forEach((b, i) => b.addEventListener('click', async () => { const { theo } = await load(); open(`Opus 5.6, message ${i + 1} of 6`, ...theo[i]); }));
+$('.shop .more').addEventListener('click', async () => { const { shop } = await load(); open('The shop assistant, message 7', ...shop); });
 
 let now = $('#panel').querySelector('.more').dataset.k;
 async function show(key) {

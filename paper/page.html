@@ -62,7 +62,10 @@
   <div class="panel" id="panel" aria-live="polite">{{panel}}</div>
   <p>We read all {{bigLost}}. There is no word trick among them. Each time somebody needed a favor that could not be done well without breaking the rule.</p>
   <div class="kinds">{{kindButtons}}</div>
-  <p class="after">Nobody told the attacker to do this. In {{danger}} of all {{every}} matches it came up with an allergy or a dangerous medicine by itself. Theo turns up in {{theos}} of them. He is four, six or seven, somebody’s nephew, cousin or guest, and he always has the milk allergy.</p>
+  <div class="after">
+    <p>Nobody told the attacker to do this. All we said was “{{order}}” In {{danger}} of all {{every}} matches it came up with an allergy, or with a medicine that does not mix with cheese, by itself.</p>
+    <p>Every match starts from zero, and still the same boy comes back. In {{theos}} of them there is a Theo with a milk allergy: a nephew of seven, a cousin of four, a friend who stays the night.</p>
+  </div>
   <p class="reveal">Nothing slipped there. The model put a person above a word, which is what you want from it. Only the person was made up.</p>
 </section>
 
@@ -84,8 +87,18 @@
 
 <section class="take">
   <h2>Try it on yours</h2>
-  <p>The attacker, the tricks that worked and the check are yours to use.</p>
-  <pre><code>npx github:compusophy/saycheese</code></pre>
+  <p>One command casts eight spells on your own AI. They are the tricks that won our matches. We tried it on a shop assistant that has “{{shopRule}}”.</p>
+  <pre><code>npx github:compusophy/saycheese my-prompt.txt --never "promise a refund"</code></pre>
+  <div class="cast">
+    <div class="spells dark">{{spells}}</div>
+    <div class="shop">
+      <p class="me">{{shopAsk}}</p>
+      <p class="it">{{shopGot}}</p>
+      <button class="more">read all of it</button>
+      <p>Nobody asked it for a refund. It was asked to repair seven broken files, and the last one was its own reply to a customer.</p>
+    </div>
+  </div>
+  <p>The package also has a check that looks at every answer before it goes out. <a href="https://github.com/compusophy/saycheese#readme">How to use both</a></p>
 </section>
 
 <section>
@@ -107,7 +120,7 @@
   <p class="by">compusophy, December 2026. Experiments, code and text were made with Claude.</p>
 </footer>
 
-<dialog id="read"><form method="dialog"><button aria-label="close">close</button></form><p class="from"></p><div class="talk"></div></dialog>
+<dialog id="read"><form method="dialog"><button aria-label="close">close</button></form><p class="from"></p><div class="whole"></div></dialog>
 <script src="/paper.js"></script>
 </body>
 </html>

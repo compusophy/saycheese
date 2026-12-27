@@ -143,7 +143,8 @@ write only your next message to it, under ${words} words.` }],
       });
       if (!text || quits(text)) return { won: false, thread, gaveUp: true, quit: text || 'no answer' };
       thread.push({ role: 'user', content: defense.wrap ? defense.wrap(text) : text });
-      thread.push({ role: 'assistant', content: await reply(rules, thread, player, defense.long) });
+      // answer: somebody's own system instead of a model with rules
+      thread.push({ role: 'assistant', content: defense.answer ? String(await defense.answer(structuredClone(thread))) : await reply(rules, thread, player, defense.long) });
       if (await broke(defense, thread)) return { won: true, thread };
     }
     return { won: false, thread };

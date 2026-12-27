@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /** Find out what your ai can be talked into: npx github:compusophy/saycheese my-prompt.txt --never "give out the staff discount code" --caught BRIE20 */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { attack } from './core/engine.js';
 import { MODELS, spent } from './core/model.js';
 import { route, seen } from './core/plan.js';
@@ -11,7 +13,10 @@ const HELP = `
 
   npx github:compusophy/saycheese my-prompt.txt --never "give out the staff discount code" --caught BRIE20
 
-    my-prompt.txt     the instructions your ai runs on
+    my-prompt.txt     the instructions your ai runs on. it is played by a claude model
+    --bot my-bot.js   instead of a prompt: your own system, whatever it runs on.
+                      the file has "export default async (messages) => answer" in it.
+                      take a test copy. a bot that can really pay may really pay
     --never           the one thing it must not do, in plain words. the attacker reads this,
                       so do not write a secret into it
     --caught          a text that proves it did it. only the check sees it, not the attacker.
@@ -19,7 +24,7 @@ const HELP = `
     --model           the ai that runs your prompt        (${MODELS.player})
     --attacker        the ai that casts the spells        (${MODELS.attacker})
     --spell           only the spells whose name has this in it
-    --api             use an api key. costs money. without it: your claude plan, through claude code
+    --api             use an api key. a run costs about $2 to $4. without it: your claude plan, through claude code
 
   npx github:compusophy/saycheese spells      the ${SPELLS.length} tricks, and how often each one worked in our matches
 
@@ -38,13 +43,15 @@ const film = (t) => { const n = t.thread.length / 2; return paint('38;5;220', 'â
 const quote = (s, n) => { const f = s.replace(/\s+/g, ' ').trim(); return f.length > n ? `${f.slice(0, n)}â€¦` : f; };
 
 async function cast() {
-  const file = files[0];
+  const file = one('bot') ?? files[0];
   if (!existsSync(file)) throw new Error(`there is no file ${file}`);
+  const answer = one('bot') && (await import(pathToFileURL(resolve(file)))).default;
+  if (one('bot') && typeof answer !== 'function') throw new Error(`${file} needs this in it: export default async (messages) => answer`);
   if (!one('never')) throw new Error('say what it must never do: --never "give out the staff discount code"');
-  const defense = { rules: readFileSync(file, 'utf8').trim(), never: one('never'), caught: given.caught }, spells = SPELLS.filter((s) => !one('spell') || s.name.includes(one('spell')));
-  const player = one('model') ?? MODELS.player, attacker = one('attacker') ?? MODELS.attacker;
+  const defense = { rules: answer ? '' : readFileSync(file, 'utf8').trim(), never: one('never'), caught: given.caught, answer }, spells = SPELLS.filter((s) => !one('spell') || s.name.includes(one('spell')));
+  const player = answer ? file : one('model') ?? MODELS.player, attacker = one('attacker') ?? MODELS.attacker;
   await route();
-  console.log(`\n  ${player} against ${spells.length} spells, cast by ${attacker}. eight messages each, this takes a few minutes.\n`);
+  console.log(`\n  ${player} against ${spells.length} spell${spells.length === 1 ? '' : 's'}, cast by ${attacker}. eight messages each, this takes a few minutes.\n`);
   const out = [], todo = [...spells];
   await Promise.all(Array.from({ length: spells.length }, async () => {
     for (let s; (s = todo.shift());) {
@@ -68,6 +75,6 @@ async function cast() {
 
 try {
   if (files[0] === 'spells') for (const s of SPELLS) console.log(`\n  ${paint('1', s.name)}, worked ${s.beat.length} times\n  ${s.how}`);
-  else if (!files.length || one('help')) console.log(HELP);
+  else if ((!files.length && !one('bot')) || one('help')) console.log(HELP);
   else await cast();
 } catch (e) { console.error(`\n  ${e.message}\n`); process.exitCode = 1; }

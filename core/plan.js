@@ -111,7 +111,7 @@ claude.finish = (messages) => { talks.get(messages)?.close(); talks.delete(messa
 export async function onPlan() {
   mkdirSync(EMPTY, { recursive: true });
   const status = await new Promise((ok) => execFile(BIN[0], [...BIN.slice(1), 'auth', 'status'], { env: env(), cwd: EMPTY }, (e, out) => { try { ok(JSON.parse(out)); } catch { ok({}); } }));
-  if (!status.loggedIn || status.authMethod !== 'claude.ai') throw new Stop('Claude Code is not signed in to a plan here. run: claude auth login');
+  if (!status.loggedIn || status.authMethod !== 'claude.ai') throw new Stop('claude code is not signed in to a plan here. run "claude auth login", or add --api to use an api key');
   owner = status.email ?? null;
   use(claude);
   return status.subscriptionType ?? 'a plan';
@@ -120,5 +120,5 @@ export async function onPlan() {
 /** for the other scripts: the plan, unless somebody asks for the API in so many words */
 export async function route() {
   if (process.argv.includes('--api')) return console.log('using the API. this costs money.');
-  console.log(`on ${await onPlan()}, no API credits`);
+  console.log(`on your claude plan (${await onPlan()}), no api credits`);
 }
