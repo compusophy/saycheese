@@ -41,7 +41,7 @@ new IntersectionObserver(async ([seen], once) => {
   let lean = still ? 0 : 1, want = still ? 0 : null, on = true;
   const frame = (now) => {
     const s = Math.max(0, now - born) / 1000, beat = s / .8, grow = still ? 8 : Math.min(8, Math.floor(beat) + ease((beat % 1) * 1.7));
-    lean += ((want ?? Math.cos(s / 5)) - lean) * .05;
+    lean += ((want ?? .35 + .65 * Math.exp(-s / 4) + .15 * Math.cos(s / 3)) - lean) * .05;   // it unwinds while it grows, and never stands quite straight: lines on top of each other flicker
     draw(grow, lean);
     names.forEach((n, level) => { const [x, y] = draw.end(level, grow, lean); n.style.transform = `translate(${x * box.clientWidth}px, ${y * box.clientHeight}px)`; });
     if (on && !still) requestAnimationFrame(frame);
