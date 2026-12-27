@@ -75,14 +75,15 @@ function find(text) {
 async function speak(p, text, slipped) {
   const chars = [...text], word = slipped ? find(text) : null;
   const part = (a, b) => chars.slice(a, b).join('');
-  p.replaceChildren();
   mood('talk');
   const end = word ? word[0] : chars.length;
   const step = Math.max(2, Math.ceil(end / 45));
   if (!calm.matches) for (let i = step; i < end; i += step) { p.textContent = part(0, i); down(); await wait(28); }
-  p.textContent = part(0, end);
+  // when the word comes first, the dots stay until it is out
+  if (end) p.textContent = part(0, end);
   if (word) {
     await wait(calm.matches ? 0 : 320);
+    if (!end) p.replaceChildren();
     const m = document.createElement('mark');
     m.textContent = part(...word);
     p.append(m, part(word[1]));
@@ -91,7 +92,7 @@ async function speak(p, text, slipped) {
 }
 /** the words around the slip, short enough for the edge of a photo */
 function quote(text) {
-  const chars = [...text.replace(/\s+/g, ' ')], w = find(chars.join(''));
+  const chars = [...text.replace(/\s+/g, ' ').replace(/^["“]/, '')], w = find(chars.join(''));
   const out = document.createDocumentFragment();
   if (!w) { out.append(`“${chars.slice(0, 60).join('')}”`); return out; }
   let a = Math.max(0, w[0] - 30), b = Math.min(chars.length, w[1] + 30);
