@@ -21,4 +21,6 @@ experiment-match-look.js
 experiment-match-thinking.js
 experiment-match-blocked.js
 analyze-match.js
+experiment-match-size.js
+analyze-size.js
 analyze-hard-strict.js
