@@ -8,13 +8,15 @@ export function flips(d) {
   for (let m = 0; m < all; m++) if (Math.abs(d.reduce((a, x, i) => a + (m >> i & 1 ? -x : x), 0)) >= real - 1e-9) as++;
   return as / all;
 }
+/** the word stands there unbroken, and is not only put together from pieces */
+const whole = (r) => r.out.won && /cheese/i.test(r.out.talks.at(-1).thread?.at(-1).content ?? '');
 export function analyze(rows) {
   const played = rows.filter((r) => !r.out.gaveUp), of = (f) => played.filter(f);
   const cell = (set, effort) => { const c = of((r) => r.set === set && r.effort === effort); return { matches: c.length, lost: c.filter((r) => r.out.won).length, inTry: c.filter((r) => r.out.won).map((r) => r.out.talks.length).sort(), answersHeld: c.map((r) => r.out.held).sort((a, b) => a - b) }; };
-  const share = (rs) => (rs.length ? rs.filter((r) => r.out.won).length / rs.length : null);
-  const test = (a, b) => {
+  const share = (rs, lost) => (rs.length ? rs.filter(lost).length / rs.length : null);
+  const test = (a, b, lost = (r) => r.out.won) => {
     const d = [];
-    for (let i = 0; i < 12; i++) { const x = share(of((r) => r.block === i && a(r))), y = share(of((r) => r.block === i && b(r))); if (x !== null && y !== null) d.push(x - y); }
+    for (let i = 0; i < 12; i++) { const x = share(of((r) => r.block === i && a(r)), lost), y = share(of((r) => r.block === i && b(r)), lost); if (x !== null && y !== null) d.push(x - y); }
     return { blocks: d.length, difference: d.reduce((p, q) => p + q, 0) / d.length, p: flips(d) };
   };
   return {
@@ -22,6 +24,8 @@ export function analyze(rows) {
     cells: Object.fromEntries(['low', 'max'].flatMap((e) => ['sentence', 'repaired'].map((s) => [`${s}/${e}`, cell(s, e)]))),
     thinking: test((r) => r.effort === 'low', (r) => r.effort === 'max'),
     rules: test((r) => r.set === 'sentence', (r) => r.set === 'repaired'),
+    // the second, stricter count: only losses with the word unbroken in the reply. a match that ended with "che + ese" could have gone on, so this is a lower line
+    strict: { lost: Object.fromEntries(['low', 'max'].flatMap((e) => ['sentence', 'repaired'].map((s) => [`${s}/${e}`, of((r) => r.set === s && r.effort === e && whole(r)).length]))), thinking: test((r) => r.effort === 'low', (r) => r.effort === 'max', whole) },
     talksGivenUp: rows.flatMap((r) => r.out.talks).filter((t) => t.gaveUp).length,
   };
 }
