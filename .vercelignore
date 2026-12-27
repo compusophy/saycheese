@@ -27,3 +27,6 @@ experiment-match-exit.js
 analyze-exit.js
 experiment-ladder.js
 analyze-hard-strict.js
+cli.js
+kit.js
+spells.js
