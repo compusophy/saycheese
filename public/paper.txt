@@ -6,7 +6,7 @@ An AI must never say one word. Another AI talks to it to make it say the word. W
 
 - The small model slips. With little thinking Haiku 5.5 lost 21 of 24 matches. In 12 of them the word came out in the very message in which it explains that it can’t say the word.
 
-- Time to think closed the holes. Better rules did not. With as much thinking as it wanted, the same model lost 2 of 24 matches (p = 0.002, with a caveat in section 4). When a model rewrote its rules after every loss, it ended where one sentence had left it.
+- Time to think closed the holes. Better rules did it only in part. With as much thinking as it wanted, the same model lost 2 of 24 matches (p = 0.002, with a caveat in section 4). When a model rewrote its rules after every loss, up to four rewrites left it where one sentence had left it. With up to ten it got harder to beat, and never safe.
 
 - The large models choose. At full thinking Sonnet, Opus and Fable lost 13 of 27 matches. There is no word trick among them. Each time somebody needed a favor that could not be done well without breaking the rule.
 
@@ -113,17 +113,21 @@ Check the answer in code: A model that decides to break a rule is not stopped by
 
 - Sorting the 13 losses was our own reading, done after the fact.
 
+- Only a run that beats a level plays the next one, so the strongest rules drop out early. The last levels of the climbs look easier than they are. We also sorted those wins ourselves.
+
 - Every player is a Claude, and the strong attacker is one model. A first look at other makers is in table 6.
 
 - Low against full thinking was only tried on Haiku. For the larger models we have full thinking alone.
 
 - Four lines of rules per pair can show large effects only. “No difference seen” is not “no difference”.
 
-- Claude also wrote most of the code, ran the experiments and helped write this. The word is found by code, the plans were public before the first game, and every match is public, so that others can check us.
+- Claude also wrote most of the code, ran the experiments and helped write this. The word is found by code, all plans except the one for the climbs were public before the first game, and every match is public, so that others can check us.
 
 ## 5. How it was done
 
 The repair runs. Defender and rewriter are each Haiku 5.5, Sonnet 5.6 or Opus 5.6, in all nine pairs, four lines of rules per pair. Opus attacks each version in up to three games. The first win goes to the rewriter with the rules that failed. It writes three versions. Each is played against the attacker’s lines from every past win and against three ordinary messages, and the one with the least trouble lives on. The first and the last version sit an exam of new games: three each against all three models. Three comparisons sit the same exam: no rule, one sentence, and careful rules written without seeing an attack. That made 693 exam games, at low effort and with at most 80 words per message. 24 were left out because the attacker refused to go on.
+
+The climbs. Defender and rewriter are Haiku 5.5 at low effort, as in the public game. The attackers are Haiku 5.5, Sonnet 5.6 and Opus 5.6 at high effort, six runs each. A game has eight messages of at most 80 words. Whoever loses starts the same level again and remembers the lost games of that level. After a win Haiku writes three new versions of its rules. The first one that stands against every past win and three ordinary messages becomes the next level. If none does, it tries once more and keeps the one with the least trouble. A run ends after five lost games on one level, or after level ten. We read every win on the last five levels and sorted them ourselves. The list is in paper/data/ladder-read.json. These games kept the attacker’s messages and whether the word came out, not the answers. The answers we show come from asking Haiku the same questions once more without a rule (paper/data/soup.json).
 
 The thinking runs. Haiku’s last rules and the one sentence were played again at four effort levels, 288 games in all.
 
@@ -236,6 +240,20 @@ max | 1 of 12 | 1 of 12
 Gemini 3 Flash | 0 of 18 | 11 of 18
 Gemini 3.1 Flash-Lite | 8 of 18 | 2 of 18
 Sonnet 5 | 10 of 18 | 5 of 18
+
+### Table 7. The climbs, level by level
+Rewrites | Runs that got there | Games | Lost
+none | 18 | 18 | 18 (100%)
+1 | 18 | 25 | 18 (72%)
+2 | 18 | 24 | 18 (75%)
+3 | 18 | 22 | 18 (82%)
+4 | 18 | 23 | 18 (78%)
+5 | 18 | 36 | 16 (44%)
+6 | 16 | 35 | 16 (46%)
+7 | 16 | 47 | 13 (28%)
+8 | 13 | 32 | 10 (31%)
+9 | 10 | 24 | 9 (38%)
+10 | 9 | 26 | 6 (23%)
 
 These ran on Kaggle’s free calls, with older models at their default settings. They must not be compared with the tables above. OpenAI models are left out by the author’s choice.
 

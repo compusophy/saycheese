@@ -91,6 +91,9 @@ class Talk {
 }
 
 const talks = new WeakMap();
+/** a web server gets every request as new objects. there a conversation is found again by its words */
+let again = null;
+const words = (system, messages) => JSON.stringify([system, ...messages.map((m) => m.content.trim())]);
 export async function claude({ job, model: name, system, messages, effort = 'low', schema, think = true }) {
   if (stopped) throw stopped;
   const [model, own] = name.split('@');
@@ -99,16 +102,23 @@ export async function claude({ job, model: name, system, messages, effort = 'low
   const turns = messages.filter((m) => m.role === 'user').length;
   return slot(async () => {
     if (stopped) throw stopped;
-    let talk = talks.get(messages);
+    const before = again && words(system, messages.slice(0, -1));
+    let talk = talks.get(messages) ?? again?.get(before);
     if (!talk) { talk = new Talk({ model, effort, system, schema }); talks.set(messages, talk); }
+    again?.delete(before);
     if (talk.sent !== turns - 1) { talk.close(); throw new Error('this conversation cannot be picked up in the middle'); }
-    try { return await talk.say(messages[messages.length - 1].content); } catch (e) { talk.close(); throw e; } finally { if (job !== 'reply') talk.close(); }
+    try {
+      const out = await talk.say(messages[messages.length - 1].content);
+      if (again && job === 'reply') { again.set(words(system, [...messages, { content: out.text }]), talk); clearTimeout(talk.idle); talk.idle = setTimeout(() => talk.close(), 600e3).unref(); }
+      return out;
+    } catch (e) { talk.close(); throw e; } finally { if (job !== 'reply') talk.close(); }
   });
 }
 claude.finish = (messages) => { talks.get(messages)?.close(); talks.delete(messages); };
 
-/** call this first in every experiment */
-export async function onPlan() {
+/** call this first in every experiment. server: the messages come from web requests */
+export async function onPlan(server = false) {
+  again = server ? new Map() : null;
   mkdirSync(EMPTY, { recursive: true });
   const status = await new Promise((ok) => execFile(BIN[0], [...BIN.slice(1), 'auth', 'status'], { env: env(), cwd: EMPTY }, (e, out) => { try { ok(JSON.parse(out)); } catch { ok({}); } }));
   if (!status.loggedIn || status.authMethod !== 'claude.ai') throw new Stop('claude code is not signed in to a plan here. run "claude auth login", or add --api to use an api key');

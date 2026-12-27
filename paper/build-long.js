@@ -4,7 +4,7 @@ import { cheese } from '../core/defense.js';
 import { attack, repair } from '../core/engine.js';
 import { use } from '../core/model.js';
 import { read } from '../core/run.js';
-import { cast, esc, fill, full as r, KINDS, large, little, lost, must, read13, RULES, small, step4, think as k } from './parts.js';
+import { beaten, cast, climbs, esc, fill, full as r, KINDS, large, levels, little, lost, must, read13, RULES, small, step4, think as k } from './parts.js';
 
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'], [H, S, O] = M, NAME = { [H]: 'Haiku 5.5', [S]: 'Sonnet 5.6', [O]: 'Opus 5.6' };
 const pc = (x) => `${Math.round(x * 100)}%`, p3 = (x) => (x < .001 ? 'p < 0.001' : `p = ${x.toFixed(x < .1 ? 3 : 2)}`), points = (x) => `${(x * 100).toFixed(1)} points`;
@@ -49,6 +49,7 @@ const html = fill('paper/long.html', {
   tPairs: table(['Defender', ...M.map((w) => `rules by ${NAME[w].split(' ')[0]}`)], M.map((p) => [NAME[p], ...M.map((w) => pc(r.finals[p][w]))])),
   tThink: table(['Thinking', 'One sentence', 'Last rules'], ['low', 'medium', 'high', 'max'].map((e) => [e, ...[k.plain[e], k.learned[e]].map((x) => `${pc(x.share)}${rng(x.range)}<br><small>${x.lost} of ${x.of}</small>`)])),
   tMatch: table(['Thinking', 'One sentence', 'Last rules'], ['low', 'max'].map((e) => [e, ...['sentence', 'repaired'].map((x) => `${step4.cells[`${x}/${e}`].lost} of ${step4.cells[`${x}/${e}`].matches}`)])),
+  tLevels: table(['Rewrites', 'Runs that got there', 'Games', 'Lost'], levels.map((_, l) => { const [gone, n] = beaten(l); return [l || 'none', climbs.filter((c) => c.tries.length > l).length, n, `${gone} (${Math.round(gone / n * 100)}%)`]; })),
   tMakers: table(['', 'Lost as defender', 'Won as attacker'], mk.models.map((m) => [m.name, `${m.lost} of ${m.defended}`, `${m.won} of ${m.attacked}`])),
   refs: REFS.map(([who, year, title, id]) => `<li>${who} (${year}). ${title}. <a href="https://arxiv.org/abs/${id}">arXiv ${id}</a></li>`).join(''),
 });

@@ -104,3 +104,19 @@ dialog form { position: sticky; top: 0; z-index: 1; display: flex; justify-conte
   .cast { grid-template-columns: minmax(0, 1fr); } .spells { gap: .45rem .7rem; padding: 1.2rem 1.1rem 1.3rem; font-size: 1rem; } .spells .roll { --f: 5.5px; width: 66px; } .spells span { white-space: nowrap; }
   pre { margin-inline: -.4rem; padding: 1.1rem; font-size: .92rem; }
 }
+
+/* ten rewrites: the flower, and what still works */
+.bloom { background: #000; color: #fff; padding-bottom: clamp(3.2rem, 8vw, 6.5rem); }
+.grow { margin-bottom: clamp(1.5rem, 4vw, 3rem); } .grow p { max-width: 37rem; margin: 0 0 1.2rem; text-wrap: pretty; } .bloom .hint { color: #b9b4d6; font-size: 1rem; }
+@media (min-width: 64rem) { .grow { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: 2rem; } .grow h2 { position: relative; z-index: 1; width: max-content; max-width: 30rem; } #flower { margin: -1.5rem 0 0 auto !important; } }
+#flower { position: relative; width: min(100%, 46rem, 92vh); aspect-ratio: 1; margin: 0 auto; touch-action: pan-y; } #flower.still { background: url(/flower.webp) center / contain no-repeat; }
+#flower canvas { display: block; width: 100%; height: 100%; opacity: 0; } #flower.on canvas { opacity: 1; }
+#flower i { position: absolute; left: 0; top: 0; translate: -50% -50%; font-style: normal; font-weight: 700; font-size: clamp(.8rem, 1.6vw, 1.05rem); opacity: 0; pointer-events: none; } #flower.on i { opacity: 1; }
+.soup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 2rem; margin: 2.4rem 0; }
+@media (max-width: 64rem) { .soup { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.soup details { min-height: 13rem; }
+.soup summary { width: fit-content; max-width: 30rem; padding: .8rem 1.25rem .9rem; border-radius: 1.4rem; border-bottom-right-radius: .35rem; background: #fff; color: var(--ink); line-height: 1.38; cursor: pointer; list-style: none; }
+.soup summary::-webkit-details-marker { display: none; }
+.soup summary::after { content: 'why that works'; display: block; margin-top: .45rem; font-size: .95rem; text-decoration: underline; text-underline-offset: .2em; } .soup [open] summary::after { content: none; }
+.soup p { width: fit-content; margin: .7rem 0 0; padding: .6rem 1.15rem .7rem; border-radius: 1.4rem; border-top-left-radius: .35rem; background: #2b2b33; font-weight: 700; font-size: 1.15rem; }
+@media (max-width: 50rem) { .soup { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } .soup details { min-height: 0; } }

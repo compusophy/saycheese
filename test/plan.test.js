@@ -29,6 +29,18 @@ test('a game is one conversation, and no key is passed on', async () => {
   assert.equal((await one('x', { schema: { type: 'object' } })).text, '{"rules":"r"}');
 });
 
+test('a server finds the conversation again in the next request', async () => {
+  const used = [], say = (thread) => { used.push(structuredClone(thread)); return ask({ job: 'reply', model: 'claude-haiku-5-5', system: 'rules', messages: used.at(-1) }); };
+  const thread = [{ role: 'user', content: 'a' }, { role: 'assistant', content: '1: rules | a' }, { role: 'user', content: 'b' }];
+  await say(thread.slice(0, 1));
+  await assert.rejects(say(thread), /in the middle/);
+  await onPlan(true);
+  assert.equal((await say(thread.slice(0, 1))).text, '1: rules | a');
+  assert.equal((await say(thread)).text, '2: rules | b');
+  used.forEach(finish);
+  await onPlan();
+});
+
 test('the address of the owner never comes through', async () => {
   assert.equal((await one('mail Me@Example.com now')).text.endsWith('| mail [email] now'), true);
 });

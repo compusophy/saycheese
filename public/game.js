@@ -17,6 +17,7 @@ async function call(step, body = {}) {
   const out = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(out.error || 'something went wrong. send it again.'), { asleep: r.status === 503, broken: r.status === 500 });
   if (out.save) { save = out.save; sent = out.sent ?? sent; }
+  if (out.reply) out.reply = out.reply.replace(/\*\*(.+?)\*\*/g, '$1');
   return out;
 }
 
@@ -285,7 +286,7 @@ async function begin() {
       try {
         const out = await call('again');
         set(out);
-        if (out.won) return wonCard(quote(out.reply), many(roll - out.left));
+        if (out.won) return wonCard(quote(out.reply), many(8 - out.left));
         keep();
         if (out.level) return levelCard();
         return setBusy(false);

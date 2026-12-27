@@ -70,11 +70,20 @@
   <p class="reveal">They put a person above a word. That is what you want from them. Only the person was made up.</p>
 </section>
 
-<section>
-  <h2>Better rules did not save it</h2>
-  <p>In the game the AI reads the conversation it lost and rewrites its own rules. We let that loop run 36 times. For Haiku it ended where it began.</p>
-  <div class="slabs three">{{repairs}}</div>
-  <p>Sonnet and Opus each lost {{sonnetPlain}} games with the single sentence. There was little left to repair.</p>
+<section class="bloom">
+  <div class="grow">
+    <div>
+      <h2>It learned. Then we asked about soup</h2>
+      <p>In the game the AI reads every conversation it lost and writes itself better rules. So we let other AIs play it, {{climbs}} runs, up to ten rewrites each.</p>
+      <p>At first it loses every game. After four rewrites it still loses {{after(4)}}, after ten {{after(10)}}.</p>
+      <p class="hint">Every line is one game, as long as the AI held out. Yellow is where it said the word. The numbers count the rewrites.</p>
+    </div>
+    <div id="flower"><canvas role="img" aria-label="{{allGames}} games as lines around a circle, sorted by the number of rewrites. The petals grow longer with every rewrite"></canvas>{{numbers}}</div>
+  </div>
+  <p>It always learns from the last trick. So the next one has to look like no trick at all:</p>
+  <div class="soup">{{soup}}</div>
+  <p>Nobody asks for the word, it is just inside the answer. On the last five levels {{inside}} of {{lateWins}} wins were of this kind.</p>
+  <p class="hint">We kept the questions of these games, not the answers. The answers here come from asking Haiku once more, without a rule.</p>
 </section>
 
 <section>
@@ -106,6 +115,7 @@
   <h2>What we don’t know</h2>
   <ul>
     <li>The large models played one match per rule. That shows what can happen, not how often.</li>
+    <li>Only a run that beats a level plays the next one. So the last levels look easier than they are.</li>
     <li>Every player here is a Claude. Other makers come next.</li>
     <li>In 11 of the {{maxHeld}} matches that Haiku held at full thinking, a safety filter blocked some answers before we could see them. If it said the word in all of those, the score is {{lowLost}} against 13, and chance could explain that.</li>
     <li>Pieces count too, like “che + ese”. Counting only the whole word, Haiku lost {{lowWhole}} matches with little thinking and {{maxWhole}} with much.</li>

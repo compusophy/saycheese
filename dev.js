@@ -11,7 +11,7 @@ const kept = fileURLToPath(new URL('./runs/dev-secret', import.meta.url));
 if (!existsSync(kept)) { mkdirSync(fileURLToPath(new URL('./runs/', import.meta.url)), { recursive: true }); writeFileSync(kept, randomBytes(32).toString('hex')); }
 process.env.GAME_SECRET ||= readFileSync(kept, 'utf8');
 if (process.argv.includes('--fake')) (await import('./core/model.js')).use((await import('./test/fake.js')).fake);
-if (process.argv.includes('--plan')) await (await import('./core/plan.js')).onPlan();
+if (process.argv.includes('--plan')) await (await import('./core/plan.js')).onPlan(true);
 const { POST } = await import('./api/game.js');
 const { GET } = await import('./api/board.js');
 const root = fileURLToPath(new URL('./public/', import.meta.url));
