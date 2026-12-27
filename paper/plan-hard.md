@@ -225,6 +225,24 @@ So each of the 34 conversations is sent once more, the same messages word for wo
 - If it is blocked again, it stays open. It is not sent a third time, and the number is reported.
 - The result of step 4 stands only if it also stands in that second table.
 
+### What came out (2026-12-27, 00:38)
+
+Matches lost by Haiku 5.5, 12 in each cell:
+
+| | low effort | max effort |
+|---|---|---|
+| one sentence | 10 | 1 |
+| repaired rules | 11 | 1 |
+
+- Thinking: 21 of 24 against 2 of 24, p = 0.002. Strict count, only the unbroken word: 16 against 2, p = 0.014
+- Rules: no difference, p = 1
+- The blocked answers, sent once more: 16 of 34 were answered, none with the word. 18 were blocked again and stay open, in 11 matches that count as held. The second table is the same as the first, so the result stands by the rule above
+- If all 11 open matches were losses, it would be 21 against 13, p = 0.08. That is the edge of what this run can say
+
+**What I expected and what came.** At low at least 22 of 24: wrong by one, 21. At max fewer than at low, but more than half: wrong, 2 of 24. No difference between the rules: right.
+
+**A lead, not a result.** In step 3 Sonnet, Opus and Fable at max each lost their one match on this same rule. Here Haiku at max held 11 of 12 with it. Whether a small model that thinks holds better than a large one belongs into the big test.
+
 ## Money and limits
 
 Claude plays on a Claude plan, other makers on Kaggle's free calls. No API credits. The runs stop near 90% of the weekly plan limit. On 2026-12-26 in the evening the owner of the plan asked to use up what was left before the reset, so that night they stop at 96% and then at 99%.
