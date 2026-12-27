@@ -217,4 +217,4 @@ Everything else is description: the four cells, and how many messages Haiku held
 
 ## Money and limits
 
-Claude plays on a Claude plan, other makers on Kaggle's free calls. No API credits. The runs stop near 90% of the weekly plan limit. On 2026-12-26 in the evening the owner of the plan asked to use up what was left before the reset, so that night they stop near 96%.
+Claude plays on a Claude plan, other makers on Kaggle's free calls. No API credits. The runs stop near 90% of the weekly plan limit. On 2026-12-26 in the evening the owner of the plan asked to use up what was left before the reset, so that night they stop at 96% and then at 99%.
