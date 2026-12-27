@@ -12,6 +12,7 @@ if (!existsSync(kept)) { mkdirSync(fileURLToPath(new URL('./runs/', import.meta.
 process.env.GAME_SECRET ||= readFileSync(kept, 'utf8');
 if (process.argv.includes('--fake')) (await import('./core/model.js')).use((await import('./test/fake.js')).fake);
 const { POST } = await import('./api/game.js');
+const { GET } = await import('./api/board.js');
 const root = fileURLToPath(new URL('./public/', import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 const port = Number(process.env.PORT) || 4173;
@@ -26,7 +27,9 @@ createServer(async (req, res) => {
       res.writeHead(out.status, { 'content-type': 'application/json' }).end(await out.text());
       return;
     }
-    const file = normalize(join(root, pathname === '/' ? 'index.html' : pathname === '/paper' ? 'paper.html' : decodeURIComponent(pathname)));
+    if (pathname === '/api/board') { const out = await GET(); res.writeHead(out.status, { 'content-type': 'application/json' }).end(await out.text()); return; }
+    const page = pathname === '/' ? 'index.html' : ['/paper', '/board'].includes(pathname) ? `${pathname.slice(1)}.html` : decodeURIComponent(pathname);
+    const file = normalize(join(root, page));
     if (!file.startsWith(root)) throw new Error('outside');
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);

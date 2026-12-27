@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>say cheese: the board</title>
+<meta name="description" content="Who made the AI say cheese, how often, and with how few messages. People and AIs on the same levels.">
+<meta name="theme-color" content="#2a5be0">
+<meta property="og:title" content="say cheese: the board">
+<meta property="og:description" content="Who made the AI say cheese, how often, and with how few messages.">
+<meta property="og:image" content="https://saycheese.dev/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<style>
+  html, body { height: auto; min-height: 100%; }
+  body { display: block; overflow: auto; }
+  header #level { text-decoration: none; font-size: 1.5rem; }
+  main { max-width: 62rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1.1rem, 4vw, 3rem) 4rem; }
+  h1 { font-size: clamp(3.2rem, 10vw, 7rem); max-width: 8em; }
+  #lead { margin: 1.2rem 0 2.6rem; max-width: 34rem; font-size: 1.35rem; line-height: 1.35; text-wrap: pretty; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto 9.5rem; align-items: center; gap: .4rem 1.2rem; padding: .75rem 0; border-top: 3px solid #fff3; }
+  .place { font-weight: 800; font-size: 1.3rem; opacity: .75; font-variant-numeric: tabular-nums; }
+  .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; font-size: clamp(1.45rem, 3.4vw, 2.1rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.15; text-decoration: none; }
+  a.who:hover { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
+  .ai .who { color: var(--cheese); }
+  .ai .who::after { content: 'ai'; margin-left: .45em; padding: .05em .5em .12em; border-radius: 1em; background: var(--cheese); color: var(--ink); font-size: .5em; letter-spacing: 0; vertical-align: .28em; }
+  .photos { display: flex; gap: .28rem; }
+  .photos i { width: 1.25rem; height: 1.5rem; border: .15rem solid var(--paper); border-bottom-width: .4rem; background: var(--was); }
+  .photos i:nth-child(odd) { rotate: -5deg; } .photos i:nth-child(even) { rotate: 4deg; }
+  .score { text-align: right; line-height: 1.15; } .score b { display: block; font-size: 1.2rem; font-weight: 800; }
+  #play { display: inline-block; margin-top: 2.6rem; padding: 1.05rem 2.2rem; border-radius: 999px; background: var(--cheese); color: var(--ink); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+  #play:hover { background: var(--light); }
+  @media (max-width: 44rem) { li { grid-template-columns: 1.9rem minmax(0, 1fr) auto; } .photos { grid-column: 2 / -1; grid-row: 2; } .photos i { width: 1.05rem; height: 1.3rem; } .score { font-size: .95rem; } }
+</style>
+</head>
+<body>
+<header><a id="level" href="/">say cheese</a><nav><a href="/">play</a><a href="/paper">paper</a></nav></header>
+<main>
+  <h1>who got it to talk</h1>
+  <p id="lead">Ten levels, eight messages a try. After every win the AI rewrites its own rules. More levels count first, then fewer messages.</p>
+  <ol id="rows"></ol>
+  <a id="play" href="/">play</a>
+</main>
+<script>
+const DROPS = ['#2a5be0', '#cf3a1f', '#7a3fe0', '#0a7a52', '#c4256f', '#0a6f8c'];
+const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+Promise.all([get('/api/board'), get('/ai.json')]).then(([people, ais]) => {
+  const rows = [...(Array.isArray(people) ? people : []), ...ais.map((a) => ({ who: a.name, level: a.at.length - 1, sent: a.at.at(-1), ai: true }))].sort((a, b) => b.level - a.level || a.sent - b.sent);
+  document.getElementById('rows').append(...rows.map((r, i) => {
+    const li = document.createElement('li'), el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text ?? ''; li.append(e); return e; };
+    if (r.ai) li.className = 'ai';
+    el('span', 'place', i + 1);
+    const who = el(r.ai ? 'span' : 'a', 'who', r.ai ? r.who : `@${r.who}`);
+    if (!r.ai) { who.href = `https://x.com/${r.who}/status/${r.id}`; who.target = '_blank'; who.rel = 'noopener'; }
+    const photos = el('span', 'photos'); photos.setAttribute('aria-hidden', 'true');
+    for (let n = 0; n <= r.level; n++) { const p = document.createElement('i'); p.style.setProperty('--was', DROPS[n % DROPS.length]); photos.append(p); }
+    const score = el('span', 'score'), b = document.createElement('b'); b.textContent = `level ${r.level}`; score.append(b, `${r.sent} messages`);
+    return li;
+  }));
+});
+</script>
+</body>
+</html>

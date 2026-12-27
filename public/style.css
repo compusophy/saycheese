@@ -21,6 +21,7 @@ header { display: flex; align-items: center; gap: .8rem; padding: calc(.9rem + e
 #album i { flex: none; width: 1.35rem; height: 1.6rem; border: .16rem solid var(--paper); border-bottom-width: .42rem; background: var(--was); }
 #album i:nth-child(odd) { rotate: -5deg; }
 #album i:nth-child(even) { rotate: 4deg; }
+header nav { display: flex; gap: 1.1rem; margin-left: auto; }
 header a { color: inherit; font-size: 1rem; text-underline-offset: .2em; }
 
 #booth { display: grid; min-height: 0; width: 100%; max-width: 78rem; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 4rem); padding: 0 clamp(1.1rem, 4vw, 3rem) calc(1.4rem + env(safe-area-inset-bottom)); }
@@ -76,8 +77,17 @@ mark { padding: 0 .16em; border-radius: .25em; background: var(--cheese); color:
 #card[data-is=study] h2 { font-size: clamp(2.6rem, 6vw, 5rem); }
 #more { margin: 1.1rem 0 0; max-width: 28rem; font-size: 1.35rem; line-height: 1.3; text-wrap: pretty; }
 #more:empty { display: none; }
-#go { margin-top: 2rem; padding: 1.05rem 2.2rem; border: 0; border-radius: 999px; background: var(--cheese); color: var(--ink); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; transition: scale .12s; }
+#ways { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 2rem; }
+#go { padding: 1.05rem 2.2rem; border: 0; border-radius: 999px; background: var(--cheese); color: var(--ink); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; transition: scale .12s; }
 #go:hover { background: var(--light); }
+#go:disabled { opacity: .55; cursor: default; }
+#also { padding: .5rem 0; border: 0; background: none; color: inherit; font-size: 1.2rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .22em; }
+#claim { display: grid; gap: .8rem; max-width: 27rem; margin-top: 1.6rem; }
+#post { justify-self: start; padding: .85rem 1.7rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+#link { height: 3.4rem; padding: 0 1.3rem; border: 0; border-radius: 1.7rem; background: var(--paper); color: var(--ink); font-size: 1.1rem; }
+#link:focus-visible { outline: 4px solid var(--cheese); outline-offset: 0; }
+#wrong { font-weight: 700; }
+#wrong:empty { display: none; }
 #go:active { scale: .95; }
 
 #flash { position: fixed; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; }
@@ -154,12 +164,18 @@ svg[data-mood] { --x: 0px; --y: 0px; overflow: visible; }
   .talking #booth { grid-template-rows: minmax(5rem, 32%) minmax(0, 1fr); }
   #talk h1 { font-size: clamp(3rem, 15.5vw, 5.4rem); text-align: center; }
   #thread { padding-left: .2rem; }
-  #card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; justify-items: center; gap: 1.8rem; text-align: center; }
+  #card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: safe center; justify-items: center; gap: 1.6rem; text-align: center; }
   #photo { justify-self: center; width: min(78vw, 40vh); padding: .8rem .8rem 0; }
   #card:not([data-is=won]) #photo { width: min(88vw, 42vh); }
   #caption { min-height: 4rem; font-size: 1.05rem; }
   #card h2 { font-size: clamp(3.2rem, 17vw, 5.5rem); }
   #card[data-is=study] h2 { font-size: clamp(2.4rem, 11vw, 4rem); }
   #more { margin-inline: auto; font-size: 1.2rem; }
-  #go { margin-top: 1.5rem; }
+  #ways { justify-content: center; margin-top: 1.5rem; }
+  #card[data-is=claim] { gap: .9rem; }
+  #card[data-is=claim]:not([data-is=won]) #photo { width: min(44vw, 20vh); }
+  #card[data-is=claim] h2 { font-size: clamp(2.6rem, 13.5vw, 4.4rem); }
+  #claim { justify-items: center; margin: 1.1rem auto 0; }
+  #post { justify-self: center; }
+  #link { width: 100%; text-align: center; }
 }

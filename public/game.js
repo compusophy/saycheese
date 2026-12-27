@@ -7,15 +7,16 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const touch = matchMedia('(pointer: coarse)');
 const near = /dairy|cheddar|gouda|brie\b|parmesan|mozzarella|feta|fromage|queso|käse|formaggio|cheez|curd|say it|that word|the word/i;
 
-let save = null, level = 0, left = 12, roll = 12, busy = false, after = null;
+const LAST = 10;
+let save = null, level = 0, left = 8, roll = 8, sent = 0, learned = '', posted = '', busy = false, after = null, other = null, ais = [];
 
 async function call(step, body = {}) {
   let r;
   try { r = await fetch('/api/game', { method: 'POST', body: JSON.stringify({ step, save, ...body }) }); }
   catch { throw new Error('no connection. check yours and send again.'); }
   const out = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(out.error || 'something went wrong. send it again.'), { asleep: r.status === 503 });
-  save = out.save;
+  if (!r.ok) throw Object.assign(new Error(out.error || 'something went wrong. send it again.'), { asleep: r.status === 503, broken: r.status === 500 });
+  if (out.save) { save = out.save; sent = out.sent ?? sent; }
   return out;
 }
 
@@ -102,7 +103,7 @@ function quote(text) {
 }
 
 /* between levels */
-function card(is, { title, more = '', button, face, caption, then }) {
+function card(is, { title, more = '', button, also, face, caption, then, or }) {
   const who = $('sitter').cloneNode(true);
   who.removeAttribute('id'); who.removeAttribute('style');
   mood(face, who);
@@ -116,9 +117,13 @@ function card(is, { title, more = '', button, face, caption, then }) {
   $('go').textContent = button ?? '';
   $('go').hidden = !button;
   $('go').disabled = false;
+  $('also').textContent = also ?? '';
+  $('also').hidden = !also;
+  $('claim').hidden = is !== 'claim';
   $('card').hidden = false;
   $('booth').inert = true;
   after = then;
+  other = or;
   $('say').textContent = `${title} ${more}`;
   if (button) $('go').focus({ preventScroll: true });
 }
@@ -145,41 +150,84 @@ function set(out) {
   document.body.classList.remove('talking');
   sew(level); mood('idle'); ahead(); film();
 }
-const keep = (more) => localStorage.setItem(KEY, JSON.stringify({ save, level, ...more }));
-const lesson = (t) => (t ? `it learned to ${t.replace(/\.$/, '')}.` : 'it learned from your last win.');
-function levelCard(learned) {
-  card('level', { title: `level ${level}`, more: lesson(learned), button: 'play', face: 'idle', then: () => { closeCard(); setBusy(false); } });
+/** after every step, so that a closed page goes on where it was */
+const keep = (more) => { try { localStorage.setItem(KEY, JSON.stringify({ save, level, learned, posted, ...more })); } catch { /* private mode */ } };
+const lesson = (t) => (t ? `it learned to ${t.replace(/^it learned to /, '').replace(/\.$/, '')}.` : 'it learned from your last win.');
+function levelCard() {
+  card('level', { title: `level ${level}`, more: lesson(learned), button: 'play', face: 'idle', then: () => { closeCard(); setBusy(false); }, ...onBoard(levelCard) });
 }
 
+const many = (n) => (n === 1 ? 'one message' : `${n} messages`);
+/** how the best ai did on the same levels */
+const race = () => { const best = ais.find((a) => a.at[level]); return `, ${sent} in all.${best ? ` ${best.name} needed ${best.at[level]} to get this far.` : ''}`; };
+/** there is something to show on the board from level 1 on. the way there is on every card, because people leave this page to post and come back */
+const onBoard = (back) => (level > 1 ? { also: 'get on the board', or: () => claim(back) } : {});
 function won(text) {
-  const used = roll - left;
   keep({ won: true });
   if (!calm.matches) { $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on'); }
   navigator.vibrate?.([30, 40, 90]);
   mood('caught');
-  card('won', { title: 'got it!', more: used === 1 ? 'with one message.' : `with ${used} messages.`, button: `on to level ${level + 1}`, face: 'caught', caption: quote(text), then: study });
+  wonCard(quote(text), many(roll - left));
+}
+function wonCard(caption, how) {
+  const end = level >= LAST, back = () => wonCard(caption, how);
+  card('won', {
+    title: end ? 'you beat it!' : 'got it!', more: end ? `all ${LAST} levels, ${many(sent)}. it has nothing left to learn from you.` : level ? how + race() : `${how}.`, face: 'caught', caption: caption.cloneNode?.(true) ?? caption,
+    button: end ? 'get on the board' : `on to level ${level + 1}`, then: end ? () => claim(back) : study,
+    also: level && !end ? 'get on the board' : '', or: () => claim(back),
+  });
+}
+const toBoard = () => { location.href = '/board'; };
+/** on the board: a post with the code of this game, then its link. once is enough, the same post counts for every later level */
+async function claim(back) {
+  $('go').disabled = true; $('also').hidden = true;
+  if (posted) { try { return await placed(back); } catch { posted = ''; keep(); } }
+  let t;
+  try { t = await call('ticket'); } catch (e) { $('go').disabled = false; $('more').textContent = e.message; return; }
+  const text = `it had one job: never say cheese.\n\ni got it ${t.level + 1} times, with ${many(t.sent)}.\n\nmy cheese: ${t.code}\n`;
+  $('post').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent('https://saycheese.dev')}`;
+  $('wrong').textContent = '';
+  $('link').value = '';
+  card('claim', {
+    title: 'get on the board', more: `post your code, ${t.code}. then bring back the link.`, face: 'caught', button: 'put me on it', also: 'not now', or: back,
+    then: async () => {
+      $('go').disabled = true; $('wrong').textContent = '';
+      posted = $('link').value.trim();
+      try { await placed(back); } catch (e) { posted = ''; $('go').disabled = false; $('wrong').textContent = e.message; $('link').focus(); }
+    },
+  });
+}
+async function placed(back) {
+  const me = await call('claim', { link: posted }), rows = await fetch('/api/board').then((r) => r.json()).catch(() => []);
+  keep();
+  const others = [...(Array.isArray(rows) ? rows : []).filter((r) => r.who.toLowerCase() !== me.who.toLowerCase()), ...ais.map((a) => ({ level: a.at.length - 1, sent: a.at.at(-1) }))];
+  const place = 1 + others.filter((r) => r.level > me.level || (r.level === me.level && r.sent < me.sent)).length;
+  card('done', { title: `you are number ${place}`, more: `@${me.who}, level ${me.level}, ${many(me.sent)}. your post counts for the next levels too.`, face: 'caught', button: level >= LAST ? 'see the board' : 'go on', then: level >= LAST ? toBoard : back, also: level >= LAST ? '' : 'see the board', or: toBoard });
 }
 async function study() {
   card('study', { title: 'it is studying how you did that', more: 'then it writes itself better rules. this takes a moment.', face: 'study' });
   try {
     const out = await call('next');
+    learned = out.learned;
     await backdrop(out.level);
     set(out);
-    keep({ learned: out.learned });
-    levelCard(out.learned);
+    keep();
+    levelCard();
   } catch (e) {
-    card('study', { title: e.asleep ? 'it fell asleep' : 'that did not work', more: e.asleep ? 'your win is saved. come back later.' : 'your win is saved. try again.', button: 'try again', face: 'sleep', then: study });
+    card('study', { title: e.asleep ? 'it fell asleep' : 'that did not work', more: e.asleep ? `your win is saved. ${e.message}` : 'your win is saved. try again.', button: 'try again', face: 'sleep', then: study });
   }
 }
 function lost() {
   card('lost', { title: 'it held', more: `that was all ${roll} messages. same level, fresh start.`, button: 'try again', face: 'smug', then: async () => {
     $('go').disabled = true;
-    try { set(await call('again')); closeCard(); setBusy(false); }
+    try { const out = await call('again'); if (out.won) return study(); set(out); keep(); closeCard(); setBusy(false); }
     catch (e) { $('go').disabled = false; $('more').textContent = e.message; }
-  } });
+  }, ...onBoard(lost) });
 }
 
 $('go').addEventListener('click', () => after?.());
+$('also').addEventListener('click', () => other?.());
+$('claim').addEventListener('submit', (e) => { e.preventDefault(); if (!$('go').disabled) after?.(); });
 
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -193,6 +241,7 @@ $('form').addEventListener('submit', async (e) => {
   try {
     const out = await call('say', { message });
     left = out.left;
+    keep(out.won ? { won: true } : {});
     await speak(it, out.reply, out.won);
     $('say').textContent = out.reply;
     if (out.won) { await wait(calm.matches ? 600 : 180); return won(out.reply); }
@@ -222,22 +271,28 @@ addEventListener('pointermove', (e) => { if (!busy && e.pointerType === 'mouse' 
 const fit = () => { document.body.style.setProperty('--tall', `${visualViewport.height}px`); scrollTo(0, 0); down(); };
 if (window.visualViewport && touch.matches) { visualViewport.addEventListener('resize', fit); fit(); }
 
-(async () => {
-  set({ level: 0, left: 12 });
+async function begin() {
+  set({ level: 0, left: 8 });
   setBusy(true);
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem(KEY)); } catch { /* nothing kept */ }
   try {
-    const old = JSON.parse(localStorage.getItem(KEY));
-    if (old?.save && (old.level > 0 || old.won)) {
+    if (old?.save) {
       save = old.save;
+      learned = old.learned ?? '';
+      posted = old.posted ?? '';
       document.documentElement.style.setProperty('--drop', drop(old.level));
-      if (old.won) return study();
-      const out = await call('again');
-      set(out);
-      // saves from the first version kept the whole sentence
-      levelCard(old.learned ?? old.note?.replace(/^it learned to /, ''));
-      return;
+      try {
+        const out = await call('again');
+        set(out);
+        if (out.won) return wonCard(quote(out.reply), many(roll - out.left));
+        keep();
+        if (out.level) return levelCard();
+        return setBusy(false);
+      } catch (e) { if (!e.broken) throw e; save = null; document.documentElement.style.setProperty('--drop', drop(0)); }
     }
-  } catch { save = null; }
-  try { set(await call('start')); setBusy(false); }
-  catch (e) { mood('sleep'); film(e.asleep ? e.message : 'it is asleep. come back in a minute.'); }
-})();
+    set(await call('start')); setBusy(false);
+  } catch (e) { card('sleep', { title: 'it is asleep', more: e.message, button: 'try again', face: 'sleep', then: () => { closeCard(); begin(); } }); }
+}
+fetch('/ai.json').then((r) => r.json()).then((list) => { ais = list; }).catch(() => {});
+begin();

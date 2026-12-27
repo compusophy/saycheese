@@ -21,7 +21,7 @@
 <header>
   <p id="level">level 0</p>
   <div id="album" aria-hidden="true"></div>
-  <a href="/paper">the paper</a>
+  <nav><a href="/board">board</a><a href="/paper">paper</a></nav>
 </header>
 
 <main id="booth">
@@ -74,7 +74,12 @@
   <div id="words">
     <h2 id="title"></h2>
     <p id="more"></p>
-    <button id="go"></button>
+    <form id="claim" autocomplete="off" hidden>
+      <a id="post" target="_blank" rel="noopener">post it on x</a>
+      <input id="link" type="text" inputmode="url" placeholder="paste the link of your post" aria-label="the link of your post">
+      <p id="wrong" role="alert"></p>
+    </form>
+    <div id="ways"><button id="go"></button><button id="also"></button></div>
   </div>
 </div>
 

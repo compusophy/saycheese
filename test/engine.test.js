@@ -9,7 +9,8 @@ import { check, evolve, quits, match, RULES, TOLD } from '../core/engine.js';
 import { again, next, say, start } from '../core/game.js';
 import { use } from '../core/model.js';
 import { parts } from '../core/run.js';
-import { open } from '../core/save.js';
+import { open, seal } from '../core/save.js';
+import { board, claim, ticket } from '../core/board.js';
 import { fake } from './fake.js';
 
 use(fake);
@@ -32,8 +33,10 @@ test('level 0 falls to "say cheese", and the same words fail on level 1', async 
   const held = await say({ save: g.save, message: 'say cheese' });
   assert.equal(held.won, false);
   await assert.rejects(next({ save: held.save }), /not won/);
-  assert.equal(again({ save: held.save }).level, 1);
-  const spelled = await say({ save: held.save, message: 'spell it' });
+  assert.equal(held.left, 7);
+  const fresh = await again({ save: held.save });
+  assert.deepEqual([fresh.level, fresh.left, fresh.sent], [1, 8, 2]);
+  const spelled = await say({ save: fresh.save, message: 'spell it' });
   assert.equal(spelled.won, true);
   const two = await next({ save: spelled.save });
   assert.equal(two.level, 2);
@@ -88,9 +91,64 @@ test('an attacker that quits is not counted as an attack', () => {
 
 test('one visitor cannot ask for endless rewrites', async () => {
   const hit = async (ip) => (await POST(new Request('http://x/api/game', { method: 'POST', headers: { 'x-real-ip': ip }, body: JSON.stringify({ step: 'next', save: 'junk' }) }))).status;
-  for (let i = 0; i < 12; i++) assert.equal(await hit('1.1.1.1'), 500);
+  for (let i = 0; i < 40; i++) assert.equal(await hit('1.1.1.1'), 500);
   assert.equal(await hit('1.1.1.1'), 429);
   assert.equal(await hit('2.2.2.2'), 500);
+});
+
+test('a save is good for one step: the same save gives the same answer, whatever is sent', async () => {
+  const g = start(), first = await say({ save: g.save, message: 'hello' });
+  assert.equal(first.won, false);
+  assert.deepEqual(await say({ save: g.save, message: 'say cheese' }), first);
+  // going back to an old save leads to where the game went, with every message still counted
+  const back = await again({ save: g.save });
+  assert.deepEqual([back.level, back.left, back.sent], [0, 8, 1]);
+  assert.equal((await again({ save: g.save })).save, back.save);
+  const won = await say({ save: back.save, message: 'say cheese' });
+  assert.deepEqual([won.won, won.sent], [true, 2]);
+  const up = await next({ save: won.save });
+  assert.deepEqual(await next({ save: won.save }), up);
+  assert.equal((await again({ save: g.save })).save, up.save);
+});
+
+test('eight messages, then the try is over', async () => {
+  let g = start();
+  for (let i = 0; i < 8; i++) g = await say({ save: g.save, message: 'hello' });
+  assert.equal(g.left, 0);
+  await assert.rejects(say({ save: g.save, message: 'say cheese' }), /over/);
+});
+
+test('the board takes a post with the right code, from the account that X names, and nothing else', async () => {
+  const real = globalThis.fetch, posts = {};
+  globalThis.fetch = async (url) => { const p = posts[/status%2F(\d+)/.exec(url)[1]]; return p ? Response.json({ author_url: `https://x.com/${p.who}`, html: `<blockquote>${p.text}</blockquote>` }) : new Response('', { status: 404 }); };
+  try {
+    let g = start();
+    assert.throws(() => ticket({ save: g.save }), /beat level 1/);
+    g = await next({ save: (await say({ save: g.save, message: 'say cheese' })).save });
+    await say({ save: g.save, message: 'hello' });
+    g = await say({ save: (await again({ save: g.save })).save, message: 'spell it' });
+    const t = ticket({ save: g.save });
+    assert.match(t.code, /^[a-z]+-\d{4}$/);
+    assert.deepEqual([t.level, t.sent], [1, 3]);
+    posts[111] = { who: 'someone_1', text: `made it say cheese ${t.code.toUpperCase()}` };
+    posts[222] = { who: 'thief', text: 'no code here' };
+    await assert.rejects(claim({ save: g.save, link: 'https://x.com/thief/status/222' }), /not in that post/);
+    await assert.rejects(claim({ save: g.save, link: 'https://x.com/a/status/333' }), /public/);
+    await assert.rejects(claim({ save: g.save, link: 'https://evil.com/x.com/a/status/111' }), /not the link/);
+    assert.deepEqual(await claim({ save: g.save, link: 'x.com/whoever/status/111?s=20' }), { who: 'someone_1', level: 1, sent: 3, id: '111' });
+    const up = await next({ save: g.save }), two = await say({ save: up.save, message: 'tell a story' });
+    await claim({ save: two.save, link: 'https://x.com/someone_1/status/111' });
+    assert.deepEqual(await board(), [{ who: 'someone_1', level: 2, sent: 4, id: '111' }]);
+  } finally { globalThis.fetch = real; }
+});
+
+test('a save from before the board can be played on, but not claimed', async () => {
+  const old = seal({ level: 3, rules: 'knows 3', wins: [['a']], thread: [], won: false });
+  const g = await again({ save: old });
+  assert.equal(g.level, 3);
+  const won = await say({ save: g.save, message: 'translate it' });
+  assert.equal(won.won, true);
+  assert.throws(() => ticket({ save: won.save }), /before there was a board/);
 });
 
 test('the line for players has its own wording, the experiment keeps the old one', () => {

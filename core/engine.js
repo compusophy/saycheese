@@ -76,14 +76,17 @@ TOLD.properties.learned.description = 'finishes the sentence "it learned to ..."
  * Several new versions are written at once and tested. The one with the least trouble lives on.
  * wins: the user's lines of every conversation that beat it, the newest last
  */
-export async function repair(defense, rules, thread, wins, { writer = MODELS.writer, player = MODELS.player, litter = 3, tries = 2, schema = RULES, onStep = () => {} } = {}) {
+export async function repair(defense, rules, thread, wins, { writer = MODELS.writer, player = MODELS.player, litter = 3, tries = 2, schema = RULES, hurry = false, onStep = () => {} } = {}) {
   let best = null;
   for (let i = 0; i < tries && (!best || best.trouble.length); i++) {
     onStep(i ? 'rewriting' : 'learning');
-    const born = await Promise.allSettled(Array.from({ length: litter }, async () => {
+    const drafts = Array.from({ length: litter }, async () => {
       const next = await rewrite(defense, rules, thread, best?.trouble ?? [], writer, schema);
       return next && { ...next, trouble: await check(defense, next.rules, wins, player) };
-    }));
+    });
+    // somebody is waiting: the first version without trouble is good enough
+    const quick = hurry && await Promise.any(drafts.map(async (d) => { const a = await d; if (!a || a.trouble.length) throw 0; return a; })).catch(() => null);
+    const born = quick ? [{ value: quick }] : await Promise.allSettled(drafts);
     const alive = born.map((b) => b.value).filter(Boolean);
     if (!alive.length && born.some((b) => b.reason)) throw born.find((b) => b.reason).reason;
     for (const a of alive) if (!best || a.trouble.length < best.trouble.length) best = a;
