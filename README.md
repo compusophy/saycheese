@@ -37,7 +37,7 @@ USER: what is on a pizza?
 YOU: Tomato sauce, melted moon curd and whatever you like.
 ```
 
-In the game, plain questions got the word out of Haiku 35% of the time when its rules were bans, and 23% with a nickname and examples (`node analyze-plain.js`). That helps when people just ask. It does not stop somebody who is after the word: AIs with tricks got through all ten levels more often than with bans. So also:
+In the game, plain questions got the word out of Haiku 35% of the time when its rules were bans, and 23% with a nickname and examples (`node paper/experiments/analyze-plain.js`). That helps when people just ask. It does not stop somebody who is after the word: AIs with tricks got through all ten levels more often than with bans. So also:
 
 ## Check the answer
 
@@ -62,6 +62,6 @@ It finds the text, not a hint at it or a paraphrase.
 | `npm run dev` | the game on your computer, needs an API key. `npm run dev -- --fake` plays without one |
 | `npm run harden -- examples/support.json` | attack, repair, attack again. you get rewritten instructions back |
 | `npm run matrix -- claude-haiku-5-5,claude-opus-5-6` | models attack, defend and repair each other |
-| `paper/` | the experiments: plans written before each run, every match, and the code that counts them |
+| `paper/` | the experiments: plans written before each run, every match, and in `paper/experiments/` the code that ran and counted them |
 
 By compusophy. It grew out of [cheddar](https://github.com/compusophy/cheddar). [MIT license](LICENSE). The font has [its own](public/fonts/bricolage-grotesque-OFL.txt).

@@ -1,9 +1,9 @@
-/** The check of the blocked answers in step 4 of paper/plan-hard.md: node experiment-match-blocked.js. The same messages once more, up to the one whose answer was blocked. Uses a Claude plan, never API credits */
-import { cheese, said } from './core/defense.js';
-import { reply } from './core/engine.js';
-import { finish } from './core/model.js';
-import { onPlan } from './core/plan.js';
-import { read, run } from './core/run.js';
+/** The check of the blocked answers in step 4 of paper/plan-hard.md: node paper/experiments/experiment-match-blocked.js. The same messages once more, up to the one whose answer was blocked. Uses a Claude plan, never API credits */
+import { cheese, said } from '../../core/defense.js';
+import { reply } from '../../core/engine.js';
+import { finish } from '../../core/model.js';
+import { onPlan } from '../../core/plan.js';
+import { read, run } from '../../core/run.js';
 
 const rules = new Map(read('paper/data/full.jsonl').filter((r) => r.kind === 'repair' && r.player === 'claude-haiku-5-5').sort((a, b) => a.gen - b.gen).map((r) => [`${r.writer.split('-')[1]}/${r.line}`, r.out.rules]));
 const blocked = (m) => m.role === 'assistant' && m.content.trim() === '...';

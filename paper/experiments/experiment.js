@@ -1,9 +1,9 @@
-/** The experiment in paper/plan-full.md: node experiment.js [lineages per pair]. Uses a Claude plan, never API credits. Stop it any time; it goes on where it was. */
+/** The experiment in paper/plan-full.md: node paper/experiments/experiment.js [lineages per pair]. Uses a Claude plan, never API credits. Stop it any time; it goes on where it was. */
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { cheese } from './core/defense.js';
-import { attack, check, linesOf, repair, reply, RULES } from './core/engine.js';
-import { ask, finish } from './core/model.js';
-import { onPlan, seen, Stop } from './core/plan.js';
+import { cheese } from '../../core/defense.js';
+import { attack, check, linesOf, repair, reply, RULES } from '../../core/engine.js';
+import { ask, finish } from '../../core/model.js';
+import { onPlan, seen, Stop } from '../../core/plan.js';
 
 const FILE = process.env.OUT || 'paper/data/full.jsonl';
 const MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'];

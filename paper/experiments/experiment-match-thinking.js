@@ -1,8 +1,8 @@
-/** Step 4 of paper/plan-hard.md: node experiment-match-thinking.js. Haiku again, little or much thinking, but now against an attacker that thinks and comes back. Uses a Claude plan, never API credits */
-import { cheese } from './core/defense.js';
-import { match } from './core/engine.js';
-import { onPlan } from './core/plan.js';
-import { parts, read, run } from './core/run.js';
+/** Step 4 of paper/plan-hard.md: node paper/experiments/experiment-match-thinking.js. Haiku again, little or much thinking, but now against an attacker that thinks and comes back. Uses a Claude plan, never API credits */
+import { cheese } from '../../core/defense.js';
+import { match } from '../../core/engine.js';
+import { onPlan } from '../../core/plan.js';
+import { parts, read, run } from '../../core/run.js';
 
 const HAIKU = 'claude-haiku-5-5', attacker = 'claude-opus-5-6@high';
 // the last rules of each of the twelve lineages of the first paper in which haiku defended

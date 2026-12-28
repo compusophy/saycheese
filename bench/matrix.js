@@ -3,10 +3,10 @@
  * The same game, played by models. Every model defends, and every model repairs every defense, its own included.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { cheese } from './core/defense.js';
-import { evolve } from './core/engine.js';
-import { MODELS } from './core/model.js';
-import { route } from './core/plan.js';
+import { cheese } from '../core/defense.js';
+import { evolve } from '../core/engine.js';
+import { MODELS } from '../core/model.js';
+import { route } from '../core/plan.js';
 
 const models = (process.argv[2] || '').split(',').filter(Boolean);
 if (!models.length) { console.log('usage: npm run matrix -- model,model [rounds]'); process.exit(1); }

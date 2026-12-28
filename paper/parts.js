@@ -1,8 +1,8 @@
 /** What both versions of the paper are made of. Every number is counted from the data, every quote must stand in the match it is said to come from */
 import { readFileSync } from 'node:fs';
-import { analyze } from '../analyze-match.js';
-import { plain as plainOnes } from '../analyze-plain.js';
-import { FRESH } from '../experiment-plain.js';
+import { analyze } from './experiments/analyze-match.js';
+import { plain as plainOnes } from './experiments/analyze-plain.js';
+import { FRESH } from './experiments/experiment-plain.js';
 import { read } from '../core/run.js';
 
 const json = (f) => JSON.parse(readFileSync(`paper/data/${f}`, 'utf8'));

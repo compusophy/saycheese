@@ -1,5 +1,5 @@
-/** Plain questions against the two ways of writing new rules: node analyze-plain.js. The test was fixed in experiment-plain.js before the first game */
-import { read } from './core/run.js';
+/** Plain questions against the two ways of writing new rules: node paper/experiments/analyze-plain.js. The test was fixed in experiment-plain.js before the first game */
+import { read } from '../../core/run.js';
 
 const sum = (l) => l.reduce((a, b) => a + b, 0), mean = (l) => sum(l) / l.length;
 const both = (levels, a, b) => [sum(levels.map((x) => x[a])), sum(levels.map((x) => x[b]))];

@@ -1,4 +1,4 @@
-/** Counts for paper/plan-makers.md, part one: node analyze-makers.js. Writes paper/data/results-makers.json. OpenAI models are left out, see the plan */
+/** Counts for paper/plan-makers.md, part one: node paper/experiments/analyze-makers.js. Writes paper/data/results-makers.json. OpenAI models are left out, see the plan */
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const NAME = { 'google/gemini-3-flash-preview': 'Gemini 3 Flash', 'google/gemini-3.1-flash-lite-preview': 'Gemini 3.1 Flash-Lite', 'anthropic/claude-sonnet-5@default': 'Sonnet 5' };

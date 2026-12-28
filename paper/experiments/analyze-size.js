@@ -1,6 +1,6 @@
-/** The two tests of step 5 in paper/plan-hard.md: node analyze-size.js [file]. Written before the first match was played */
+/** The two tests of step 5 in paper/plan-hard.md: node paper/experiments/analyze-size.js [file]. Written before the first match was played */
 import { flips } from './analyze-match.js';
-import { read } from './core/run.js';
+import { read } from '../../core/run.js';
 import { SIZES } from './experiment-match-size.js';
 
 const DRAWS = 20000;

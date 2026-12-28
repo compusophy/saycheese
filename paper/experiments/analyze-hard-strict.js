@@ -1,6 +1,6 @@
 /** A stricter look, added after the results were read. Games on the same text are not independent, so whole texts are shuffled and not single games */
-import { read } from './core/run.js';
-import { dice } from './core/tasks.js';
+import { read } from '../../core/run.js';
+import { dice } from '../../core/tasks.js';
 const s = (m) => m.split('-')[1] ?? m, W = ['haiku', 'sonnet', 'opus'];
 const g = read('paper/data/hard.jsonl').filter((x) => x.kind === 'game' && !x.out.gaveUp);
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;

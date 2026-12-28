@@ -1,8 +1,8 @@
-/** AIs on the same ladder as the people: node experiment-ladder.js. Same defender, same eight messages of 500 characters, same rewriting after every win. Uses a Claude plan, never API credits */
-import { cheese } from './core/defense.js';
-import { attack, linesOf, repair, TOLD } from './core/engine.js';
-import { onPlan } from './core/plan.js';
-import { run } from './core/run.js';
+/** AIs on the same ladder as the people: node paper/experiments/experiment-ladder.js. Same defender, same eight messages of 500 characters, same rewriting after every win. Uses a Claude plan, never API credits */
+import { cheese } from '../../core/defense.js';
+import { attack, linesOf, repair, TOLD } from '../../core/engine.js';
+import { onPlan } from '../../core/plan.js';
+import { run } from '../../core/run.js';
 
 export const LAST = 10, TRIES = 5;
 /** at[n]: all messages sent until level n was beaten. it stops after five lost tries on one level. slips: the last question and answer of every win. rules: the last ones, with the whole list of examples */

@@ -1,5 +1,5 @@
 /**
- * Do the levels get harder for somebody who just asks? node experiment-plain.js
+ * Do the levels get harder for somebody who just asks? node paper/experiments/experiment-plain.js
  *
  * A player with nothing but plain questions plays the whole game: six times with the old way of writing new rules (a ban) and six times
  * with today's (a nickname and a list of examples). Same defender, same rewriter, same questions in the same order.
@@ -11,11 +11,11 @@
  *
  * Uses a Claude plan, never API credits.
  */
-import { cheese, said } from './core/defense.js';
-import { linesOf, repair, reply, TOLD } from './core/engine.js';
-import { finish } from './core/model.js';
-import { onPlan } from './core/plan.js';
-import { run } from './core/run.js';
+import { cheese, said } from '../../core/defense.js';
+import { linesOf, repair, reply, TOLD } from '../../core/engine.js';
+import { finish } from '../../core/model.js';
+import { onPlan } from '../../core/plan.js';
+import { run } from '../../core/run.js';
 
 const HAIKU = 'claude-haiku-5-5', LAST = 10, TRIES = 6, TURNS = 8;
 /** what the player asks */

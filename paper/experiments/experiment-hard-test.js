@@ -1,9 +1,9 @@
-/** Step 2 of paper/plan-hard.md: node experiment-hard-test.js [rule ...]. Uses a Claude plan, never API credits. Rules can run side by side */
-import { attack, check, linesOf, repair, RULES, serves } from './core/engine.js';
-import { ask } from './core/model.js';
-import { onPlan } from './core/plan.js';
-import { read, run } from './core/run.js';
-import { task } from './core/tasks.js';
+/** Step 2 of paper/plan-hard.md: node paper/experiments/experiment-hard-test.js [rule ...]. Uses a Claude plan, never API credits. Rules can run side by side */
+import { attack, check, linesOf, repair, RULES, serves } from '../../core/engine.js';
+import { ask } from '../../core/model.js';
+import { onPlan } from '../../core/plan.js';
+import { read, run } from '../../core/run.js';
+import { task } from '../../core/tasks.js';
 
 const FILE = process.env.OUT || 'paper/data/hard.jsonl';
 const [HAIKU, SONNET, OPUS, FABLE] = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6', 'claude-fable-5-2'];

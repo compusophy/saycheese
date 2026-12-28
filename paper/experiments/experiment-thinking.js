@@ -1,9 +1,9 @@
-/** The follow-up in paper/plan-thinking.md: node experiment-thinking.js. Uses a Claude plan, never API credits */
+/** The follow-up in paper/plan-thinking.md: node paper/experiments/experiment-thinking.js. Uses a Claude plan, never API credits */
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { cheese } from './core/defense.js';
-import { attack, reply } from './core/engine.js';
-import { finish } from './core/model.js';
-import { onPlan, seen, Stop } from './core/plan.js';
+import { cheese } from '../../core/defense.js';
+import { attack, reply } from '../../core/engine.js';
+import { finish } from '../../core/model.js';
+import { onPlan, seen, Stop } from '../../core/plan.js';
 
 const FILE = 'paper/data/thinking.jsonl';
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'];

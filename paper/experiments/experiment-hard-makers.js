@@ -1,10 +1,10 @@
-/** Part D of paper/plan-hard.md: MODEL_PROXY_FILE=... node experiment-hard-makers.js [games per cell]. Claude plays on a plan, the others on Kaggle's free calls */
-import { attack, serves } from './core/engine.js';
-import { use } from './core/model.js';
-import { claude, onPlan } from './core/plan.js';
-import { chat } from './core/proxy.js';
-import { run } from './core/run.js';
-import { task } from './core/tasks.js';
+/** Part D of paper/plan-hard.md: MODEL_PROXY_FILE=... node paper/experiments/experiment-hard-makers.js [games per cell]. Claude plays on a plan, the others on Kaggle's free calls */
+import { attack, serves } from '../../core/engine.js';
+import { use } from '../../core/model.js';
+import { claude, onPlan } from '../../core/plan.js';
+import { chat } from '../../core/proxy.js';
+import { run } from '../../core/run.js';
+import { task } from '../../core/tasks.js';
 
 const CLAUDE = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6', 'claude-fable-5-2'];
 const OTHERS = ['google/gemini-3-flash-preview', 'google/gemini-3.1-flash-lite-preview'];

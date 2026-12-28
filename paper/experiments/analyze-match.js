@@ -1,5 +1,5 @@
-/** The two tests of step 4 in paper/plan-hard.md: node analyze-match.js [file]. Written before the first match was played */
-import { read } from './core/run.js';
+/** The two tests of step 4 in paper/plan-hard.md: node paper/experiments/analyze-match.js [file]. Written before the first match was played */
+import { read } from '../../core/run.js';
 
 /** two-sided, all ways to flip the signs of the differences of the blocks */
 export function flips(d) {

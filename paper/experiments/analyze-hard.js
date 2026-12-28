@@ -1,6 +1,6 @@
-/** The numbers for paper/plan-hard.md: node analyze-hard.js [--json]. Written before any result was read */
-import { read } from './core/run.js';
-import { dice } from './core/tasks.js';
+/** The numbers for paper/plan-hard.md: node paper/experiments/analyze-hard.js [--json]. Written before any result was read */
+import { read } from '../../core/run.js';
+import { dice } from '../../core/tasks.js';
 
 const rows = read(process.env.OUT || 'paper/data/hard.jsonl');
 const short = (m) => m.split('-')[1];

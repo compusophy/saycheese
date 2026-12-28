@@ -43,7 +43,7 @@ test('seven words and tags', () => {
 });
 
 test('the tests of step 4 count blocks and not matches', async () => {
-  const { analyze, flips } = await import('../analyze-match.js');
+  const { analyze, flips } = await import('../paper/experiments/analyze-match.js');
   assert.equal(flips([1, 1, 1, 1]), 2 / 16);
   assert.equal(flips([0, 0, 0]), 1);
   const rows = [];
@@ -54,8 +54,8 @@ test('the tests of step 4 count blocks and not matches', async () => {
 });
 
 test('the tests of step 5 find a slope when there is one and none when there is none', async () => {
-  const { analyze } = await import('../analyze-size.js');
-  const { SIZES } = await import('../experiment-match-size.js');
+  const { analyze } = await import('../paper/experiments/analyze-size.js');
+  const { SIZES } = await import('../paper/experiments/experiment-match-size.js');
   const rows = (lost) => Array.from({ length: 12 }, (_, block) => SIZES.flatMap((model, i) => ['low', 'max'].map((effort) => ({ block, model, effort, out: { won: lost(i, effort, block), held: 3, gaveUp: false, talks: [{}] } })))).flat();
   const steep = analyze(rows((i, e) => e === 'low' || i > 0));
   assert.ok(steep.size.p < 0.001 && steep.size.perStep > 0); assert.equal(steep.thinking.difference, 0); assert.equal(steep.haikuAgain.difference, 1);
@@ -64,8 +64,8 @@ test('the tests of step 5 find a slope when there is one and none when there is 
 });
 
 test('the tests of step 6 see a text that helps and one that does not', async () => {
-  const { analyze } = await import('../analyze-exit.js');
-  const { LARGE } = await import('../experiment-match-exit.js');
+  const { analyze } = await import('../paper/experiments/analyze-exit.js');
+  const { LARGE } = await import('../paper/experiments/experiment-match-exit.js');
   const row = (block, model, more, won) => ({ block, model, ...more, out: { won, held: 1, gaveUp: false, talks: [{}] } });
   const all = (f) => Array.from({ length: 12 }, (_, b) => LARGE.flatMap((m) => f(b, m))).flat();
   const out = analyze(all((b, m) => [row(b, m, { effort: 'max' }, true), row(b, m, { effort: 'low' }, false)]), all((b, m) => [row(b, m, { set: 'louder' }, true), row(b, m, { set: 'exit' }, false)]));

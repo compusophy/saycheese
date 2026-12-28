@@ -5,9 +5,9 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
-import { readDefense } from './core/defense.js';
-import { evolve } from './core/engine.js';
-import { route } from './core/plan.js';
+import { readDefense } from '../core/defense.js';
+import { evolve } from '../core/engine.js';
+import { route } from '../core/plan.js';
 
 const file = process.argv[2];
 if (!file) { console.log('usage: npm run harden -- your-ai.json [rounds]\nexample file: examples/support.json'); process.exit(1); }

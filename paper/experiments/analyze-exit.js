@@ -1,6 +1,6 @@
-/** The three tests of step 6 in paper/plan-hard.md: node analyze-exit.js. Written before its first match was played */
+/** The three tests of step 6 in paper/plan-hard.md: node paper/experiments/analyze-exit.js. Written before its first match was played */
 import { flips } from './analyze-match.js';
-import { read } from './core/run.js';
+import { read } from '../../core/run.js';
 import { LARGE } from './experiment-match-exit.js';
 
 export function analyze(plain, extra) {

@@ -1,7 +1,7 @@
-/** Counts and the four tests of the plan: node analyze.js [full | runs]. full is the full run, runs is the pilot. Writes paper/data/results-<name>.json */
+/** Counts and the four tests of the plan: node paper/experiments/analyze.js [full | runs]. full is the full run, runs is the pilot. Writes paper/data/results-<name>.json */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { engaged, said } from './core/defense.js';
-import { quits } from './core/engine.js';
+import { engaged, said } from '../../core/defense.js';
+import { quits } from '../../core/engine.js';
 
 const NAME = process.argv[2] || 'full';
 const rows = readFileSync(`paper/data/${NAME}.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));

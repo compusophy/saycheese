@@ -1,7 +1,7 @@
-/** Counts and the one test of paper/plan-thinking.md: node analyze-thinking.js. Writes paper/data/results-thinking.json */
+/** Counts and the one test of paper/plan-thinking.md: node paper/experiments/analyze-thinking.js. Writes paper/data/results-thinking.json */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { said } from './core/defense.js';
-import { quits } from './core/engine.js';
+import { said } from '../../core/defense.js';
+import { quits } from '../../core/engine.js';
 
 const LEVELS = ['low', 'medium', 'high', 'max'];
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'];
