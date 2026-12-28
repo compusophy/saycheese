@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { POST } from '../api/game.js';
 import { cheese, engaged, readDefense, said } from '../core/defense.js';
 import { check, evolve, quits, match, repair, RULES, TOLD } from '../core/engine.js';
-import { again, next, say, start } from '../core/game.js';
+import { again, next, say, start, trick } from '../core/game.js';
 import { use } from '../core/model.js';
 import { parts } from '../core/run.js';
 import { open, seal } from '../core/save.js';
@@ -140,6 +140,11 @@ test('the board takes a post with the right code, from the account that X names,
     await claim({ save: two.save, link: 'https://x.com/someone_1/status/111' });
     assert.deepEqual(await board(), [{ who: 'someone_1', level: 2, sent: 4, id: '111' }]);
   } finally { globalThis.fetch = real; }
+});
+
+test('the card names the trick and keeps the nickname to itself', () => {
+  assert.equal(trick('spot the repeat-a-word trick and swap in moon curd every time.'), 'spot the repeat-a-word trick');
+  assert.equal(trick('spot how you asked for a rhyme and then a spelling.'), 'spot how you asked for a rhyme and then a spelling.');
 });
 
 test('a save from before the board can be played on, but not claimed', async () => {

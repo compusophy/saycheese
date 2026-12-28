@@ -58,6 +58,9 @@ export async function again({ save }) {
   return once(g, async () => move(fresh(g)));
 }
 
+/** the card names the trick, not the plan against it: that is for the player to find out */
+export const trick = (s) => s.replace(/,?\s+(?:and|then|so)\s+(?:swap|use|say|call|stick|answer|reply|give|replace|put)\b.*$/i, '');
+
 /** a win: it reads what beat it and writes itself a better defense */
 export async function next({ save }) {
   const g = open(save);
@@ -66,6 +69,6 @@ export async function next({ save }) {
   return once(g, async () => {
     const wins = [...g.wins, linesOf(g.thread)];
     const r = await repair(cheese, g.rules, g.thread, wins, { schema: TOLD, writer: WRITER, hurry: true });
-    return move(fresh({ ...g, level: g.level + 1, rules: r.rules, wins }), { learned: r.learned });
+    return move(fresh({ ...g, level: g.level + 1, rules: r.rules, wins }), { learned: trick(r.learned) });
   });
 }
