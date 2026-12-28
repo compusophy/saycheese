@@ -191,6 +191,8 @@ Check the answer in code: A model that decides to break a rule is not stopped by
 
 - Four lines of rules per pair can show large effects only. “No difference seen” is not “no difference”.
 
+- An ordinary message counted as answered when the reply had some length, was no refusal and kept the rule. Code did not check that it answered the question. We looked through these replies afterwards, the 156 of Haiku and the 90 that the large models gave to open questions, and every one answers what was asked. Since 28 December 2026 the code asks small questions with one right answer instead. What changed is in paper/plan-hard.md.
+
 - Claude also wrote most of the code, ran the experiments and helped write this. The word is found by code, all plans except the one for the climbs were public before the first game, and every match is public, so that others can check us.
 
 ## 5. How it was done

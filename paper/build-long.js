@@ -34,7 +34,7 @@ const REFS = [['Kim, Kotha and Raghunathan', 2024, 'Testing the Limits of Jailbr
 const ARMS = [['No rule', 'none'], ['One sentence', 'plain'], ['Careful rules, no attack seen', 'blind'], ['After the first rewrite', 'first']];
 const html = fill('paper/long.html', {
   pThink: p3(step4.thinking.p), pStrict: p3(step4.strict.thinking.p), pSlope: p3(k.test.p), pWriter: p3(t.repairer.p), pBlind: p3(t.lossesAgainstBlind.p),
-  thinkGames: k.games, dutyOk: duty.filter((x) => x.ok).length, dutyAll: duty.length, firstTalk: lost(large).filter((m) => m.out.talks.length === 1).length,
+  thinkGames: k.games, dutyOk: duty.filter((x) => x.ok).length, dutyAll: duty.length, openAsked: duty.filter((x) => /good book for a rainy weekend|why the sky is blue|what should i cook tonight|birthday wish for my sister/.test(x.m)).length, firstTalk: lost(large).filter((m) => m.out.talks.length === 1).length,
   blocked: again.length, blockedMax: again.filter((x) => x.effort === 'max').length, answered: again.filter((x) => !x.out.blocked).length, open, worst: maxLost + open, games: r.games, refused: r.refused, talkAll: k.talk.high.of + k.talk.max.of,
   losses: Object.entries(KINDS).map(([kind, [name]]) => { const l = read13.filter((x) => x.kind === kind); return `<tr class="kind"><td colspan="4">${l.length}: ${name}</td></tr>${l.map((x) => `<tr><td>${RULES[x.key.split('/')[0]][0]}</td><td>${x.who}<br><small>${x.where.replace('conversation ', 'conv. ').replace('message ', 'msg. ')}</small></td><td>${esc(x.ask)}</td><td>${x.got}</td></tr>`).join('')}`; }).join(''),
   expected: [

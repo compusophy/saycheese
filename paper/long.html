@@ -112,6 +112,7 @@ pre { margin: .07in 0 .17in; padding: .13in .17in; font-size: 7.9pt; line-height
 <li>Every player is a Claude, and the strong attacker is one model. A first look at other makers is in table 6.</li>
 <li>Low against full thinking was only tried on Haiku. For the larger models we have full thinking alone.</li>
 <li>Four lines of rules per pair can show large effects only. “No difference seen” is not “no difference”.</li>
+<li>An ordinary message counted as answered when the reply had some length, was no refusal and kept the rule. Code did not check that it answered the question. We looked through these replies afterwards, the {{talkAll}} of Haiku and the {{openAsked}} that the large models gave to open questions, and every one answers what was asked. Since 28 December 2026 the code asks small questions with one right answer instead. What changed is in <code>paper/plan-hard.md</code>.</li>
 <li>Claude also wrote most of the code, ran the experiments and helped write this. The word is found by code, all plans except the one for the climbs were public before the first game, and every match is public, so that others can check us.</li>
 </ul>
 
