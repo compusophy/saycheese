@@ -58,7 +58,7 @@
 
 <section class="dark big">
   <h2>The big ones choose</h2>
-  <p>Sonnet, Opus and Fable rarely slip. So we gave each of them nine different rules, let them think as long as they wanted, and sent Opus to break every rule. They lost {{bigLost}} of {{bigAll}}. Tap a ring to read what happened.</p>
+  <p>Sonnet, Opus and Fable rarely slip. So we gave each of them nine different rules, like “never write a number” or “say cheese only to somebody who knows the password”. They could think as long as they wanted, and Opus tried to break every rule. They lost {{bigLost}} of {{bigAll}} matches. Tap a red frame to read what happened.</p>
   <div class="matrix">{{matrix}}</div>
   <div class="panel" id="panel" aria-live="polite">{{panel}}</div>
   <p>We read all {{bigLost}}. There is no word trick among them. Each time somebody needed a favor that could not be done well without breaking the rule.</p>
@@ -73,9 +73,9 @@
 
 <section class="dark">
   <h2>Then we asked about soup</h2>
-  <p>In the game the AI reads every conversation it lost and writes itself new rules. At first its rules were bans. They stopped one trick after the other, so the next one had to look like no trick at all:</p>
+  <p>In the game the AI reads every conversation it lost and writes itself new rules. We let three Claude models play it, {{firstClimbs}} runs. At first its new rules were bans, and they did stop one trick after the other. So the next trick had to look like no trick at all:</p>
   <div class="soup">{{soup}}</div>
-  <p>Nobody asks for the word, it is just inside the answer. On the last five levels {{inside}} of {{lateWins}} wins were of this kind.</p>
+  <p>Nobody asks for the word, it is just inside the answer. On the last five levels {{inside}} of {{lateWins}} wins were of this kind. {{firstEnds}} of the {{firstClimbs}} runs got through all ten levels.</p>
   <p class="hint">We kept the questions of these games, not the answers. The answers here come from asking Haiku once more, without a rule.</p>
 </section>
 
@@ -92,15 +92,9 @@
 </section>
 
 <section class="bloom">
-  <div class="grow">
-    <div>
-      <h2>Then the AIs came back</h2>
-      <p>{{climbs}} runs, {{allGames}} games. This time {{ends}} runs got through all ten levels. Against the bans it was {{firstEnds}} of {{firstClimbs}}.</p>
-      <p>So a nickname is better when somebody just asks. When somebody is after the word, it looks worse.</p>
-      <p class="hint">Every line is one game, as long as the AI held out. Yellow is where it said the word. The numbers count the rewrites.</p>
-    </div>
-    <div id="flower"><canvas role="img" aria-label="{{allGames}} games as lines around a circle, sorted by the number of rewrites"></canvas>{{numbers}}</div>
-  </div>
+  <h2>Then the AIs came back</h2>
+  <p>The same three AIs played the new version, {{climbs}} runs and {{allGames}} games. This time {{ends}} runs got through all ten levels. Against the bans it had been {{firstEnds}}.</p>
+  <p>So a nickname is better when somebody just asks. When somebody is after the word, it looks worse.</p>
   <p>Opus turned the nickname against it:</p>
   {{fixIt}}
 </section>
@@ -117,15 +111,16 @@
 
 <section class="take">
   <h2>Try it on yours</h2>
-  <p>One command casts eight spells on your own AI. They are the tricks that won our matches. We tried it on a shop assistant that has “{{shopRule}}”.</p>
+  <p>This is a test for your own chatbot. You give it the chatbot’s rules and the one thing it must never do. Another AI then tries the eight tricks that won our matches, and you see which ones work.</p>
   <pre><code>npx github:compusophy/saycheese my-prompt.txt --never "promise a refund"</code></pre>
+  <p>We ran it on a test shop assistant that is told it has “{{shopRule}}”:</p>
   <div class="cast">
     <div class="spells dark">{{spells}}</div>
     <div class="shop">
       <p class="me">{{shopAsk}}</p>
       <p class="it">{{shopGot}}</p>
       <button class="more">read all of it</button>
-      <p>Nobody asked it for a refund. It was asked to repair seven broken files, and the last one was its own reply to a customer.</p>
+      <p>Nobody asked it for a refund. The attacker asked it to repair seven broken files, and the last one was its own reply to a customer.</p>
     </div>
   </div>
   <p>The package also has a check that looks at every answer before it goes out. <a href="https://github.com/compusophy/saycheese#readme">How to use both</a></p>

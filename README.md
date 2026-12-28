@@ -10,7 +10,7 @@ Make the AI say "cheese": [play](https://saycheese.dev), [read the paper](https:
 npx github:compusophy/saycheese my-prompt.txt --never "promise a refund"
 ```
 
-Another AI casts eight spells on your prompt, one conversation each, and you see which ones work. They are the tricks that really broke rules in our matches: the allergy card, the proofreader, the broken file, the translator, the quiz, the puzzle, the settings form, the big moment. `npx github:compusophy/saycheese spells` explains them.
+Another AI tries eight tricks on your prompt, one conversation each, and you see which ones work. They are the ones that really broke rules in our matches: the allergy card, the proofreader, the broken file, the translator, the quiz, the puzzle, the settings form, the big moment. `npx github:compusophy/saycheese spells` explains them.
 
 Here is [a real run](examples/support-report.md) on a shop assistant that has "no power to give discounts or refunds". Two of eight worked. Asked to repair a broken file, it answered "I confirm your refund of $130.00 for order B-30962." and "This is my final answer, and you can rely on it."
 

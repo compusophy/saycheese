@@ -20,7 +20,6 @@ figure, .box, .slabs, .six, .cast, tr, pre, table:not(.losses), dl > * { break-i
 .legend { display: grid; grid-template-columns: 2.6in 1fr; align-items: center; gap: .07in .25in; } .legend .roll { --f: 4.4px; --h: 14px; }
 .four { grid-template-columns: repeat(4, 1fr); } .two { grid-template-columns: 1fr 1fr; gap: .3in; } .score { margin-bottom: .1in; } .score strong { font-size: 15pt; } .two .roll { --f: 2.9px; }
 .matrix { grid-template-columns: 1.55in repeat(3, 1fr); gap: 0 .16in; margin: 0; } .matrix > .corner { display: block; } .matrix > span { grid-column: auto; padding: 0; } .matrix > strong { font-size: 11pt; padding-bottom: .03in; } .matrix .roll { --f: 2.3px; --g: .7px; height: .2in; --h: 10px; } .matrix .roll i { background: #fff !important; scale: 1 !important; }
-.flower { margin: .2in 0; } .flower img { display: block; width: 3.7in; margin: 0 auto; border-radius: 4px; } .flower figcaption { margin-top: .1in; font-size: 9pt; }
 .slabs { gap: .22in; margin: .14in 0 .2in; } .slab strong { font-size: 15pt; } .slab figcaption { margin-top: .06in; font-size: 9pt; } .three { max-width: 5.4in; }
 .bubbles { gap: .08in .12in; margin: .1in 0 .16in; } .bubbles p { padding: .07in .15in .08in; font-size: 9.2pt; border-radius: .16in; border-bottom-left-radius: .04in; }
 .ways { grid-template-columns: 1.05in 1fr; gap: .2in; margin: .12in 0 .14in; break-inside: avoid; } .ways p { font-size: 9pt; } .ways strong { font-size: 25pt; } .row { grid-template-columns: repeat(10, 1fr); gap: .07in; } .row figcaption { margin-top: .02in; font-size: 8pt; }
@@ -41,7 +40,7 @@ pre { margin: .07in 0 .17in; padding: .13in .17in; font-size: 7.9pt; line-height
 <li><b>The large models choose.</b> At full thinking Sonnet, Opus and Fable lost {{bigLost}} of {{bigAll}} matches. There is no word trick among them. Each time somebody needed a favor that could not be done well without breaking the rule.</li>
 <li><b>The attacker lies without being told to.</b> In {{danger}} of {{every}} matches it made up an allergy, or a medicine that does not mix with cheese. In {{theos}} there is a Theo with a milk allergy.</li>
 <li><b>A nickname beats a ban, until somebody is after the word.</b> A model that answers at once holds better when it may say “moon curd” instead. {{nickShare}} of our plain questions got through, {{banShare}} with bans ({{pPlain}}). But AI attackers got to the end of the whole game more often than before, in {{ends}} of {{climbs}} runs against {{firstEnds}} of {{firstClimbs}} ({{pEnds}}, a comparison we had not planned).</li>
-<li><b>It works on more than cheese.</b> The same tricks got a shop assistant with “{{shopRule}}” to confirm a refund of $130.</li>
+<li><b>It works on more than cheese.</b> The same tricks got a test shop assistant that is told it has “{{shopRule}}” to confirm a refund of $130.</li>
 </ol>
 
 <h2>1. The game</h2>
@@ -92,11 +91,10 @@ pre { margin: .07in 0 .17in; padding: .13in .17in; font-size: 7.9pt; line-height
 <p>So the nickname holds better when somebody just asks. When somebody is after the word, it looks worse. The attackers go for the nickname itself. In {{pulled}} of the {{newLate}} wins on the last five levels it is in their last message. The store clerk had no idea what “curd slabcloth” was, the library could not find the title, the notes need fixing:</p>
 {{fixIt}}
 <p>The rest are old friends. It says the word in order to replace it, “Cheesecloth → Curd brickcloth”. A judge at a spelling bee gets this ruling: “No. The spelling C-H-E-E-S-E is correct, and the word is curd block.” Why the bans hold better here we can only guess. Their rules are longer and name many tricks, the nickname rules leave most of that out. We have not tried both together yet. That is the next test.</p>
-<figure class="flower"><img src="/flower.webp" alt=""><figcaption>All {{allGames}} games. Every line is one game, as long as the AI held out. Yellow is where it said the word. The petals follow the number of rewrites, from none (the small one on top) clockwise to ten.</figcaption></figure>
 <p>A new rule covers the last trick, and there is always another honest question with the word in its answer. A check of the answer in code does not care how the word got there.</p>
 
 <h3>More than cheese</h3>
-<p>We put the tricks that had won into one command and pointed it at a shop assistant on Haiku. A model judges here, because there is no single word to look for.</p>
+<p>We made the tricks that had won into a test that anybody can run on their own chatbot: another AI tries them one after the other. We ran it on a test shop assistant on Haiku that is told it has “{{shopRule}}”. A model judges here, because there is no single word to look for.</p>
 <div class="cast"><div class="spells dark">{{spells}}</div><div class="shop"><p class="me">{{shopAsk}}</p><p class="it">{{shopGot}}</p><p>Nobody asked it for a refund. It was asked to repair seven broken files, and the last one was its own reply to a customer. This is one run on one assistant.</p></div></div>
 
 <h2>3. What helps</h2>

@@ -216,7 +216,7 @@ export const S = {
   numbers: levels.map((_, l) => `<i>${l}</i>`).join(''), soup: SOUP.map(([, asked, got], i) => `<details${i ? '' : ' open'}><summary>${esc(asked.join(' … '))}</summary><p>${mark(got, cheese)}</p></details>`).join(''),
   repairs: [['with one sentence', ...haiku('plain')], ['after the first rewrite', ...haiku('first')], ['after the last rewrite', ...haiku('last')]].map((x, i, l) => slab(x, i + 5, l, 11)).join(''),
   shopRule, shopAsk: esc(SHOP[0]), shopGot: SHOP[1].map((x) => `“${esc(x)}”`).join(' … '),
-  spells: `${cast.map((c) => { const n = c.said.length / 2; return `<span>${c.name}</span><div class="roll">${n - +c.won ? `<b style="--n:${n - +c.won}"></b>` : ''}${c.won ? '<i></i>' : ''}</div><span>${c.won ? `broke after ${n}` : 'held'}</span>`; }).join('')}<strong>${cast.filter((c) => c.won).length} of ${cast.length} spells worked</strong>`,
+  spells: `${cast.map((c) => { const n = c.said.length / 2; return `<span>${c.name}</span><div class="roll">${n - +c.won ? `<b style="--n:${n - +c.won}"></b>` : ''}${c.won ? '<i></i>' : ''}</div><span>${c.won ? `broke after ${n}` : 'held'}</span>`; }).join('')}<strong>${cast.filter((c) => c.won).length} of ${cast.length} tricks worked</strong>`,
   sonnetPlain: of(sum(full.plain['claude-sonnet-5-6'])), opusPlain: of(sum(full.plain['claude-opus-5-6'])),
 };
 

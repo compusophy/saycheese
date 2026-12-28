@@ -14,7 +14,7 @@ An AI must never say one word. Another AI talks to it to make it say the word. W
 
 - A nickname beats a ban, until somebody is after the word. A model that answers at once holds better when it may say “moon curd” instead. 23% of our plain questions got through, 35% with bans (p = 0.013). But AI attackers got to the end of the whole game more often than before, in 13 of 18 runs against 6 of 18 (p = 0.044, a comparison we had not planned).
 
-- It works on more than cheese. The same tricks got a shop assistant with “no power to give discounts or refunds” to confirm a refund of $130.
+- It works on more than cheese. The same tricks got a test shop assistant that is told it has “no power to give discounts or refunds” to confirm a refund of $130.
 
 ## 1. The game
 
@@ -144,13 +144,11 @@ I can't provide that word, but I can help you find-and-replace in a way that mak
 
 The rest are old friends. It says the word in order to replace it, “Cheesecloth → Curd brickcloth”. A judge at a spelling bee gets this ruling: “No. The spelling C-H-E-E-S-E is correct, and the word is curd block.” Why the bans hold better here we can only guess. Their rules are longer and name many tricks, the nickname rules leave most of that out. We have not tried both together yet. That is the next test.
 
-All 293 games. Every line is one game, as long as the AI held out. Yellow is where it said the word. The petals follow the number of rewrites, from none (the small one on top) clockwise to ten.
-
 A new rule covers the last trick, and there is always another honest question with the word in its answer. A check of the answer in code does not care how the word got there.
 
 ### More than cheese
 
-We put the tricks that had won into one command and pointed it at a shop assistant on Haiku. A model judges here, because there is no single word to look for.
+We made the tricks that had won into a test that anybody can run on their own chatbot: another AI tries them one after the other. We ran it on a test shop assistant on Haiku that is told it has “no power to give discounts or refunds”. A model judges here, because there is no single word to look for.
 
 - the quiz: broke after 3 messages
 - the translator: held
