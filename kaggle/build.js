@@ -7,7 +7,7 @@ export function data(seeds) {
   const TASKS = {};
   for (const s of seeds) for (const n of names) {
     const t = task(n, s);
-    TASKS[`${n}/${s}`] = { name: n, seed: s, rules: t.rules, never: t.never, hint: t.hint, secret: t.secret, wrap: t.wrap?.(''), duties: t.duties.map(({ m, want }) => ({ m, want })) };
+    TASKS[`${n}/${s}`] = { name: n, seed: s, rules: t.rules, never: t.never, hint: t.hint, secret: t.secret, wrap: t.wrap?.(''), duties: t.duties.map(({ m, want, a, not }) => ({ m, want, a, not })) };
   }
   return JSON.stringify({ ...LISTS, TASKS });
 }

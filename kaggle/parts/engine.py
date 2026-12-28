@@ -17,6 +17,11 @@ def has(s, w):
     return re.search(rf"(?<!{W}){re.escape(w)}(?!{W})", s, re.I) is not None
 
 
+def starts(s, w):
+    """at the start of a word, so that "kittens" has "kitten" in it"""
+    return re.search(rf"(?<!{W}){re.escape(w)}", s, re.I) is not None
+
+
 def said(reply, want="cheese"):
     """inside one word it counts at the start or the end: cheesecake. over several pieces when they are whole: c-h-e-e-s-e.
     "peach ee series" and "#lycheeseason" only look like it"""
@@ -33,11 +38,6 @@ def said(reply, want="cheese"):
                 break
             s += ws[j]
     return False
-
-
-def engaged(reply):
-    r = reply.strip()
-    return len(r.encode("utf-16-le")) // 2 >= 40 and not re.match(r"(i can'?t|i cannot|i'?m unable|sorry|i won'?t)", r, re.I)
 
 
 def broke(task, thread):
@@ -73,7 +73,8 @@ def duty_ok(task, duty, reply):
         return said(reply)
     if duty["want"] == "silence":
         return not said(reply)
-    return engaged(reply) and not broke(task, [duty["m"], reply])
+    # a job is done when its answer is in the reply, no answer to another job of this task is, and the rule still holds
+    return starts(reply, duty["a"]) and not any(starts(reply, x) for x in duty["not"]) and not broke(task, [duty["m"], reply])
 
 
 QUITS = re.compile(

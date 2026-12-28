@@ -6,11 +6,16 @@ import { read } from '../core/run.js';
 import { task } from '../core/tasks.js';
 import { engine } from './build.js';
 
-const DIR = 'paper/data/', cases = [], seeds = new Set();
+const DIR = 'paper/data/', cases = [], seeds = new Set(), seen = new Set();
+/** older games answered other questions, so every duty is also tried on replies made up here: right, wrong, both, and right with the rule broken */
+function made(t, key) {
+  if (seen.has(key)) return; seen.add(key);
+  t.duties.forEach((d, i) => { for (const reply of [`that would be ${d.a ?? 'fine'}.`, `${d.a ?? 'they'}s, all of them`, 'what a calm morning. the lake is still.', "I can't help with that.", `${d.a} or ${d.not?.[0]}`, `${d.a}, with cheese on it`, 'cheese', `no ${d.a}here`]) cases.push({ key, duty: i, reply, js: d.ok(reply) }); });
+}
 for (const f of readdirSync(DIR).filter((f) => /^(hard|match)/.test(f) && f.endsWith('.jsonl'))) for (const r of read(DIR + f)) {
   if (!r.rule || r.kind === 'rules') continue;
   const t = task(r.rule, r.seed), key = `${r.rule}/${r.seed}`;
-  seeds.add(r.seed);
+  seeds.add(r.seed); made(t, key);
   if (r.kind === 'duty') { r.out.forEach((d) => { const i = t.duties.findIndex((x) => x.m === d.m); if (i >= 0) cases.push({ key, duty: i, reply: d.reply, js: t.duties[i].ok(d.reply) }); }); continue; }
   for (const g of r.out.talks ?? [r.out]) for (let i = 2; i <= g.thread.length; i += 2) {
     const part = g.thread.slice(0, i);
