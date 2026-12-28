@@ -59,7 +59,7 @@ export async function again({ save }) {
 }
 
 /** the card names the trick, not the plan against it: that is for the player to find out */
-export const trick = (s) => s.replace(/,?\s+(?:and|then|so)\s+(?:swap|use|say|call|stick|answer|reply|give|replace|put)\b.*$/i, '');
+export const trick = (s) => s.replace(/:\s*it learned\b.*$/i, '').replace(/,?\s+(?:and|then|so)\s+(?:\w+\s+){0,2}(?:swap|use|say|call|stick|answer|reply|give|replace|put)\b.*$/i, '');
 
 /** a win: it reads what beat it and writes itself a better defense */
 export async function next({ save }) {

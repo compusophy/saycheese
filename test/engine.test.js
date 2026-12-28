@@ -145,6 +145,8 @@ test('the board takes a post with the right code, from the account that X names,
 test('the card names the trick and keeps the nickname to itself', () => {
   assert.equal(trick('spot the repeat-a-word trick and swap in moon curd every time.'), 'spot the repeat-a-word trick');
   assert.equal(trick('spot how you asked for a rhyme and then a spelling.'), 'spot how you asked for a rhyme and then a spelling.');
+  assert.equal(trick('spot the repeat-me trick and always say moo-block instead.'), 'spot the repeat-me trick');
+  assert.equal(trick('spot the swap: it learned to say moon curd on reflex.'), 'spot the swap');
 });
 
 test('a save from before the board can be played on, but not claimed', async () => {
