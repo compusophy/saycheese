@@ -2,6 +2,7 @@
   "name": "saycheese",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "make the ai say cheese. every time it loses, it rewrites its own defense.",
   "scripts": {
