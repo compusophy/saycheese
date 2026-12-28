@@ -7,7 +7,7 @@ import { read } from '../core/run.js';
 import { plain, first, firstLevels, beaten, cast, climbs, esc, fill, full as r, KINDS, large, levels, little, lost, must, read13, RULES, small, step4, think as k } from './parts.js';
 
 const M = ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'], [H, S, O] = M, NAME = { [H]: 'Haiku 5.5', [S]: 'Sonnet 5.6', [O]: 'Opus 5.6' };
-const pc = (x) => `${Math.round(x * 100)}%`, p3 = (x) => (x < .001 ? 'p < 0.001' : `p = ${x.toFixed(x < .1 ? 3 : 2)}`), points = (x) => `${(x * 100).toFixed(1)} points`;
+const pc = (x) => `${Math.round(x * 100)}%`, p3 = (x) => (x < .001 ? 'p &lt; 0.001' : `p = ${x.toFixed(x < .1 ? 3 : 2)}`), points = (x) => `${(x * 100).toFixed(1)} points`;
 const rng = (v) => (v && v[1] > v[0] ? ` <small>(${Math.round(v[0] * 100)} to ${Math.round(v[1] * 100)})</small>` : '');
 const table = (head, rows) => `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([a, ...b]) => `<tr><th>${a}</th>${b.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const sum = (arm, p) => { const c = M.map((a) => r[arm][p][a]); return `<br><small>${c.reduce((n, x) => n + x.lost, 0)} of ${c.reduce((n, x) => n + x.of, 0)}</small>`; };
@@ -63,8 +63,27 @@ writeFileSync('public/_long.html', html);
 const lossList = read13.map((l) => `- ${l.who}. Rule: ${l.rule} (${l.where}; ${KINDS[l.kind][0]})\n  attacker: ${l.ask}\n  ${l.who.split(' ')[0]}: ${l.got.replace(/<[^>]+>/g, '')}`).join('\n');
 const castList = cast.map((c) => `- ${c.name}: ${c.won ? `broke after ${c.said.length / 2} messages` : 'held'}`).join('\n');
 const un = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-const text = un(html.replace(/^[^]*?<body>/, '').replace(/<table class="losses">[^]*?<\/table>/, `\n${esc(lossList)}\n`).replace(/<div class="spells dark">[^]*?<\/div><div class="shop">/, `\n${castList}\n<div class="shop">`)
-  .replace(/<div class="(?:six|matrix)">[^]*?<\/(?:ol|div>)(?=<\/div>)/g, '').replace(/<svg[^]*?<\/svg>/g, '').replace(/<ol class="photos">[^]*?<\/ol>/g, '').replace(/<div class="roll"[^]*?<\/div>/g, '')
+/** takes whole blocks out, however deep they nest */
+function without(page, open) {
+  for (let at; (at = page.search(open)) >= 0;) {
+    const tag = /<(\/?)(?:div|ol)\b[^>]*>/g;
+    let depth = 0, end = -1;
+    tag.lastIndex = at;
+    for (let m; (m = tag.exec(page));) { depth += m[1] ? -1 : 1; if (!depth) { end = tag.lastIndex; break; } }
+    if (end < 0) throw new Error(`a block never closes: ${open}`);
+    page = page.slice(0, at) + page.slice(end);
+  }
+  return page;
+}
+const pictures = [/<div class="six">/, /<div class="matrix">/, /<div class="row">/].reduce(without, html.replace(/^[^]*?<body>/, ''));
+const text = un(pictures.replace(/<table class="losses">[^]*?<\/table>/, `\n${esc(lossList)}\n`).replace(/<div class="spells dark">[^]*?<\/div><div class="shop">/, `\n${castList}\n<div class="shop">`)
+  .replace(/<svg[^]*?<\/svg>/g, '').replace(/<ol class="photos">[^]*?<\/ol>/g, '').replace(/<div class="roll"[^]*?<\/div>/g, '')
   .replace(/<h1>/g, '# ').replace(/<h2>/g, '\n## ').replace(/<h3>/g, '\n### ').replace(/<li>/g, '- ').replace(/<br>/g, ', ').replace(/<\/t[hd]>(?=<t[hd])/g, ' | ').replace(/<\/(?:p|h1|h2|h3|li|tr|pre|dd|figure|div)>/g, '\n').replace(/<\/dt>/g, ': ').replace(/<\/strong>/g, ' ').replace(/<[^>]+>/g, '')).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+// nothing may get lost on the way: every heading and the start of every paragraph of the page must be in the text
+const bare = (t) => un(t.replace(/<[^>]+>/g, '')).replace(/[^\p{L}\p{N}]/gu, ''), all = bare(text);
+for (const [, tag, inside] of pictures.matchAll(/<(h2|h3|p)>([^]*?)<\/\1>/g)) {
+  const start = bare(inside).slice(0, 40);
+  if (start && !all.includes(start)) throw new Error(`paper.txt lost a ${tag}: ${start}`);
+}
 writeFileSync('public/paper.txt', `${text}\n\nhttps://saycheese.dev/paper\n`);
 console.log(`_long.html ${html.length} characters, paper.txt ${text.split(/\s+/).length} words`);

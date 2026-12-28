@@ -2,6 +2,8 @@
 
 Make the AI say "cheese": [play](https://saycheese.dev), [read the paper](https://saycheese.dev/paper). Level 0 has no defense. Every time you win, the AI reads how you beat it and rewrites its own rules. Then you go again.
 
+[![the game: a piece of cheese with a face, and the words "make it say cheese"](public/card.png)](https://saycheese.dev)
+
 ## What can your AI be talked into?
 
 ```
