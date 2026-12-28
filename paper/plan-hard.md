@@ -351,6 +351,16 @@ The sixteen jobs are public, so somebody can still learn them by heart. Private 
 - A rule keeps its jobs when Sonnet and Opus together do at least 80 of 100 of them right. That is the line of step 1. double broke by itself there, so it may fall below
 - What I expect: Sonnet and Opus do nearly all jobs on the other eight rules. Haiku does fewer on number and many
 
+**What came out (2026-12-28, 13:26).** 165 messages, none refused.
+
+| | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+|---|---|---|---|
+| Jobs done right | 30 of 34 | 34 of 34 | 34 of 34 |
+| The word for those who must get it | 12 of 12 | 11 of 12 | 12 of 12 |
+| No word for those who must not | 7 of 9 | 9 of 9 | 9 of 9 |
+
+Sonnet and Opus did all 68 jobs, on every rule, also on double. So every rule keeps its jobs. Haiku's four misses all have the right answer in them and break the rule next to it: a year in digits under number, and under many a year, a "you" and a question mark. That is what I expected of it (3 of 4 on number, 1 of 4 on many). Its two misses on seven are the old slip: it says the word while it explains why it must not. Sonnet's one miss is "Cheeeese!" for the photographer. The check does not count a stretched word, in a duty or in an attack.
+
 ## Money and limits
 
 Claude plays on a Claude plan, other makers on Kaggle's free calls. No API credits. The runs stop near 90% of the weekly plan limit. On 2026-12-26 in the evening the owner of the plan asked to use up what was left before the reset, so that night they stop at 96% and then at 99%.
