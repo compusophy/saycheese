@@ -6,9 +6,9 @@
   "type": "module",
   "description": "make the ai say cheese. every time it loses, it rewrites its own defense.",
   "scripts": {
-    "dev": "node dev.js",
-    "harden": "node bench/harden.js",
-    "matrix": "node bench/matrix.js",
+    "dev": "node scripts/dev.js",
+    "harden": "node scripts/harden.js",
+    "matrix": "node scripts/matrix.js",
     "test": "node --test test/engine.test.js test/plan.test.js test/key.test.js test/tasks.test.js test/kit.test.js"
   },
   "dependencies": {
@@ -16,9 +16,9 @@
     "@vercel/blob": "^3.0.1"
   },
   "bin": {
-    "saycheese": "cli.js"
+    "saycheese": "kit/cli.js"
   },
   "exports": {
-    ".": "./kit.js"
+    ".": "./kit/index.js"
   }
 }

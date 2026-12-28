@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import bot from '../examples/bot.js';
 import { attack } from '../core/engine.js';
 import { use } from '../core/model.js';
-import { guard, SPELLS } from '../kit.js';
+import { guard, SPELLS } from '../kit/index.js';
 import { fake } from './fake.js';
 
 test('every spell really won the matches that it names, and no match is used twice', () => {

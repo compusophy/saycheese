@@ -3,9 +3,9 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { attack } from './core/engine.js';
-import { MODELS, spent } from './core/model.js';
-import { route, seen } from './core/plan.js';
+import { attack } from '../core/engine.js';
+import { MODELS, spent } from '../core/model.js';
+import { route, seen } from '../core/plan.js';
 import { SPELLS } from './spells.js';
 
 const HELP = `

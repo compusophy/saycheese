@@ -1,13 +1,10 @@
 runs
 test
 examples
-bench
-dev.js
+scripts
+kit
 .env*
 /paper
 kaggle
 harbor
 .github
-cli.js
-kit.js
-spells.js

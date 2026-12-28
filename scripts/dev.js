@@ -7,14 +7,14 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // keeps saved games readable after a restart
-const kept = fileURLToPath(new URL('./runs/dev-secret', import.meta.url));
-if (!existsSync(kept)) { mkdirSync(fileURLToPath(new URL('./runs/', import.meta.url)), { recursive: true }); writeFileSync(kept, randomBytes(32).toString('hex')); }
+const kept = fileURLToPath(new URL('../runs/dev-secret', import.meta.url));
+if (!existsSync(kept)) { mkdirSync(fileURLToPath(new URL('../runs/', import.meta.url)), { recursive: true }); writeFileSync(kept, randomBytes(32).toString('hex')); }
 process.env.GAME_SECRET ||= readFileSync(kept, 'utf8');
-if (process.argv.includes('--fake')) (await import('./core/model.js')).use((await import('./test/fake.js')).fake);
-if (process.argv.includes('--plan')) await (await import('./core/plan.js')).onPlan(true);
-const { POST } = await import('./api/game.js');
-const { GET } = await import('./api/board.js');
-const root = fileURLToPath(new URL('./public/', import.meta.url));
+if (process.argv.includes('--fake')) (await import('../core/model.js')).use((await import('../test/fake.js')).fake);
+if (process.argv.includes('--plan')) await (await import('../core/plan.js')).onPlan(true);
+const { POST } = await import('../api/game.js');
+const { GET } = await import('../api/board.js');
+const root = fileURLToPath(new URL('../public/', import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 const port = Number(process.env.PORT) || 4173;
 

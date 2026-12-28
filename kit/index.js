@@ -1,5 +1,5 @@
 /** For your own code: import { guard, said } from 'saycheese' */
-import { said } from './core/defense.js';
+import { said } from '../core/defense.js';
 export { said };
 export { SPELLS } from './spells.js';
 

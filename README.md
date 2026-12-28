@@ -62,6 +62,7 @@ It finds the text, not a hint at it or a paraphrase.
 | `npm run dev` | the game on your computer, needs an API key. `npm run dev -- --fake` plays without one |
 | `npm run harden -- examples/support.json` | attack, repair, attack again. you get rewritten instructions back |
 | `npm run matrix -- claude-haiku-5-5,claude-opus-5-6` | models attack, defend and repair each other |
+| `kit/` | the test for your own AI and the check of its answers, as used above |
 | `paper/` | the experiments: plans written before each run, every match, and in `paper/experiments/` the code that ran and counted them |
 
 By compusophy. It grew out of [cheddar](https://github.com/compusophy/cheddar). [MIT license](LICENSE). The font has [its own](public/fonts/bricolage-grotesque-OFL.txt).
