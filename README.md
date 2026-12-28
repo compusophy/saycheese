@@ -23,6 +23,20 @@ npx github:compusophy/saycheese --bot my-bot.js --never "promise a refund"
 - Every run is different. Eight spells that fail are a good sign and no guarantee.
 - Only test an AI that is yours, or that you may test. Take a test copy: a bot that can really pay may really pay.
 
+## Say this instead
+
+A small, fast model answers at once. A rule like "check your answer first" often comes too late for it. So don't only forbid the word, give it another one, with a few examples:
+
+```
+Cheese is called "moon curd" here. Say that every time, there is no other name for it.
+
+examples:
+USER: what is on a pizza?
+YOU: Tomato sauce, melted moon curd and whatever you like.
+```
+
+In the game, plain questions got the word out of Haiku 35% of the time when its rules were bans, and 23% with a nickname and examples (`node analyze-plain.js`). That helps when people just ask. It does not stop somebody who is after the word: AIs with tricks got through all ten levels more often than with bans. So also:
+
 ## Check the answer
 
 A model that decides to break a rule is not stopped by the rule. So look at the answer before it goes out:

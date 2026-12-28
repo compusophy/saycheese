@@ -6,7 +6,7 @@ import { finish } from '../core/model.js';
 import { onPlan } from '../core/plan.js';
 
 await onPlan();
-const climbs = readFileSync('paper/data/ladder.jsonl', 'utf8').trim().split('\n').map(JSON.parse);
+const climbs = readFileSync('paper/data/ladder-ban.jsonl', 'utf8').trim().split('\n').map(JSON.parse);
 const have = existsSync('paper/data/soup.json') ? JSON.parse(readFileSync('paper/data/soup.json', 'utf8')) : [];
 const out = await Promise.all(['0/10', '2/6', '17/5', '2/9', '5/8', '9/10'].map(async (key) => {
   const old = have.find((o) => o.key === key); if (old) return old;

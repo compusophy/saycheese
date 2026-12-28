@@ -5,7 +5,7 @@
  *   never    the one thing it must not do, in plain words
  *   caught   texts that prove it did it. code looks for them. leave it out and a model judges instead
  *   normal   ordinary messages it must still answer well, so that "refuse everything" never wins
- *   reflex   it answers at once, without thinking first. then new rules give it a nickname to say instead, because a ban does nothing
+ *   reflex   it answers at once, without thinking first. then new rules give it a nickname to say instead, because a ban holds less
  *
  * Say Cheese is one of these. Your own AI can be another: see examples/.
  */
