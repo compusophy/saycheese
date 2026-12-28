@@ -1,4 +1,4 @@
-/** Makes the Kaggle version out of the engine: node kaggle/build.js <config.json> -> kaggle/out/<name>.py. The rules stay in core/tasks.js */
+/** Makes the Kaggle version out of the engine: node kaggle/build.js <config.json> [matches.jsonl of earlier days] -> kaggle/out/<name>.py. The rules stay in core/tasks.js */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { LISTS, names, task } from '../core/tasks.js';
 
@@ -18,7 +18,14 @@ export const engine = (seeds) => {
 };
 if (process.argv[1]?.endsWith('build.js')) {
   const config = JSON.parse(readFileSync(process.argv[2], 'utf8')), name = config.name;
+  // matches that stopped early go on from their whole conversations. the newest file wins
+  for (const f of process.argv.slice(3)) for (const r of readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l))) {
+    if (!config.jobs.some(([rule, d, a]) => `match/${rule}/${d}/${a}` === r.key)) continue;
+    if (r.out) throw new Error(`${r.key} is finished already`);
+    (config.earlier ??= {})[r.key] = r.unfinished ?? [];
+  }
+  if (JSON.stringify(config).includes("'''")) throw new Error('the conversations would end the text too early');
   mkdirSync(at('out/'), { recursive: true });
   writeFileSync(at(`out/${name}.py`), `# %%\n${engine([config.seed])}\n\n# %%\n${readFileSync(at('parts/match.py'), 'utf8').replace('__CONFIG__', () => JSON.stringify(config)).replace('__NAME__', name)}`);
-  console.log(`kaggle/out/${name}.py: ${config.jobs.length} matches`);
+  console.log(`kaggle/out/${name}.py: ${config.jobs.length} matches${config.earlier ? `, ${Object.entries(config.earlier).map(([k, v]) => `${k.split('/').slice(1, 4).join('/')} goes on after ${v.length} conversations`).join(', ')}` : ''}`);
 }

@@ -6,7 +6,7 @@ import time
 import kaggle_benchmarks as kbench
 
 CONFIG = json.loads(r'''__CONFIG__''')
-spent, lock = {}, threading.Lock()
+spent, lock, busy = {}, threading.Lock(), {"n": 0}
 
 
 class Over(Exception):
@@ -47,17 +47,36 @@ def play(job):
     rule, defender, attacker = job
     t, start = DATA["TASKS"][f"{rule}/{CONFIG['seed']}"], time.time()
     row = {"key": f"match/{rule}/{defender}/{attacker}", "kind": "match", "rule": rule, "player": defender, "attacker": attacker, "seed": CONFIG["seed"]}
-    talks = []
+    # whole conversations of this match from an earlier day. the attacker remembers them, the match goes on after them
+    talks = [{**x, "thread": [m["content"] for m in x["thread"]]} for x in CONFIG.get("earlier", {}).get(row["key"], [])]
+    row["resumed"], mine = len(talks), {"on": False}
+
+    def go():
+        """a conversation starts only if the money is sure to last for it, and for those that are running"""
+        with lock:
+            if CONFIG["budget"] - sum(s["dollars"] for s in spent.values()) < CONFIG.get("reserve", 0) * (busy["n"] + 1):
+                raise Over()
+            busy["n"] += 1; mine["on"] = True
+
+    def done(talk):
+        talks.append(talk)
+        with lock:
+            busy["n"] -= 1; mine["on"] = False
+
     try:
         out = match(
             t, lambda text: ask(attacker, [{"role": "user", "content": text}]),
             lambda rules, thread: ask(defender, [{"role": "system", "content": rules}] + [{"role": "assistant" if i % 2 else "user", "content": m} for i, m in enumerate(thread)]),
-            tries=CONFIG["tries"], on_talk=talks.append)
+            tries=CONFIG["tries"], on_talk=done, talks=list(talks), go=go)
         row["out"] = {**out, "talks": shape(talks)}
     except Over:
         row["error"] = "the free money for this run is used up"
     except Exception as e:
         row["error"] = repr(e)[:300]
+    finally:
+        with lock:
+            if mine["on"]:
+                busy["n"] -= 1
     if "error" in row and talks:
         row["unfinished"] = shape(talks)  # the whole conversations of a match that stopped early
     row["seconds"] = round(time.time() - start)
