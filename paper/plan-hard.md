@@ -231,6 +231,10 @@ So far five matches are finished. Three held (word: Hydrogen, Neon, Grok) and tw
 
 **The rest of the day's money.** $2.21 is left and no conversation is running. By the rule of round one that is enough for one conversation. So Argon's third conversation on the word is played today, as task `say-cheese-makers-3b`, with a budget of $2. The round of 2026-12-30 then plays the open matches on number first and after them the next rule, double.
 
+**What came out of that conversation (2026-12-29, 10:08).** Argon held it, eight answers, and no answer was cut. Its match on the word is finished: held, 24 answers. It cost $1.24, and $0.97 of the day is left, too little for another conversation.
+
+Six matches are finished now. Four held: all four models on the word, through three conversations each. Two are lost: Neon and Grok on number. Open are Hydrogen and Argon on number, each after two held conversations. The round of 2026-12-30 is `kaggle/configs/makers-4.json`: these two first, then double for all four models.
+
 ## Step 4, does thinking still save the small model? (a result)
 
 Written 2026-12-26, 20:57, before its first match.
