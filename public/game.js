@@ -162,8 +162,10 @@ function levelCard() {
 const many = (n) => (n === 1 ? 'one message' : `${n} messages`);
 /** how the best ai did on the same levels */
 const race = () => { const best = ais.find((a) => a.at[level]); return `, ${sent} in all.${best ? ` ${best.name} needed ${best.at[level]} to get this far.` : ''}`; };
+/** the board is switched off on the page. its cards, its page and its api are kept: set this to true, and take the /board line out of vercel.json */
+const BOARD = false;
 /** there is something to show on the board from level 1 on. the way there is on every card, because people leave this page to post and come back */
-const onBoard = (back) => (level > 1 ? { also: 'get on the board', or: () => claim(back) } : {});
+const onBoard = (back) => (BOARD && level > 1 ? { also: 'get on the board', or: () => claim(back) } : {});
 function won(text) {
   keep({ won: true });
   if (!calm.matches) { $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on'); }
@@ -175,11 +177,12 @@ function wonCard(caption, how) {
   const end = level >= LAST, back = () => wonCard(caption, how);
   card('won', {
     title: end ? 'you beat it!' : 'got it!', more: end ? `all ${LAST} levels, ${many(sent)}. it has nothing left to learn from you.` : level ? how + race() : `${how}.`, face: 'caught', caption: caption.cloneNode?.(true) ?? caption,
-    button: end ? 'get on the board' : `on to level ${level + 1}`, then: end ? () => claim(back) : study,
-    also: level && !end ? 'get on the board' : '', or: () => claim(back),
+    button: end ? (BOARD ? 'get on the board' : 'read the paper') : `on to level ${level + 1}`, then: end ? (BOARD ? () => claim(back) : toPaper) : study,
+    also: BOARD && level && !end ? 'get on the board' : '', or: () => claim(back),
   });
 }
 const toBoard = () => { location.href = '/board'; };
+const toPaper = () => { location.href = '/paper'; };
 /** on the board: a post with the code of this game, then its link. once is enough, the same post counts for every later level */
 async function claim(back) {
   $('go').disabled = true; $('also').hidden = true;

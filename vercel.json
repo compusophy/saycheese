@@ -4,5 +4,12 @@
       "maxDuration": 300
     }
   },
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/board",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }
