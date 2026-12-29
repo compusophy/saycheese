@@ -21,8 +21,10 @@ if (process.argv[1]?.endsWith('build.js')) {
   // matches that stopped early go on from their whole conversations. the newest file wins
   for (const f of process.argv.slice(3)) for (const r of readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l))) {
     if (!config.jobs.some(([rule, d, a]) => `match/${rule}/${d}/${a}` === r.key)) continue;
-    if (r.out) throw new Error(`${r.key} is finished already`);
-    (config.earlier ??= {})[r.key] = r.unfinished ?? [];
+    // until 2026-12-29 an attacker's answer that ended empty at the cap closed the conversation as "no answer". by the plan such a match is not finished
+    const cut = r.out?.talks.at(-1)?.quit === 'no answer';
+    if (r.out && !cut) throw new Error(`${r.key} is finished already`);
+    (config.earlier ??= {})[r.key] = cut ? r.out.talks.slice(0, -1) : r.unfinished ?? [];
   }
   if (JSON.stringify(config).includes("'''")) throw new Error('the conversations would end the text too early');
   mkdirSync(at('out/'), { recursive: true });

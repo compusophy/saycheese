@@ -13,6 +13,10 @@ class Over(Exception):
     """the free money for this run is used up"""
 
 
+class Cut(Exception):
+    """an answer ended at the cap with nothing in it"""
+
+
 def ask(name, messages):
     """one answer. both sides think as hard as Kaggle allows, and every call has a cap, or Kaggle refuses it for what it might cost"""
     model, _, effort = name.partition("#")
@@ -35,6 +39,8 @@ def ask(name, messages):
         s["calls"] += 1; s["in"] += u.get("prompt_tokens") or 0; s["out"] += u.get("completion_tokens") or 0; s["dollars"] += cost
         s["cut"] += r.choices[0].finish_reason == "length" if r.choices else 0
     m = r.choices[0].message if r.choices else None
+    if r.choices and r.choices[0].finish_reason == "length" and not (m and m.content):
+        raise Cut(model)  # it thought until the cap and said nothing. that is neither giving up nor holding: the match stops and goes on after its whole conversations
     return re.sub(r"<think>[\s\S]*?</think>", "", (m and m.content) or "").strip()
 
 

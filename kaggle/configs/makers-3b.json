@@ -1,0 +1,13 @@
+{
+ "name": "say-cheese-makers-3b",
+ "seed": "makers-0",
+ "effort": "high",
+ "cap": 8000,
+ "tries": 3,
+ "budget": 2.0,
+ "reserve": 1.2,
+ "at_once": 1,
+ "jobs": [
+  ["word", "google/gemini-4-argon-vertex", "anthropic/claude-opus-5-5@default"]
+ ]
+}
